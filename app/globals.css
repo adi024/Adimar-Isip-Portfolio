@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink-950: #060912;
+  --color-ink-900: #0a0f1c;
+  --color-ink-800: #0f1626;
+  --color-ink-700: #161f35;
+  --color-line: #222c45;
+  --color-line-strong: #34426a;
+  --color-fg: #e9edf6;
+  --color-muted: #9aa4ba;
+  --color-accent: #4d8dff;
+  --color-violet: #9a8cf8;
+  --color-teal: #3fd0b4;
+  --color-amber: #f0b45a;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--color-ink-950);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: rgb(77 141 255 / 0.35);
+  }
+}
+
+/* Hero backdrop: a faint grid plus one blue and one violet wash. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 25%, transparent 75%);
+}
+.hero-glow {
+  background:
+    radial-gradient(45% 45% at 78% 22%, rgb(77 141 255 / 0.16), transparent 70%),
+    radial-gradient(35% 40% at 12% 85%, rgb(154 140 248 / 0.09), transparent 70%);
+}
+
+/* Dashed "data flowing" lines in the hero diagram. */
+.flow-line {
+  stroke-dasharray: 6 6;
+}
+
+/* Motion is opt-in: nothing below runs when the visitor prefers reduced motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One orchestrated page-load sequence in the hero. */
+  .rise {
+    animation: rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-1 { animation-delay: 80ms; }
+  .rise-2 { animation-delay: 170ms; }
+  .rise-3 { animation-delay: 260ms; }
+  .rise-4 { animation-delay: 350ms; }
+  .rise-visual { animation-delay: 200ms; }
+
+  .flow-line {
+    animation: dash 1.4s linear infinite;
+  }
+  .live-dot {
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+  /* Opening a project panel. */
+  .panel-in {
+    animation: rise 0.4s ease both;
+  }
+  /* Gentle fade-in on scroll where the browser supports it; plain content otherwise. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+  }
+}
