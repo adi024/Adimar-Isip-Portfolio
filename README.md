@@ -27,7 +27,7 @@ npm run build      # production build (run this before pushing)
 | Services                                               | `data/services.ts`     |
 | Tools and technologies                                 | `data/tools.ts`        |
 | Graphic design gallery                                 | `data/designs.ts` + images in `public/designs/` |
-| Colours and fonts                                      | `app/globals.css`, `app/layout.tsx` |
+| Colours (graphite, ivory, gold) and fonts             | `app/globals.css`, `app/layout.tsx` |
 
 Empty values (or values starting with `REPLACE_`) are hidden instead of showing broken links.
 

@@ -2,9 +2,10 @@
 
 /*
   Design tokens: three colours.
-  1. Navy    #0A1424  the page. Panels and lines are lighter tints of the same navy.
-  2. White   #F4F6FA  text. Muted and subtle text are white blended into the navy.
-  3. Accent  #4F8CFF  electric blue, the only accent: buttons, links, triggers and AI steps,
+  Matched to the profile photo: slate backdrop, ivory barong, gold embroidery.
+  1. Graphite #16181B  the page. Panels and lines are lighter tints of the same graphite.
+  2. Ivory    #F1ECE2  text. Muted and subtle text are ivory blended into the graphite.
+  3. Gold     #D4A64A  the only accent: buttons, links, triggers and AI steps,
                       the "Live" status and the hero animation. accent-soft is a lighter tint for small text.
   Error red is used only for form validation messages.
 */
@@ -12,24 +13,24 @@
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
-  /* 1. Navy and its tints */
-  --color-navy-950: #0a1424;
-  --color-navy-900: #0e1a2e;
-  --color-navy-800: #132238;
-  --color-panel-900: #0f1c31;
-  --color-panel-800: #15253e;
-  --color-panel-700: #1c2e4a;
-  --color-line: #1d2c45;
-  --color-line-strong: #2b3e5e;
+  /* 1. Graphite and its tints (token names kept as "navy" so components don't change) */
+  --color-navy-950: #16181b;
+  --color-navy-900: #1a1c20;
+  --color-navy-800: #202328;
+  --color-panel-900: #1c1f23;
+  --color-panel-800: #23262b;
+  --color-panel-700: #2c3035;
+  --color-line: #2a2d32;
+  --color-line-strong: #3b3f45;
 
-  /* 2. White and its blends */
-  --color-fg: #f4f6fa;
-  --color-muted: #a7b1c3;
-  --color-subtle: #75829a;
+  /* 2. Ivory and its blends */
+  --color-fg: #f1ece2;
+  --color-muted: #b3ada2;
+  --color-subtle: #858078;
 
-  /* 3. Accent */
-  --color-accent: #4f8cff;
-  --color-accent-soft: #8cb3ff;
+  /* 3. Gold accent */
+  --color-accent: #d4a64a;
+  --color-accent-soft: #e6c47f;
 
   /* Functional only */
   --color-error: #ff9a9a;
@@ -70,14 +71,14 @@
     border-radius: 6px;
   }
   ::selection {
-    background: rgb(79 140 255 / 0.35);
+    background: rgb(212 166 74 / 0.35);
   }
 }
 
 /* The n8n-style canvas: a quiet dot grid. */
 .canvas-dots {
   background-color: var(--color-navy-900);
-  background-image: radial-gradient(rgb(244 246 250 / 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(241 236 226 / 0.06) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -100,7 +101,7 @@
   }
   40% {
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 4px rgb(79 140 255 / 0.16);
+    box-shadow: 0 0 0 4px rgb(212 166 74 / 0.18);
   }
 }
 @keyframes wire-fill {
