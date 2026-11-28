@@ -4,9 +4,10 @@ import { useId, useState } from "react";
 import { FlowIcon } from "@/components/FlowIcon";
 
 /**
- * Browser-only simulation of the "Lead capture and follow-up" workflow.
+ * Browser-only simulation of the "Lead capture with AI reply and approval" workflow.
  * scoreLead() uses the same rules as the workflow's "Score Lead" and "Assign Tier" nodes.
- * Nothing leaves the page.
+ * pickStrategy() is a few simple rules standing in for the Gemini agent, so the demo works
+ * without calling an AI. Nothing leaves the page.
  */
 
 const budgets = ["Under $1,000", "$1,000-$5,000", "More than $5,000", "Not sure yet"] as const;
@@ -28,7 +29,38 @@ interface Lead {
 
 type Result =
   | { ok: false; reason: string }
-  | { ok: true; score: number; tier: "hot" | "warm" | "cold"; reasons: string[]; firstName: string; due: string };
+  | { ok: true; score: number; tier: "hot" | "warm" | "cold"; reasons: string[]; firstName: string };
+
+type Strategy = "propose_call" | "ask_questions" | "not_a_fit";
+
+const strategyLabel: Record<Strategy, string> = {
+  propose_call: "Propose a call",
+  ask_questions: "Ask questions first",
+  not_a_fit: "Not a fit, consider rejecting",
+};
+
+/** Stand-in for the AI agent's decision. The real workflow asks Gemini. */
+function pickStrategy(lead: Lead, tier: "hot" | "warm" | "cold"): { strategy: Strategy; reason: string } {
+  const msg = lead.message.toLowerCase();
+  if (/(backlink|seo services|guest post|crypto|test message|\btest\b)/.test(msg)) {
+    return { strategy: "not_a_fit", reason: "The message reads like a sales pitch or a test rather than a project." };
+  }
+  if (tier === "hot" && lead.message.trim().length >= 40) {
+    return { strategy: "propose_call", reason: "Clear request, a real budget and a near timeline, so a short call is the next step." };
+  }
+  return { strategy: "ask_questions", reason: "The request fits, but more detail is needed before suggesting an approach." };
+}
+
+function draftFor(strategy: Strategy, firstName: string, service: string): string {
+  const about = service ? ` about ${service.toLowerCase()}` : "";
+  if (strategy === "propose_call") {
+    return `Hi ${firstName},\n\nThanks for getting in touch${about}. From your message, this sounds like a good fit for an automated workflow, so your team spends less time copying details by hand.\n\nCould you reply with two or three times that suit you for a short call this week?\n\nBest regards,\nAdimar Isip`;
+  }
+  if (strategy === "ask_questions") {
+    return `Hi ${firstName},\n\nThanks for getting in touch${about}. Before I suggest an approach, could you tell me which tools you use today, how often the task happens, and when you would like it running?\n\nBest regards,\nAdimar Isip`;
+  }
+  return `Hi ${firstName},\n\nThanks for your message. I focus on automation and website projects, so I will pass on this one.\n\nBest regards,\nAdimar Isip`;
+}
 
 function scoreLead(raw: Lead): Result {
   const name = raw.name.trim().slice(0, 80);
@@ -48,8 +80,7 @@ function scoreLead(raw: Lead): Result {
   if (raw.message.trim().length >= 40) { score += 10; reasons.push("Detailed message (40+ characters): +10"); }
   if (raw.service) { score += 5; reasons.push("Service chosen: +5"); }
   const tier = score >= 70 ? "hot" : score >= 45 ? "warm" : "cold";
-  const due = new Date(Date.now() + 2 * 86400000).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
-  return { ok: true, score, tier, reasons, firstName: name.split(/\s+/)[0], due };
+  return { ok: true, score, tier, reasons, firstName: name.split(/\s+/)[0] };
 }
 
 const tierStyle = { hot: "bg-accent text-navy-950", warm: "bg-accent/15 text-accent-soft", cold: "bg-white/10 text-muted" } as const;
@@ -67,19 +98,21 @@ export function LeadCaptureSim() {
   });
   const [result, setResult] = useState<Result | null>(null);
   const [runKey, setRunKey] = useState(0);
+  const [decision, setDecision] = useState<"send" | "rewrite" | "reject" | null>(null);
   const set = <K extends keyof Lead>(k: K, v: Lead[K]) => setLead((p) => ({ ...p, [k]: v }));
 
   const run = (e: React.FormEvent) => {
     e.preventDefault();
     setResult(scoreLead(lead));
+    setDecision(null);
     setRunKey((k) => k + 1);
   };
 
   return (
     <div className="rounded-2xl border border-line bg-navy-900 p-5 sm:p-6">
       <p className="text-sm text-muted">
-        <span className="font-semibold text-fg">Simulation.</span> Uses the same scoring rules as the workflow. Nothing
-        is saved or sent.
+        <span className="font-semibold text-fg">Simulation.</span> Uses the same scoring rules as the workflow. A few
+        simple rules stand in for the Gemini agent here. Nothing is saved or sent.
       </p>
 
       <form onSubmit={run} className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -127,7 +160,7 @@ export function LeadCaptureSim() {
 
       <div aria-live="polite" className="mt-6">
         {result === null ? (
-          <p className="text-sm text-subtle">Try a bigger budget, a vague message, or an invalid email, then submit.</p>
+          <p className="text-sm text-subtle">Try a bigger budget, a vague message, a sales pitch, or an invalid email, then submit.</p>
         ) : !result.ok ? (
           <ol key={runKey}>
             <Step i={0} kind="output" title="Lead rejected">
@@ -154,35 +187,68 @@ export function LeadCaptureSim() {
               </ul>
             </Step>
             <Step i={1} kind="app" title="Saved to the CRM table">
-              <p className="mt-1 text-sm text-muted">Stage: new · Follow-up due {result.due}</p>
+              <p className="mt-1 text-sm text-muted">Stage: new. Reply status: awaiting review.</p>
             </Step>
-            <Step i={2} kind="app" title="Alert sent to me">
-              <p className="mt-1 text-sm font-medium">
-                [{result.tier.toUpperCase()} · {result.score}/100] New lead: {lead.name.trim()}
-              </p>
-            </Step>
-            <Step i={3} kind="human" title="Welcome email saved as a draft">
-              <div className="mt-3 rounded-xl border border-line-strong bg-panel-900 p-4 text-sm leading-relaxed">
-                <p>Hi {result.firstName},</p>
-                <p className="mt-2">
-                  Thank you for getting in touch{lead.service ? ` about ${lead.service.toLowerCase()}` : ""}. I have read your message and
-                  will reply with a few questions and a suggested approach.
-                </p>
-                <p className="mt-2">
-                  {result.tier === "hot"
-                    ? "If it helps, you can reply with two or three times that suit you for a short call this week."
-                    : "If you have any examples of the task you want to automate, feel free to send them over."}
-                </p>
-                <p className="mt-2">Best regards,<br />Adimar Isip</p>
-              </div>
-            </Step>
-            <Step i={4} kind="trigger" title="Reminder if nobody replies">
-              <p className="mt-1 text-sm text-muted">If this lead is still marked new on {result.due}, the 09:00 check emails me once.</p>
-            </Step>
+            <AiAndReview key={runKey} lead={lead} result={result} decision={decision} onDecide={setDecision} />
           </ol>
         )}
       </div>
     </div>
+  );
+}
+
+function AiAndReview({
+  lead,
+  result,
+  decision,
+  onDecide,
+}: {
+  lead: Lead;
+  result: Extract<Result, { ok: true }>;
+  decision: "send" | "rewrite" | "reject" | null;
+  onDecide: (d: "send" | "rewrite" | "reject") => void;
+}) {
+  const { strategy, reason } = pickStrategy(lead, result.tier);
+  const draft = draftFor(strategy, result.firstName, lead.service);
+  const outcome = {
+    send: "Sent through Gmail. The lead is marked contacted.",
+    rewrite: "In the real workflow, Gemini rewrites the draft from your instruction and sends version 2 back to Telegram. That step needs the AI, so it is not simulated here.",
+    reject: "Nothing was sent. The lead is marked closed.",
+  } as const;
+  return (
+    <>
+      <Step i={2} kind="ai" title="AI agent picks a strategy">
+        <p className="mt-1 text-sm font-medium">{strategyLabel[strategy]}</p>
+        <p className="mt-1 text-sm text-muted">{reason}</p>
+      </Step>
+      <Step i={3} kind="human" title="Draft sent to Telegram for review">
+        <div className="mt-3 whitespace-pre-line rounded-xl border border-line-strong bg-panel-900 p-4 text-sm leading-relaxed">{draft}</div>
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Review decision">
+          {(
+            [
+              ["send", "Send this reply"],
+              ["rewrite", "Rewrite with AI"],
+              ["reject", "Reject"],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => onDecide(value)}
+              aria-pressed={decision === value}
+              className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${
+                decision === value ? "border-accent bg-accent text-navy-950" : "border-line-strong text-fg hover:border-accent"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-muted" aria-live="polite">
+          {decision ? outcome[decision] : "Nothing reaches the visitor until you choose Send."}
+        </p>
+      </Step>
+    </>
   );
 }
 
@@ -200,7 +266,7 @@ function Field({ id, label, children }: { id: string; label: string; children: R
   );
 }
 
-function Step({ i, kind, title, children }: { i: number; kind: "logic" | "app" | "human" | "output" | "trigger"; title: string; children: React.ReactNode }) {
+function Step({ i, kind, title, children }: { i: number; kind: "logic" | "app" | "human" | "output" | "trigger" | "ai"; title: string; children: React.ReactNode }) {
   return (
     <li className="sim-step flex gap-3 rounded-xl border border-line bg-panel-800 p-4" style={{ ["--i" as string]: i }}>
       <FlowIcon kind={kind} size="sm" />
