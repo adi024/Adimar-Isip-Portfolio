@@ -17,22 +17,28 @@ export function FeaturedProjects() {
         {rest.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
-      </div>
-
-      <div className="mt-14 rounded-2xl border border-dashed border-line-strong p-6 sm:p-8">
-        <h3 className="text-xl font-semibold">Next builds</h3>
-        <p className="mt-1 text-muted">Ideas I plan to build next. None of these exist yet.</p>
-        <ul className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-          {nextBuilds.map((idea) => (
-            <li key={idea.title}>
-              <p className="font-semibold">{idea.title}</p>
-              <p className="text-sm text-muted">{idea.detail}</p>
-            </li>
-          ))}
-        </ul>
+        {/* "Next builds" fills whatever space the last row leaves, so the grid always ends evenly. */}
+        <div className={`rounded-2xl border border-dashed border-line-strong p-6 ${nextBuildsSpan(rest.length)}`}>
+          <h3 className="text-xl font-semibold">Next builds</h3>
+          <p className="mt-1 text-sm text-muted">Ideas I plan to build next. None of these exist yet.</p>
+          <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            {nextBuilds.map((idea) => (
+              <li key={idea.title}>
+                <p className="font-semibold">{idea.title}</p>
+                <p className="text-sm text-muted">{idea.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Section>
   );
+}
+
+function nextBuildsSpan(cards: number) {
+  const md = cards % 2 === 1 ? "md:col-span-1" : "md:col-span-2";
+  const lg = ["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"][cards % 3];
+  return `${md} ${lg}`;
 }
 
 function CardShell({ project, className = "", children }: { project: Project; className?: string; children?: React.ReactNode }) {

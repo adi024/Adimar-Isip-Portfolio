@@ -73,7 +73,7 @@ export interface Project {
   links: ProjectLink[];
   screenshot?: Screenshot;
   /** Which interactive simulation belongs to this project, if any. */
-  demo?: "email-triage" | "lead-triage" | "lead-capture";
+  demo?: "email-triage" | "lead-triage" | "lead-capture" | "appointments";
 }
 
 export const projects: Project[] = [
@@ -132,6 +132,58 @@ export const projects: Project[] = [
     ],
     links: [],
     demo: "lead-capture",
+  },
+  {
+    slug: "appointment-reminders",
+    title: "Appointment reminders",
+    category: "Automation · n8n",
+    kind: "automation",
+    status: "tested",
+    statusNote:
+      "Built on my self-hosted n8n and tested with sample bookings: a valid booking, a booking in the past, a wrong secret, and the 24-hour and 1-hour reminder checks. Gmail steps were simulated in those tests. Not switched on yet.",
+    summary:
+      "Saves each booking, confirms it straight away, and sends reminders 24 hours and 1 hour before, each exactly once.",
+    overview:
+      "A reminder system for any business that runs on appointments: salons, clinics, consultants, tutors. Bookings arrive from a website or booking form, are stored in a bookings table, and get an instant confirmation. A check every 15 minutes sends the 24-hour and 1-hour reminders and records each one so nobody is reminded twice.",
+    problem:
+      "No-shows cost small businesses time and money, and reminding every customer by hand is easy to forget on a busy day.",
+    solution: [
+      "The booking form posts to an n8n webhook with a shared secret. Requests without it get a 401.",
+      "The booking is cleaned up and checked: a name, a valid email and a start time in the future. Anything else gets a 422 and is not saved.",
+      "Valid bookings are saved to a bookings table with status booked, then the form gets an instant reply and the customer gets a confirmation email with the date and time in Manila time.",
+      "Every 15 minutes the workflow looks for bookings between 1 and 24 hours away that haven't had their 24-hour reminder, sends it, and marks it as sent.",
+      "A second branch does the same for bookings starting within the hour. If someone books less than an hour ahead, they get only the 1-hour reminder.",
+      "Setting a booking to cancelled or done stops all reminders for it.",
+    ],
+    flow: [
+      [{ kind: "trigger", label: "Booking received", detail: "Webhook with shared secret" }],
+      [
+        { kind: "logic", label: "Check booking", detail: "Name, email, future time", branch: "Valid" },
+        { kind: "output", label: "Reject", detail: "401 or 422, nothing saved", branch: "Invalid" },
+      ],
+      [{ kind: "app", label: "Save booking", detail: "Bookings table, status: booked" }],
+      [{ kind: "app", label: "Send confirmation", detail: "Date and time by email" }],
+      [{ kind: "trigger", label: "Every 15 minutes", detail: "Scheduled check" }],
+      [
+        { kind: "app", label: "24-hour reminder", detail: "Once, 1 to 24 hours before" },
+        { kind: "app", label: "1-hour reminder", detail: "Once, within the last hour" },
+      ],
+    ],
+    flowCaption:
+      "Two triggers in one workflow. In this demo every customer email goes to my own inbox, with the real recipient in the subject line.",
+    trigger: "A customer books an appointment through a website or booking form.",
+    output: "A stored booking, an instant confirmation, and two timed reminders.",
+    tools: ["n8n (self-hosted)", "Webhook", "n8n Data Tables", "Gmail", "Schedule Trigger"],
+    features: [
+      "Rejects bookings in the past or with missing details",
+      "Confirmation email straight away, with the time shown in Manila time",
+      "24-hour and 1-hour reminders, each sent exactly once",
+      "Late bookings skip straight to the 1-hour reminder",
+      "Cancelled or completed bookings stop all reminders",
+    ],
+    benefits: ["Fewer no-shows", "No manual reminder calls or messages", "Customers always know when and where to come"],
+    links: [],
+    demo: "appointments",
   },
   {
     slug: "ai-email-manager",
@@ -409,7 +461,6 @@ export const projects: Project[] = [
 /** Ideas I plan to build next. Shown separately and clearly marked as not built. */
 export const nextBuilds = [
   { title: "GoHighLevel CRM sync", detail: "The lead capture workflow sending contacts and tasks into GoHighLevel." },
-  { title: "Appointment reminders", detail: "Automatic reminders before each booking, with a reschedule link." },
   { title: "Invoice follow-ups", detail: "Polite reminders for unpaid invoices on a set schedule." },
   { title: "Review requests", detail: "A review request sent after a job is marked complete." },
 ];

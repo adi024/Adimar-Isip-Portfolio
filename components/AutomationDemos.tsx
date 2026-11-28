@@ -34,7 +34,7 @@ export function AutomationDemos() {
                   </div>
                   <dl className="mt-6 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[7rem_1fr]">
                     <dt className="text-muted">Use case</dt>
-                    <dd>{project.problem.split(". ")[0]}.</dd>
+                    <dd>{project.problem.split(". ")[0].replace(/\.$/, "")}.</dd>
                     <dt className="text-muted">Trigger</dt>
                     <dd>{project.trigger}</dd>
                     <dt className="text-muted">Result</dt>
