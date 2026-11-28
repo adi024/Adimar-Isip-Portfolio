@@ -84,7 +84,7 @@ export const projects: Project[] = [
     kind: "automation",
     status: "tested",
     statusNote:
-      "Built on my self-hosted n8n and tested end to end with sample leads: a real run sent the alert email and saved the welcome draft in Gmail. Invalid and unauthorised requests and the daily follow-up check were tested too. Not switched on yet.",
+      "Built on my self-hosted n8n and tested inside n8n with sample leads fed straight into the webhook. Validation, scoring, saving and the follow-up check ran for real, and one run sent the real alert email and Gmail draft. No website form is connected to it yet, and it is not switched on.",
     summary:
       "Captures website leads, scores them 0 to 100, saves them to a CRM-style table, drafts a welcome email and reminds me to follow up.",
     overview:
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     problem:
       "Small businesses lose leads when nobody replies quickly, or when the reply depends on someone remembering to check a spreadsheet. Hot leads and casual enquiries also get the same slow treatment.",
     solution: [
-      "The website posts each lead to an n8n webhook with a shared secret. Requests without it get a 401 and stop there.",
+      "A contact or quote form posts each lead to an n8n webhook with a shared secret. Requests without it get a 401 and stop there. (No live form is connected to this demo yet.)",
       "The lead is cleaned up (trimmed, email lowercased, lengths capped) and checked for a name and a valid email. Bad submissions get a 422 and are never stored.",
       "A transparent rule set scores the lead from 0 to 100: budget, timeline, company name, message detail and service chosen. 70 and above is hot, 45 and above is warm.",
       "The lead is saved to an n8n data table that works like a simple CRM, with a stage, score, tier and follow-up date. Sending the same email again updates the record instead of duplicating it.",
@@ -140,15 +140,15 @@ export const projects: Project[] = [
     kind: "automation",
     status: "tested",
     statusNote:
-      "Built on my self-hosted n8n and tested with sample bookings: a valid booking, a booking in the past, a wrong secret, and the 24-hour and 1-hour reminder checks. Gmail steps were simulated in those tests. Not switched on yet.",
+      "Built on my self-hosted n8n and tested inside n8n with sample bookings fed straight into the webhook. Validation, saving and the reminder checks ran for real against the bookings table; the emails were simulated. No booking form is connected to it yet, and it is not switched on.",
     summary:
       "Saves each booking, confirms it straight away, and sends reminders 24 hours and 1 hour before, each exactly once.",
     overview:
-      "A reminder system for any business that runs on appointments: salons, clinics, consultants, tutors. Bookings arrive from a website or booking form, are stored in a bookings table, and get an instant confirmation. A check every 15 minutes sends the 24-hour and 1-hour reminders and records each one so nobody is reminded twice.",
+      "A reminder system for any business that runs on appointments: salons, clinics, consultants, tutors. It is built to receive bookings from a website or booking form, store them in a bookings table, and send an instant confirmation. A check every 15 minutes sends the 24-hour and 1-hour reminders and records each one so nobody is reminded twice.",
     problem:
       "No-shows cost small businesses time and money, and reminding every customer by hand is easy to forget on a busy day.",
     solution: [
-      "The booking form posts to an n8n webhook with a shared secret. Requests without it get a 401.",
+      "A booking form posts to an n8n webhook with a shared secret. Requests without it get a 401. (No live booking form is connected to this demo yet.)",
       "The booking is cleaned up and checked: a name, a valid email and a start time in the future. Anything else gets a 422 and is not saved.",
       "Valid bookings are saved to a bookings table with status booked, then the form gets an instant reply and the customer gets a confirmation email with the date and time in Manila time.",
       "Every 15 minutes the workflow looks for bookings between 1 and 24 hours away that haven't had their 24-hour reminder, sends it, and marks it as sent.",
