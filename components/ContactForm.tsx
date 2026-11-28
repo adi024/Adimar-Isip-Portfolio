@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { projectTypes, validateContact, type ContactErrors } from "@/lib/contact";
+import { budgets, projectTypes, timelines, validateContact, type ContactErrors } from "@/lib/contact";
 import { siteConfig } from "@/lib/site-config";
 
 type State =
@@ -12,7 +12,7 @@ type State =
   | { kind: "fallback" };
 
 export function ContactForm() {
-  const [values, setValues] = useState({ name: "", email: "", projectType: "", message: "", company: "" });
+  const [values, setValues] = useState({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", message: "", website: "" });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [state, setState] = useState<State>({ kind: "idle" });
   const startedAt = useRef<number>(0);
@@ -55,7 +55,7 @@ export function ContactForm() {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: ContactErrors };
       if (res.ok && data.ok) {
         setState({ kind: "sent" });
-        setValues({ name: "", email: "", projectType: "", message: "", company: "" });
+        setValues({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", message: "", website: "" });
         return;
       }
       if (data.error === "not_configured") return setState({ kind: "fallback" });
@@ -94,6 +94,9 @@ export function ContactForm() {
           <input id="contact-email" name="email" type="email" autoComplete="email" value={values.email} onChange={set("email")} maxLength={120} aria-invalid={!!errors.email} aria-describedby={errors.email ? "contact-email-error" : undefined} className={inputCls} />
         </Field>
       </div>
+      <Field id="contact-company" label="Company (optional)">
+        <input id="contact-company" name="company" autoComplete="organization" value={values.company} onChange={set("company")} maxLength={120} className={inputCls} />
+      </Field>
       <Field id="contact-projectType" label="Project type" error={errors.projectType}>
         <select id="contact-projectType" name="projectType" value={values.projectType} onChange={set("projectType")} aria-invalid={!!errors.projectType} aria-describedby={errors.projectType ? "contact-projectType-error" : undefined} className={inputCls}>
           <option value="" disabled>
@@ -104,14 +107,32 @@ export function ContactForm() {
           ))}
         </select>
       </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field id="contact-budget" label="Budget (optional)">
+          <select id="contact-budget" name="budget" value={values.budget} onChange={set("budget")} className={inputCls}>
+            <option value="">Prefer not to say</option>
+            {budgets.map((b) => (
+              <option key={b}>{b}</option>
+            ))}
+          </select>
+        </Field>
+        <Field id="contact-timeline" label="Timeline (optional)">
+          <select id="contact-timeline" name="timeline" value={values.timeline} onChange={set("timeline")} className={inputCls}>
+            <option value="">Not decided</option>
+            {timelines.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </Field>
+      </div>
       <Field id="contact-message" label="Message" error={errors.message} hint="What takes up your team's time today, and what would you like to happen instead?">
         <textarea id="contact-message" name="message" rows={5} value={values.message} onChange={set("message")} maxLength={3000} aria-invalid={!!errors.message} aria-describedby={`contact-message-hint${errors.message ? " contact-message-error" : ""}`} className={`${inputCls} resize-y`} />
       </Field>
 
       {/* Honeypot: hidden from people and screen readers. */}
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-        <label htmlFor="contact-company">Company</label>
-        <input id="contact-company" name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={set("company")} />
+        <label htmlFor="contact-website">Website</label>
+        <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set("website")} />
       </div>
 
       <div className="flex flex-wrap items-center gap-4 pt-1">

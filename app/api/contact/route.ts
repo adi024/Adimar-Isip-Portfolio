@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
   // Bots: honeypot filled, or submitted faster than a person could type. Pretend success, send nothing.
   const tooFast = typeof body.startedAt === "number" && Date.now() - body.startedAt < MIN_FILL_MS;
-  if ((body.company ?? "").trim() !== "" || tooFast) {
+  if ((body.website ?? "").trim() !== "" || tooFast) {
     return NextResponse.json({ ok: true });
   }
 
@@ -65,9 +65,12 @@ export async function POST(request: Request) {
         name: body.name!.trim(),
         email: body.email!.trim(),
         projectType: body.projectType,
+        company: (body.company ?? "").trim().slice(0, 120),
+        budget: body.budget ?? "",
+        timeline: body.timeline ?? "",
         message: body.message!.trim(),
         submittedAt: new Date().toISOString(),
-        source: "portfolio",
+        source: "Portfolio contact form",
       }),
       signal: AbortSignal.timeout(8000),
       cache: "no-store",
