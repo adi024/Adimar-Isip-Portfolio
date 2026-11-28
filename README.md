@@ -1,79 +1,87 @@
-# AI Automation Portfolio
+# Adimar Isip: portfolio
 
-A single-page portfolio for an aspiring AI Automation Specialist (n8n workflow automation).
-Built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Lucide icons. No database, no
-API keys, no environment variables required.
+Portfolio site for an AI Automation Specialist & No-Code Solutions Developer.
+Next.js 15 (App Router), TypeScript, Tailwind CSS 4 and Lucide icons. Deployed on Vercel from this repository:
+every push to `main` redeploys the live site.
 
-## Run locally
+## Run it on your computer
 
 Requires Node.js 20.9 or newer.
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm run lint       # check code style
+npm run typecheck  # check types
+npm run build      # production build (run this before pushing)
 ```
 
-Other commands:
+## Where everything lives
 
-```bash
-npm run lint       # ESLint
-npm run typecheck  # TypeScript, no emit
-npm run build      # production build
-npm run start      # serve the production build
-```
+| To change                                              | Edit                   |
+| ------------------------------------------------------ | ---------------------- |
+| Name, title, headline, intro, email, LinkedIn, WhatsApp, photo, availability | `lib/site-config.ts` |
+| Page title and description for Google                  | `lib/site-config.ts` (`siteMeta`) |
+| Projects, workflow diagrams, statuses, links, screenshots | `data/projects.ts`  |
+| "Next builds" ideas                                    | `data/projects.ts` (`nextBuilds`) |
+| Services                                               | `data/services.ts`     |
+| Tools and technologies                                 | `data/tools.ts`        |
+| Graphic design gallery                                 | `data/designs.ts` + images in `public/designs/` |
+| Colours and fonts                                      | `app/globals.css`, `app/layout.tsx` |
 
-## Personalise it
+Empty values (or values starting with `REPLACE_`) are hidden instead of showing broken links.
 
-| What                                   | File                                          |
-| -------------------------------------- | --------------------------------------------- |
-| Name, monogram, email, LinkedIn, WhatsApp number, availability message, profile photo | `lib/site-config.ts` |
-| Page title and meta description        | `lib/site-config.ts` (`siteMeta`)             |
-| Projects, status, screenshots, links   | `data/projects.ts`                            |
-| Skills and levels                      | `data/skills.ts`                              |
-| Services                               | `data/services.ts`                            |
-| "How I Work" steps                     | `data/process.ts`                             |
-| Learning focus areas                   | `data/learning.ts`                            |
-| Colours and motion                     | `app/globals.css`                             |
+## Add a new project
 
-Values starting with `REPLACE_` are treated as "not set". Their buttons show as disabled (and
-are hidden in the footer) instead of becoming broken links. The email button becomes a real
-`mailto:` link as soon as you enter a valid address.
+1. Open `data/projects.ts` and copy an existing project object.
+2. Give it a new, unique `slug` (this becomes `/projects/your-slug`).
+3. Fill in the text fields. Set `status` honestly:
+   - `live`: running for real and verified
+   - `tested`: built and test-run, not switched on
+   - `built`: built but not re-checked on your current setup
+   - `concept`: not built yet (or add it to `nextBuilds` instead)
+4. For an automation, describe the workflow in `flow`: a list of stages, left to right. One node per stage is a
+   single step; several nodes in a stage are a split (give each a `branch` label like `"Spam"`) or several tools.
+   Node `kind` sets the colour: `trigger`, `app`, `ai`, `logic`, `human`, `output`.
+5. For a website, add a screenshot (see below) and the live link in `links`.
 
-### Add your photo
-Put the image in `public/` (for example `public/profile.jpg`) and set `profileImage` in
-`lib/site-config.ts`.
+The project card, its detail page, the sitemap and the "Next project" link all update automatically.
 
-### Update a project honestly
-1. Build the workflow in n8n.
-2. In `data/projects.ts`, change `status` to `"in-development"` or `"completed-demo"`.
-3. Add `evidence`: a screenshot saved in `public/projects/`, implementation notes, and a demo or
-   notes link. Never add a link or screenshot that does not exist.
-4. Skill labels in `data/skills.ts` automatically become "Applied in Demo Projects" for skills linked
-   to a project that is `"completed-demo"`.
+**Never put credentials, webhook URLs, Telegram chat IDs, private sheet links or API keys in these files.**
+They are published to everyone.
 
-### Add a new project
-Copy an object in `data/projects.ts`, give it a unique `slug`, and edit it. The grid and the
-detail panel pick it up automatically.
+## Add website screenshots
 
-## Deploy to Vercel through GitHub
+Take a 1440 × 900 screenshot of the site's homepage, save it as a JPG and put it at the path in that project's
+`screenshot.src`:
 
-1. Create an empty repository on GitHub.
-2. In this folder run:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-3. Go to <https://vercel.com/new>, sign in with GitHub, and import the repository.
-4. Keep the detected settings (Framework Preset: Next.js). No environment variables are needed.
-5. Click **Deploy**. Every push to `main` redeploys automatically.
-6. Optional: set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) in the Vercel
-   project settings so social preview links use your final domain.
+- `public/screenshots/brightkey-properties.jpg`
+- `public/screenshots/furniture-assembly-webflow.jpg`
 
-## Notes
-- The contact section uses a direct email button. There is deliberately no contact form, because a
-  form needs a real backend or a form service to work.
-- Animations respect `prefers-reduced-motion`.
+Until a file exists, the site shows a styled preview card instead of a broken image.
+
+## Add graphic design work
+
+1. Export the design (JPG or PNG, about 1080–1600 px wide) and put it in `public/designs/`.
+2. Add an entry to `data/designs.ts` with the file path, title, type, a one-paragraph description,
+   alt text describing what the image shows, and the image width and height in pixels.
+
+## Contact form
+
+The form posts to `app/api/contact/route.ts`, which validates the input, blocks bots (hidden field, too-fast
+submissions, rate limit) and forwards the message to an n8n webhook.
+
+It needs two environment variables in Vercel (Project → Settings → Environment Variables → Production):
+
+| Name                     | Value                                                   |
+| ------------------------ | ------------------------------------------------------- |
+| `CONTACT_WEBHOOK_URL`    | The **production** URL of your n8n contact webhook       |
+| `CONTACT_WEBHOOK_SECRET` | A long random string. n8n must check it in the `x-webhook-secret` header |
+
+Until both are set, the form doesn't pretend to send: it tells the visitor and offers a pre-filled email
+instead. After adding or changing them, redeploy.
+
+## Deploy
+
+Push to `main` on GitHub. Vercel builds and deploys automatically. Check the deployment in the Vercel
+dashboard; if a build fails, run `npm run build` locally to see the same error.

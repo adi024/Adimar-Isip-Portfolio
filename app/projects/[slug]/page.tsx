@@ -1,0 +1,174 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { FlowDiagram } from "@/components/FlowDiagram";
+import { EmailTriageSim } from "@/components/demos/EmailTriageSim";
+import { LeadTriageSim } from "@/components/demos/LeadTriageSim";
+import { LinkButton } from "@/components/ui/LinkButton";
+import { StatusBadge } from "@/components/ui/StatusBadge";
+import { getProject, projects } from "@/data/projects";
+import { hasPublicFile } from "@/lib/public-file";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: { title: project.title, description: project.summary, url: `/projects/${project.slug}`, type: "article" },
+  };
+}
+
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
+  const index = projects.findIndex((p) => p.slug === project.slug);
+  const next = projects[(index + 1) % projects.length];
+  const shot = project.screenshot && hasPublicFile(project.screenshot.src) ? project.screenshot : null;
+  const Sim = project.demo === "email-triage" ? EmailTriageSim : project.demo === "lead-triage" ? LeadTriageSim : null;
+
+  return (
+    <article className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pt-14">
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
+        <Link href="/#projects" className="hover:text-fg">
+          Projects
+        </Link>
+        <span aria-hidden="true"> / </span>
+        <span className="text-fg">{project.title}</span>
+      </nav>
+
+      <header className="mt-8 max-w-3xl">
+        <p className="text-subtle">{project.category}</p>
+        <h1 className="mt-2 text-balance text-4xl font-semibold leading-[1.05] sm:text-[3.4rem]">{project.title}</h1>
+        <div className="mt-5 flex flex-col gap-1">
+          <StatusBadge status={project.status} />
+          <p className="text-muted">{project.statusNote}</p>
+        </div>
+        <p className="mt-6 text-pretty text-xl leading-relaxed text-muted">{project.overview}</p>
+        {project.links.length > 0 ? (
+          <div className="mt-8 flex flex-wrap gap-3">
+            {project.links.map((l) => (
+              <LinkButton key={l.href} href={l.href} external>
+                {l.label}
+              </LinkButton>
+            ))}
+          </div>
+        ) : null}
+      </header>
+
+      {shot ? (
+        <div className="mt-12 overflow-hidden rounded-xl border border-line-strong">
+          <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1152px) 1088px, 100vw" className="h-auto w-full" priority />
+        </div>
+      ) : null}
+
+      <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div className="space-y-12">
+          <section aria-labelledby="problem">
+            <h2 id="problem" className="text-2xl font-semibold">
+              The problem
+            </h2>
+            <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">{project.problem}</p>
+          </section>
+          <section aria-labelledby="how">
+            <h2 id="how" className="text-2xl font-semibold">
+              {project.kind === "website" ? "How I built it" : "How it works"}
+            </h2>
+            <ol className="mt-4 space-y-4">
+              {project.solution.map((step, i) => (
+                <li key={i} className="grid grid-cols-[1.75rem_1fr] gap-3 leading-relaxed text-muted">
+                  <span className="font-display font-semibold text-fg">{i + 1}.</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+        <div className="space-y-12">
+          {project.flow ? (
+            <section aria-labelledby="diagram">
+              <h2 id="diagram" className="text-2xl font-semibold">
+                Workflow diagram
+              </h2>
+              <div className="mt-4">
+                <FlowDiagram stages={project.flow} title={`${project.title} workflow`} caption={project.flowCaption} />
+              </div>
+            </section>
+          ) : null}
+          <section aria-labelledby="tools">
+            <h2 id="tools" className="text-2xl font-semibold">
+              Tools and technologies
+            </h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {project.tools.map((t) => (
+                <li key={t} className="rounded-lg border border-line-strong bg-charcoal-800 px-3 py-1.5 text-sm">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div className="mt-16 grid gap-12 border-t border-line pt-14 md:grid-cols-2">
+        <section aria-labelledby="features">
+          <h2 id="features" className="text-2xl font-semibold">
+            Key features
+          </h2>
+          <BulletList items={project.features} dot="bg-blue" />
+        </section>
+        <section aria-labelledby="benefits">
+          <h2 id="benefits" className="text-2xl font-semibold">
+            What it does for a business
+          </h2>
+          <BulletList items={project.benefits} dot="bg-live" />
+        </section>
+      </div>
+
+      {Sim ? (
+        <section aria-labelledby="try" className="mt-16 border-t border-line pt-14">
+          <h2 id="try" className="text-2xl font-semibold">
+            Try it with sample data
+          </h2>
+          <div className="mt-6 max-w-3xl">
+            <Sim />
+          </div>
+        </section>
+      ) : null}
+
+      <nav aria-label="More projects" className="mt-20 flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+        <Link href="/#projects" className="text-muted hover:text-fg">
+          Back to all projects
+        </Link>
+        <Link href={`/projects/${next.slug}`} className="text-right">
+          <span className="block text-sm text-subtle">Next project</span>
+          <span className="font-display text-xl font-semibold text-blue-soft hover:underline hover:underline-offset-4">{next.title}</span>
+        </Link>
+      </nav>
+    </article>
+  );
+}
+
+function BulletList({ items, dot }: { items: string[]; dot: string }) {
+  return (
+    <ul className="mt-4 space-y-3">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 leading-relaxed text-muted">
+          <span className={`mt-[0.6rem] size-1.5 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}

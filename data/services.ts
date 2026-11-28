@@ -1,39 +1,67 @@
-import type { IconKey } from "@/lib/icons";
+/** Services shown in the Services section. The first one is shown largest. */
 
 export interface Service {
+  id: string;
   title: string;
-  description: string;
-  focus: string;
-  icon: IconKey;
+  /** What the client gets, in one or two sentences. */
+  value: string;
+  includes: string[];
+  /** Slugs from data/projects.ts that show this service in practice. */
+  proof: string[];
 }
 
 export const services: Service[] = [
   {
-    title: "Workflow Automation",
-    description:
-      "Connecting applications and automating repetitive business tasks using tools such as n8n.",
-    focus: "Practicing triggers, actions, and conditional logic.",
-    icon: "workflow",
+    id: "automation",
+    title: "AI automation & workflow development",
+    value:
+      "I connect the apps you already use so routine work runs on its own: new leads recorded, emails sorted, the right people notified, with AI handling the reading and drafting and a person approving anything important.",
+    includes: [
+      "Automated business processes in n8n",
+      "App integrations and data syncing",
+      "AI-powered steps: classifying, summarising, drafting",
+      "Automated notifications and reports",
+      "Troubleshooting and improving existing workflows",
+    ],
+    proof: ["ai-email-manager", "brightkey-inquiry-automation", "ai-lead-triage"],
   },
   {
-    title: "Data Synchronization",
-    description:
-      "Moving and organizing information between supported applications, spreadsheets, and APIs.",
-    focus: "Learning to map fields between sheets, apps, and JSON data.",
-    icon: "arrowsSync",
+    id: "no-code",
+    title: "No-code & low-code solutions",
+    value:
+      "Practical tools built without a long development project, so a process can be improved this month rather than next year.",
+    includes: [
+      "Business process automation",
+      "Workflow design and mapping",
+      "Connecting forms, sheets, email and chat apps",
+      "Simple internal tools on no-code platforms",
+    ],
+    proof: ["telegram-personal-assistant"],
   },
   {
-    title: "Email and Notification Automation",
-    description:
-      "Creating workflows for notifications, customer communications, and follow-up processes.",
-    focus: "Exploring notification flows and follow-up drafts with human approval.",
-    icon: "mail",
+    id: "websites",
+    title: "Website development",
+    value:
+      "A fast, responsive site that explains what you do and turns visitors into inquiries, with the contact form wired straight into your follow-up process.",
+    includes: [
+      "Responsive websites in Webflow",
+      "Custom-coded sites with Next.js",
+      "Deployment and hosting on Vercel",
+      "Landing pages and business websites",
+    ],
+    proof: ["brightkey-properties-website", "furniture-assembly-webflow"],
   },
   {
-    title: "AI-Powered Workflow Experiments",
-    description:
-      "Exploring ways to integrate AI into workflows for classification, information extraction, and draft generation.",
-    focus: "Experimenting with review safeguards so AI output is checked first.",
-    icon: "sparkles",
+    id: "design",
+    title: "AI-assisted graphic design",
+    value:
+      "Consistent visuals for your launches and social channels, made quickly with AI-assisted tools and finished by hand.",
+    includes: [
+      "Social media graphics",
+      "Promotional materials",
+      "Marketing visuals",
+      "AI-assisted visual content",
+    ],
+    proof: [],
   },
 ];

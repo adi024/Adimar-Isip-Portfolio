@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { navItems, siteConfig } from "@/lib/site-config";
@@ -18,7 +19,7 @@ export function Navbar() {
         toggleRef.current?.focus();
       }
     };
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -34,28 +35,28 @@ export function Navbar() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-ink-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-navy-950/85 backdrop-blur-md">
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a
-          href="#home"
+        <Link
+          href="/"
           aria-label={`${siteConfig.name}, back to top`}
           className="flex items-center gap-3 rounded-lg"
         >
-          <span className="text-base font-semibold tracking-tight">{siteConfig.name}</span>
-        </a>
+          <span className="font-display text-lg font-semibold tracking-tight">{siteConfig.name}</span>
+        </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks()}
         </ul>
 
         <div className="flex items-center gap-2">
-          <LinkButton href="#contact" className="hidden !px-4 !py-2 md:inline-flex">
-            Let&apos;s Talk
+          <LinkButton href="/#contact" className="hidden !px-4 !py-2 lg:inline-flex">
+            Let&apos;s Work Together
           </LinkButton>
           <button
             ref={toggleRef}
             type="button"
-            className="grid size-10 place-items-center rounded-lg border border-line-strong text-fg transition hover:bg-ink-800 md:hidden"
+            className="grid size-10 place-items-center rounded-lg border border-line-strong text-fg transition hover:bg-navy-800 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -66,27 +67,27 @@ export function Navbar() {
         </div>
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-line/70 bg-ink-950 md:hidden">
+      <div id="mobile-menu" hidden={!open} className="border-t border-line bg-navy-950 lg:hidden">
         <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4 sm:px-8">
           {navItems.map((item) => (
             <li key={item.href}>
-              <a
+              <Link
                 href={item.href}
                 onClick={close}
-                className="block rounded-lg px-3 py-3 text-base text-muted transition hover:bg-ink-800 hover:text-fg"
+                className="block rounded-lg px-3 py-3 text-base text-muted transition hover:bg-navy-800 hover:text-fg"
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li className="pt-2">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               onClick={close}
-              className="flex w-full items-center justify-center rounded-xl bg-accent px-5 py-3 text-sm font-medium text-ink-950"
+              className="flex w-full items-center justify-center rounded-xl bg-blue px-5 py-3 text-sm font-medium text-navy-950"
             >
-              Let&apos;s Talk
-            </a>
+              Let&apos;s Work Together
+            </Link>
           </li>
         </ul>
       </div>
@@ -97,12 +98,12 @@ export function Navbar() {
 function navLinks() {
   return navItems.map((item) => (
     <li key={item.href}>
-      <a
+      <Link
         href={item.href}
         className="rounded-lg px-3 py-2 text-sm text-muted transition hover:text-fg"
       >
         {item.label}
-      </a>
+      </Link>
     </li>
   ));
 }

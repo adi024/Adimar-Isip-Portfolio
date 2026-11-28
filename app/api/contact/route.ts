@@ -1,0 +1,81 @@
+import { NextResponse } from "next/server";
+import { validateContact, type ContactPayload } from "@/lib/contact";
+
+/**
+ * Contact form endpoint.
+ *
+ * Delivery is configured with two environment variables in Vercel
+ * (Project → Settings → Environment Variables). They are server-only and never sent to the browser:
+ *   CONTACT_WEBHOOK_URL     the n8n production webhook URL that receives messages
+ *   CONTACT_WEBHOOK_SECRET  a long random string; n8n checks it in the "x-webhook-secret" header
+ *
+ * Until both are set, the endpoint answers 503 "not_configured" and the form offers email instead.
+ */
+
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const MIN_FILL_MS = 3000;
+// Best-effort limit per server instance. Enough to stop casual abuse of a portfolio form.
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
+export async function POST(request: Request) {
+  let body: Partial<ContactPayload>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+  }
+
+  // Bots: honeypot filled, or submitted faster than a person could type. Pretend success, send nothing.
+  const tooFast = typeof body.startedAt === "number" && Date.now() - body.startedAt < MIN_FILL_MS;
+  if ((body.company ?? "").trim() !== "" || tooFast) {
+    return NextResponse.json({ ok: true });
+  }
+
+  const errors = validateContact(body);
+  if (Object.keys(errors).length > 0) {
+    return NextResponse.json({ error: "validation", errors }, { status: 422 });
+  }
+
+  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  if (rateLimited(ip)) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  }
+
+  const url = process.env.CONTACT_WEBHOOK_URL;
+  const secret = process.env.CONTACT_WEBHOOK_SECRET;
+  if (!url || !secret) {
+    return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  }
+
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-webhook-secret": secret },
+      body: JSON.stringify({
+        name: body.name!.trim(),
+        email: body.email!.trim(),
+        projectType: body.projectType,
+        message: body.message!.trim(),
+        submittedAt: new Date().toISOString(),
+        source: "portfolio",
+      }),
+      signal: AbortSignal.timeout(8000),
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`Webhook answered ${res.status}`);
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("Contact delivery failed:", error instanceof Error ? error.message : error);
+    return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
+  }
+}

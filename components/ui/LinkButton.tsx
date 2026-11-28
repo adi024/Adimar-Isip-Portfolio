@@ -1,9 +1,10 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "quiet";
 
 interface LinkButtonProps {
-  /** When undefined the button is shown as disabled, never as a dead link. */
+  /** When undefined the button is not rendered as a link, never as a dead link. */
   href?: string;
   variant?: Variant;
   external?: boolean;
@@ -12,34 +13,17 @@ interface LinkButtonProps {
 }
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition duration-200";
+  "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[0.95rem] font-semibold transition-colors duration-150";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-accent text-ink-950 shadow-[0_8px_24px_-10px_rgb(77_141_255/0.7)] hover:-translate-y-0.5 hover:bg-[#6fa3ff]",
-  secondary:
-    "border border-line-strong bg-ink-800/70 text-fg hover:-translate-y-0.5 hover:border-accent/60 hover:bg-ink-700",
+  primary: "bg-blue text-navy-950 hover:bg-blue-soft",
+  secondary: "border border-line-strong text-fg hover:border-blue/70 hover:bg-navy-800",
+  quiet: "px-0 py-0 text-blue-soft underline-offset-4 hover:underline",
 };
 
-export function LinkButton({
-  href,
-  variant = "primary",
-  external = false,
-  children,
-  className = "",
-}: LinkButtonProps) {
+export function LinkButton({ href, variant = "primary", external = false, children, className = "" }: LinkButtonProps) {
   const styles = `${base} ${variants[variant]} ${className}`;
-
-  if (!href) {
-    return (
-      <span
-        aria-disabled="true"
-        className={`${base} border border-line bg-ink-800/40 text-muted ${className} cursor-not-allowed`}
-      >
-        {children}
-      </span>
-    );
-  }
+  if (!href) return null;
 
   if (external) {
     return (
@@ -49,10 +33,16 @@ export function LinkButton({
       </a>
     );
   }
-
+  if (href.startsWith("mailto:") || href.startsWith("#")) {
+    return (
+      <a href={href} className={styles}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <a href={href} className={styles}>
+    <Link href={href} className={styles}>
       {children}
-    </a>
+    </Link>
   );
 }

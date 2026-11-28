@@ -1,104 +1,75 @@
 import Image from "next/image";
-import { Repeat, Route, Search, TrendingUp, type LucideIcon } from "lucide-react";
-import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/lib/site-config";
 
-const principles: { icon: LucideIcon; title: string; text: string }[] = [
+const strengths = [
   {
-    icon: Search,
-    title: "Curious about systems",
-    text: "I like to understand how tools talk to each other before I connect them.",
+    term: "I listen before I build",
+    detail:
+      "Customer support taught me to understand what someone actually needs before solving it. I start every project by asking how the work is done today.",
   },
   {
-    icon: Repeat,
-    title: "Focused on repetitive work",
-    text: "Copying, pasting, and re-sending are the tasks I most want to hand to a workflow.",
+    term: "I think in procedures",
+    detail:
+      "Operations work trained me to follow a process step by step and catch small details. I map a workflow the same way: what starts it, what must happen, and what can go wrong.",
   },
   {
-    icon: Route,
-    title: "Methodical by habit",
-    text: "I break a process into triggers, data, and outcomes, then test each part.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Committed to improving",
-    text: "Every project is a chance to build something more reliable than the last.",
+    term: "I test, then label honestly",
+    detail:
+      "Every project on this site shows its real status: live, tested, or still an idea. You always know what exists.",
   },
 ];
 
 export function About() {
-  const { profileImage, name, professionalTitle, location, availabilityMessage } = siteConfig;
-
+  const photo = siteConfig.profileImage;
   return (
-    <Section id="about" title="Building Smarter Systems, One Workflow at a Time.">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-        <div className="space-y-5 text-pretty text-lg leading-relaxed text-muted lg:col-span-7">
-          <p>
-            I&apos;m transitioning into the automation field, and I&apos;m approaching it the way I
-            approach any new system: by learning how the pieces fit together, then building to
-            test my understanding.
-          </p>
-          <p>
-            My skills so far come from structured online courses, tutorials, and hands-on
-            experimentation with n8n. I know my way around its fundamentals, including its nodes
-            and what each one is for, and I&apos;m now turning that knowledge into practical
-            demonstration projects.
-          </p>
-          <p>
-            I&apos;m drawn to the small, repetitive tasks that quietly use up a team&apos;s day:
-            moving data between tools, sending the same notification again and again, sorting
-            incoming messages. A reliable workflow can take over that routine so people can spend
-            their time on work that needs judgment.
-          </p>
-          <blockquote className="border-l-2 border-accent pl-5 text-xl leading-relaxed text-fg">
-            I&apos;m focused on understanding not just how to automate a task, but why it should be
-            automated and how the workflow can make everyday business operations simpler.
-          </blockquote>
-        </div>
-
-        <aside className="lg:col-span-5" aria-label="About me summary">
-          <div className="rounded-2xl border border-line bg-ink-900/70 p-6">
-            <div className="flex items-center gap-4">
-              {profileImage ? (
-                <Image
-                  src={profileImage.src}
-                  alt={profileImage.alt}
-                  width={profileImage.width}
-                  height={profileImage.height}
-                  className="size-28 shrink-0 rounded-2xl border border-line-strong object-cover"
-                />
-              ) : (
-                <div
-                  aria-hidden="true"
-                  className="grid size-28 shrink-0 place-items-center rounded-2xl border border-line-strong bg-ink-800 text-3xl font-semibold text-accent"
-                >
-                  {siteConfig.monogram.slice(0, 3)}
-                </div>
-              )}
+    <section id="about" aria-labelledby="about-heading" className="border-y border-line bg-navy-900 py-20 sm:py-28">
+      <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <div>
+          <h2 id="about-heading" className="text-balance text-3xl font-semibold sm:text-[2.6rem] sm:leading-[1.1]">
+            From operations to automation
+          </h2>
+          <div className="mt-6 max-w-[62ch] space-y-5 text-lg leading-relaxed text-muted">
+            <p>
+              My background is in customer support and aviation-related operations. That work built the habits I bring
+              to automation: clear communication, careful problem-solving, attention to detail, and thinking about work
+              as a process from start to finish.
+            </p>
+            <p>
+              Now I build those processes as workflows. I learn fast through courses, documentation and hands-on
+              projects, and I keep a person in control wherever it matters: AI drafts, checks block bad data, and alerts
+              go out when something fails.
+            </p>
+            <p>
+              I&apos;m early in my automation career, and the work here is work I have built myself. If your team loses hours
+              to copying data, chasing inquiries or sorting messages, I&apos;d like to help you get that time back.
+            </p>
+          </div>
+          {photo ? (
+            <div className="mt-8 flex items-center gap-4">
+              <Image
+                src={photo.src}
+                alt=""
+                width={56}
+                height={56}
+                className="size-14 rounded-full border border-line-strong object-cover"
+              />
               <div>
-                <p className="text-lg font-semibold">{name}</p>
-                <p className="text-sm text-muted">{professionalTitle}</p>
+                <p className="font-semibold">{siteConfig.name}</p>
+                <p className="text-sm text-muted">{siteConfig.availability}</p>
               </div>
             </div>
-            <p className="mt-5 border-t border-line pt-5 text-sm leading-relaxed text-muted">
-              {availabilityMessage}
-            </p>
-            {location ? <p className="mt-2 text-sm text-muted">{location}</p> : null}
-          </div>
-        </aside>
-      </div>
+          ) : null}
+        </div>
 
-      <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {principles.map(({ icon: PrincipleIcon, title, text }) => (
-          <li key={title} className="reveal">
-            <div className="h-full rounded-2xl border border-line bg-ink-900/60 p-5">
-              <PrincipleIcon className="size-5 text-accent" aria-hidden="true" />
-              <h3 className="mt-4 text-base font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+        <dl className="divide-y divide-line self-start border-y border-line">
+          {strengths.map((s) => (
+            <div key={s.term} className="py-6">
+              <dt className="font-display text-xl font-semibold">{s.term}</dt>
+              <dd className="mt-2 leading-relaxed text-muted">{s.detail}</dd>
             </div>
-          </li>
-        ))}
-      </ul>
-    </Section>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }

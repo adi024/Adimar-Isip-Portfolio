@@ -1,0 +1,44 @@
+/** Shared by the contact form (browser) and the /api/contact route (server). */
+
+export const projectTypes = [
+  "Workflow automation (n8n)",
+  "AI-powered workflow",
+  "No-code / low-code solution",
+  "Website development",
+  "Graphic design",
+  "Something else",
+] as const;
+
+export interface ContactPayload {
+  name: string;
+  email: string;
+  projectType: string;
+  message: string;
+  /** Honeypot. Real visitors never see or fill this field. */
+  company?: string;
+  /** When the form was first shown (ms). Very fast submissions are treated as bots. */
+  startedAt?: number;
+}
+
+export type ContactErrors = Partial<Record<"name" | "email" | "projectType" | "message", string>>;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function validateContact(p: Partial<ContactPayload>): ContactErrors {
+  const errors: ContactErrors = {};
+  const name = (p.name ?? "").trim();
+  const email = (p.email ?? "").trim();
+  const message = (p.message ?? "").trim();
+
+  if (name.length < 2) errors.name = "Enter your name.";
+  else if (name.length > 80) errors.name = "Use 80 characters or fewer.";
+
+  if (!EMAIL_RE.test(email) || email.length > 120) errors.email = "Enter a valid email address, like name@company.com.";
+
+  if (!projectTypes.includes(p.projectType as (typeof projectTypes)[number])) errors.projectType = "Choose a project type.";
+
+  if (message.length < 10) errors.message = "Tell me a little more: at least 10 characters.";
+  else if (message.length > 3000) errors.message = "Keep the message under 3,000 characters.";
+
+  return errors;
+}

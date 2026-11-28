@@ -1,29 +1,25 @@
 import { About } from "@/components/About";
+import { AutomationDemos } from "@/components/AutomationDemos";
 import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import { Design } from "@/components/Design";
+import { FeaturedProjects } from "@/components/FeaturedProjects";
 import { Hero } from "@/components/Hero";
-import { LearningJourney } from "@/components/LearningJourney";
-import { Navbar } from "@/components/Navbar";
-import { Process } from "@/components/Process";
-import { Projects } from "@/components/Projects";
 import { Services } from "@/components/Services";
-import { Skills } from "@/components/Skills";
+import { Tools } from "@/components/Tools";
+import { Websites } from "@/components/Websites";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <Navbar />
-      <main id="main">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Services />
-        <Process />
-        <LearningJourney />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero />
+      <Services />
+      <FeaturedProjects />
+      <AutomationDemos />
+      <Websites />
+      <Design />
+      <About />
+      <Tools />
+      <Contact />
     </>
   );
 }

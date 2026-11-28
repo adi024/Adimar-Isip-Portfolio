@@ -1,18 +1,22 @@
-import { statusMeta, type ProjectStatus } from "@/data/projects";
+import type { ProjectStatus } from "@/data/projects";
 
-const styles: Record<ProjectStatus, string> = {
-  "planned-demo": "border-amber/40 bg-amber/10 text-amber",
-  "in-development": "border-accent/40 bg-accent/10 text-accent",
-  "completed-demo": "border-teal/40 bg-teal/10 text-teal",
+const meta: Record<ProjectStatus, { label: string; dot: string; text: string }> = {
+  live: { label: "Live", dot: "bg-live", text: "text-live" },
+  tested: { label: "Tested, not switched on", dot: "bg-tested", text: "text-tested" },
+  built: { label: "Built", dot: "bg-blue-soft", text: "text-blue-soft" },
+  concept: { label: "Concept, not built yet", dot: "bg-subtle", text: "text-muted" },
 };
 
+export function statusLabel(status: ProjectStatus) {
+  return meta[status].label;
+}
+
 export function StatusBadge({ status }: { status: ProjectStatus }) {
+  const m = meta[status];
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${styles[status]}`}
-    >
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-      {statusMeta[status].label}
+    <span className={`inline-flex items-center gap-2 text-sm font-medium ${m.text}`}>
+      <span className={`size-2 rounded-full ${m.dot}`} aria-hidden="true" />
+      {m.label}
     </span>
   );
 }

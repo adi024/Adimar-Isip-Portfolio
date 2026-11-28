@@ -1,63 +1,50 @@
+import Link from "next/link";
 import { CurrentYear } from "@/components/ui/CurrentYear";
-import { LinkedinIcon, WhatsappIcon } from "@/components/ui/BrandIcons";
-import { Mail } from "lucide-react";
 import { getEmailHref, getExternalHref, getWhatsAppHref, navItems, siteConfig } from "@/lib/site-config";
 
 export function Footer() {
-  const email = getEmailHref();
-  const linkedin = getExternalHref(siteConfig.linkedinUrl);
-  const whatsapp = getWhatsAppHref();
-  const socials = [
-    { label: "Email", href: email, icon: <Mail className="size-4" aria-hidden="true" />, external: false },
-    { label: "LinkedIn", href: linkedin, icon: <LinkedinIcon className="size-4" />, external: true },
-    { label: "WhatsApp", href: whatsapp, icon: <WhatsappIcon className="size-4" />, external: true },
-  ].filter((item) => item.href);
+  const links = [
+    { label: "Email", href: getEmailHref(), external: false },
+    { label: "LinkedIn", href: getExternalHref(siteConfig.linkedinUrl), external: true },
+    { label: "WhatsApp", href: getWhatsAppHref(), external: true },
+    { label: "GitHub", href: getExternalHref(siteConfig.githubUrl), external: true },
+  ].filter((l) => l.href);
 
   return (
-    <footer className="border-t border-line/70">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="border-t border-line">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="text-lg font-semibold">{siteConfig.name}</p>
-          <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">{siteConfig.tagline}</p>
+          <p className="font-display text-lg font-semibold">{siteConfig.name}</p>
+          <p className="mt-1 text-sm text-muted">{siteConfig.professionalTitle}</p>
         </div>
-
-        <nav aria-label="Footer">
-          <p className="text-sm font-medium">Navigate</p>
-          <ul className="mt-3 space-y-2">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="text-sm text-muted transition hover:text-fg">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {navItems.map((item) => (
+            <Link key={item.href} href={item.href} className="text-muted hover:text-fg">
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/#contact" className="text-muted hover:text-fg">
+            Contact
+          </Link>
         </nav>
-
-        {socials.length > 0 ? (
-          <div>
-            <p className="text-sm font-medium">Connect</p>
-            <ul className="mt-3 space-y-2">
-              {socials.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-fg"
-                  >
-                    {item.icon}
-                    {item.label}
-                    {item.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {links.map((l) => (
+            <li key={l.label}>
+              <a
+                href={l.href}
+                {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="text-muted hover:text-fg"
+              >
+                {l.label}
+                {l.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div className="border-t border-line/70 py-6 text-center text-sm text-muted">
-        &copy; <CurrentYear fallback={new Date().getFullYear()} /> {siteConfig.name}. All rights reserved.
-      </div>
+      <p className="border-t border-line py-6 text-center text-sm text-subtle">
+        &copy; <CurrentYear fallback={new Date().getFullYear()} /> {siteConfig.name}. Built with Next.js and deployed on Vercel.
+      </p>
     </footer>
   );
 }

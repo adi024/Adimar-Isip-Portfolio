@@ -1,358 +1,365 @@
-import type { IconKey } from "@/lib/icons";
-
 /**
- * PROJECT DATA
- * ------------
- * To add a project, copy one object below and give it a new `slug`.
- * To update a project once you have really built it:
- *   1. Change `status` to "completed-demo".
- *   2. Fill in `evidence` (screenshot, notes, demo link).
- *   3. Review the wording so it describes what you actually built.
- * Skill labels in data/skills.ts upgrade automatically when a linked
- * project becomes "completed-demo".
+ * ============================================================
+ *  PROJECTS: edit this file to add or update your work.
+ * ============================================================
+ * Every project page, card, diagram and demo is built from this list.
+ *
+ * Status rules (keep them honest):
+ *  - "live"    : running for real and verified (for example, real webhook runs succeeded).
+ *  - "tested"  : built and test-run successfully, but not switched on.
+ *  - "built"   : built, but not re-verified on the current setup.
+ *  - "concept" : an idea that has not been built yet.
+ *
+ * Never add credentials, webhook URLs, chat IDs or private sheet links here.
+ * This file is published to visitors.
  */
 
-export type ProjectStatus = "planned-demo" | "in-development" | "completed-demo";
-export type StepKind = "trigger" | "process" | "ai" | "decision" | "action" | "human";
-export type StepControl = "automated" | "human";
+export type ProjectStatus = "live" | "tested" | "built" | "concept";
+export type ProjectKind = "automation" | "website";
 
-export interface WorkflowStep {
-  id: string;
-  kind: StepKind;
-  title: string;
+/** What a step in a workflow diagram is. Controls its colour and icon. */
+export type NodeKind = "trigger" | "app" | "ai" | "logic" | "human" | "output";
+
+export interface FlowNode {
+  label: string;
   detail: string;
-  icon: IconKey;
-  control: StepControl;
+  kind: NodeKind;
+  /** Optional label on the path into this node, for example "Needs a reply". */
+  branch?: string;
 }
 
-export interface ProjectEvidence {
-  demoUrl?: string;
-  notesUrl?: string;
-  repoUrl?: string;
-  /** Put the image in /public/projects and reference it like "/projects/order-flow.png" */
-  screenshot?: { src: string; alt: string; width: number; height: number };
-  implementationNotes?: string[];
+/**
+ * A workflow diagram is a list of stages, left to right.
+ * A stage with one node is a single step. A stage with several nodes is a split:
+ * the workflow takes one of those paths, or calls several tools.
+ */
+export type FlowStage = FlowNode[];
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+export interface Screenshot {
+  /** Path inside /public */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
 export interface Project {
   slug: string;
   title: string;
+  category: string;
+  kind: ProjectKind;
   status: ProjectStatus;
+  /** One plain sentence explaining the status. Shown next to the badge. */
+  statusNote: string;
+  /** Card text: one or two sentences. */
   summary: string;
+  overview: string;
   problem: string;
-  solution: string;
+  /** How it works, as short paragraphs in order. */
+  solution: string[];
+  flow?: FlowStage[];
+  flowCaption?: string;
+  /** Short facts used in the demos section. */
+  trigger?: string;
+  output?: string;
   tools: string[];
-  steps: WorkflowStep[];
-  breakdown: {
-    trigger: string;
-    processing: string[];
-    outputs: string[];
-  };
-  oversight?: { automated: string[]; human: string[] };
-  safeguards?: string[];
-  errorHandling: string[];
-  learningGoals: string[];
-  evidence?: ProjectEvidence;
+  features: string[];
+  benefits: string[];
+  links: ProjectLink[];
+  screenshot?: Screenshot;
+  /** Which interactive simulation belongs to this project, if any. */
+  demo?: "email-triage" | "lead-triage";
 }
-
-export const statusOrder: ProjectStatus[] = ["planned-demo", "in-development", "completed-demo"];
-
-export const statusMeta: Record<ProjectStatus, { label: string; statement: string }> = {
-  "planned-demo": {
-    label: "Planned Demo",
-    statement:
-      "This is a proposed workflow. It has not been built or tested yet, and no results are claimed.",
-  },
-  "in-development": {
-    label: "In Development",
-    statement: "This workflow is currently being built. Details may change as I test it.",
-  },
-  "completed-demo": {
-    label: "Completed Demo",
-    statement:
-      "This is a demonstration workflow that I built and tested myself. It is not a client project.",
-  },
-};
 
 export const projects: Project[] = [
   {
-    slug: "ecommerce-order-processing",
-    title: "E-commerce Order Processing Automation",
-    status: "planned-demo",
+    slug: "ai-email-manager",
+    title: "AI Email Manager with Telegram approval",
+    category: "AI automation · n8n",
+    kind: "automation",
+    status: "tested",
+    statusNote: "Test runs completed on my self-hosted n8n. Not switched on for a live inbox yet.",
     summary:
-      "Turn each new online order into a tracked spreadsheet row and a notification email, without copying data by hand.",
+      "Sorts incoming Gmail into eight labelled categories, drafts replies with AI, and sends nothing until I approve it on Telegram.",
+    overview:
+      "A single n8n workflow of more than 70 nodes that reads each new email, decides what it is and how urgent it is, labels it in Gmail, and prepares a reply when one is needed. Every draft goes to Telegram first, with Approve & Send, Reject and Edit buttons.",
     problem:
-      "Manually transferring new online orders into tracking spreadsheets and sending notifications creates repetitive work. Copying by hand also makes typos and missed orders more likely.",
-    solution:
-      "A workflow that listens for new Shopify order events, checks and extracts the order details, adds a row to a Google Sheet, and sends an order notification email.",
-    tools: ["n8n", "Shopify", "Google Sheets", "Email (SMTP or Gmail node)"],
-    steps: [
-      {
-        id: "order-event",
-        kind: "trigger",
-        title: "Shopify order event",
-        detail: "A new order starts the workflow.",
-        icon: "shoppingBag",
-        control: "automated",
-      },
-      {
-        id: "validate-extract",
-        kind: "process",
-        title: "Validate and extract",
-        detail: "Check required fields and pull out the order details.",
-        icon: "filter",
-        control: "automated",
-      },
-      {
-        id: "add-row",
-        kind: "action",
-        title: "Add row to Google Sheets",
-        detail: "Write the order into the tracking sheet.",
-        icon: "table",
-        control: "automated",
-      },
-      {
-        id: "send-email",
-        kind: "action",
-        title: "Send notification email",
-        detail: "Email a short summary of the new order.",
-        icon: "mail",
-        control: "automated",
-      },
+      "A busy inbox mixes job offers, invoices, newsletters and scams. Sorting it by hand eats time every day, and fully automatic AI replies are risky: one wrong answer to a client, or any answer to a phishing email, can do real damage.",
+    solution: [
+      "A Gmail trigger checks the inbox every minute. Emails that are already in the log are skipped, so nothing is processed twice.",
+      "An OpenAI model (gpt-4o-mini) returns a structured result: one of eight categories, a priority, a short summary, and whether a real person expects a reply. The prompt treats the email as untrusted text, so instructions hidden inside an email are ignored.",
+      "The workflow applies the matching Gmail label and stars high-priority emails.",
+      "When a reply is needed, a second AI step reads the thread and writes a draft. If it does not have the facts to answer safely, it writes nothing and flags the email for manual review instead.",
+      "The draft arrives on Telegram. Only my account can act on it. I can approve, reject, or reply with an instruction such as “make it shorter” and the AI rewrites the draft.",
+      "Gmail sends the reply in the original thread only after approval. Every status change is logged, and a failure anywhere sends me an alert.",
     ],
-    breakdown: {
-      trigger:
-        "A Shopify order event, such as a new order being created, starts the workflow. It would be received through n8n's Shopify trigger or a webhook.",
-      processing: [
-        "Confirm the payload contains the fields the workflow needs",
-        "Extract the order ID, line items, totals, and customer contact details",
-        "Map the extracted values to the spreadsheet's columns",
-        "Check whether the order ID is already in the sheet",
+    flow: [
+      [{ kind: "trigger", label: "New email", detail: "Gmail, checked every minute" }],
+      [{ kind: "logic", label: "Skip duplicates", detail: "Checks the email log" }],
+      [{ kind: "ai", label: "Classify", detail: "Category, priority, summary, reply needed?" }],
+      [{ kind: "app", label: "Label in Gmail", detail: "Category label, star if urgent" }],
+      [
+        { kind: "ai", label: "Draft a reply", detail: "Reads the thread, or flags for review", branch: "Reply needed" },
+        { kind: "output", label: "Log only", detail: "Newsletters, receipts, spam", branch: "No reply" },
       ],
-      outputs: [
-        "A new row in the Google Sheets order tracker",
-        "A notification email summarising the order",
-      ],
-    },
-    errorHandling: [
-      "Stop and flag orders with missing or malformed fields instead of writing partial rows",
-      "Use the order ID to avoid duplicate rows if the same event arrives twice",
-      "Send a failure alert from a separate n8n error workflow when a step fails",
-      "Retry temporary failures such as rate limits, and record what could not be processed",
-      "Test with sample payloads covering multiple items, missing fields, and special characters",
+      [{ kind: "human", label: "Approve on Telegram", detail: "Approve & Send, Reject or Edit" }],
+      [{ kind: "output", label: "Send reply", detail: "Gmail, in the original thread" }],
     ],
-    learningGoals: [
-      "Reading webhook and event payloads",
-      "Mapping JSON fields to spreadsheet columns",
-      "Designing for duplicates and retries",
-      "Setting up n8n error workflows",
+    flowCaption:
+      "Simplified from the real workflow. The full version also has the Telegram edit loop, a one-time Gmail label setup and an error alert.",
+    trigger: "A new email arrives in Gmail.",
+    output: "A labelled inbox, plus reply drafts waiting on Telegram for approval.",
+    tools: ["n8n (self-hosted)", "Gmail", "OpenAI", "Telegram Bot", "n8n Data Tables"],
+    features: [
+      "Eight categories with a fixed tie-break order, so every email gets exactly one label",
+      "Draft replies grounded in the thread, with rules against inventing dates, prices or commitments",
+      "A manual-review path when the AI is not confident",
+      "Approve, reject or edit from Telegram, including AI rewrites from a short instruction",
+      "Duplicate protection and a status log: pending, sent, rejected, manual review",
+      "Failure alerts on Telegram",
     ],
+    benefits: [
+      "Less time spent sorting email by hand",
+      "Faster replies without giving up control of what gets sent",
+      "Suspicious emails are labelled and never answered automatically",
+    ],
+    links: [],
+    demo: "email-triage",
   },
   {
-    slug: "lead-capture-follow-up",
-    title: "Automated Lead Capture and Follow-Up",
-    status: "planned-demo",
+    slug: "brightkey-inquiry-automation",
+    title: "Website inquiry automation",
+    category: "Automation · n8n + website",
+    kind: "automation",
+    status: "live",
+    statusNote:
+      "Running and connected to the Brightkey demo website. Brightkey is a fictional business I built for this portfolio.",
     summary:
-      "Collect form leads in one place, notify the team, and prepare a follow-up that a person approves before it goes out.",
+      "Each form submission on the Brightkey site is checked, saved and emailed to the owner within seconds.",
+    overview:
+      "The inquiry and viewing-request forms on the Brightkey Properties demo site post to an n8n webhook. The workflow checks that the request really came from the website, stores it, confirms receipt to the site, and emails the full details.",
     problem:
-      "Small businesses may receive leads through forms and need a consistent way to organise and follow up with them. Without one, leads can sit in an inbox or get answered late.",
-    solution:
-      "A workflow that takes each form submission, validates the lead's details, saves the lead to a spreadsheet or CRM, notifies the team, and prepares a follow-up draft for a person to approve.",
-    tools: ["n8n", "A form tool with webhook support", "Google Sheets or a CRM", "Email"],
-    steps: [
-      {
-        id: "form-submission",
-        kind: "trigger",
-        title: "Form submission",
-        detail: "A new lead submits the form.",
-        icon: "clipboardList",
-        control: "automated",
-      },
-      {
-        id: "validate-lead",
-        kind: "process",
-        title: "Validate lead details",
-        detail: "Check required fields and the email format.",
-        icon: "filter",
-        control: "automated",
-      },
-      {
-        id: "save-lead",
-        kind: "action",
-        title: "Save the lead",
-        detail: "Add it to a spreadsheet or CRM.",
-        icon: "database",
-        control: "automated",
-      },
-      {
-        id: "notify-team",
-        kind: "action",
-        title: "Send a notification",
-        detail: "Tell the team a new lead arrived.",
-        icon: "bell",
-        control: "automated",
-      },
-      {
-        id: "prepare-follow-up",
-        kind: "human",
-        title: "Prepare follow-up",
-        detail: "Draft a message. A person approves it before sending.",
-        icon: "userCheck",
-        control: "human",
-      },
+      "Website forms often land in an inbox nobody checks, or disappear entirely. A property business needs every inquiry recorded and the right person told straight away.",
+    solution: [
+      "The website sends each submission to an n8n webhook with a shared secret in the request header.",
+      "Requests without the right secret are rejected, so random traffic cannot create fake inquiries.",
+      "Valid inquiries are formatted and saved to a data table: contact details, property, assigned advisor, preferred date and viewing mode.",
+      "The website gets an immediate confirmation, then Gmail sends the inquiry details to the owner.",
     ],
-    breakdown: {
-      trigger:
-        "A form submission, delivered to n8n through a webhook, starts the workflow each time a new lead comes in.",
-      processing: [
-        "Check that required fields are present and the email address looks valid",
-        "Tidy the data, for example trimming spaces and standardising names",
-        "Check whether the lead's email is already saved",
-        "Fill a follow-up message template with the lead's details",
+    flow: [
+      [{ kind: "trigger", label: "Form submitted", detail: "Brightkey website to n8n webhook" }],
+      [
+        { kind: "logic", label: "Check secret", detail: "Only the real site gets through", branch: "Valid" },
+        { kind: "output", label: "Reject", detail: "Returns 401", branch: "Invalid" },
       ],
-      outputs: [
-        "A saved lead record in a spreadsheet or CRM",
-        "An internal notification with the lead's details",
-        "A draft follow-up message waiting for approval",
-      ],
-    },
-    oversight: {
-      automated: [
-        "Receive the form submission",
-        "Validate and clean the lead details",
-        "Save the lead record",
-        "Send the internal notification",
-        "Prepare a draft follow-up from a template",
-      ],
-      human: [
-        "Review the lead and the draft message",
-        "Edit the draft where it needs a personal touch",
-        "Approve and send the follow-up",
-        "Decide how to handle incomplete or unusual leads",
-      ],
-    },
-    safeguards: [
-      "No follow-up is sent automatically in the first version",
-      "Leads that fail validation go to a review list instead of being discarded",
-      "Only the information needed for follow-up is stored",
+      [{ kind: "app", label: "Save inquiry", detail: "n8n data table" }],
+      [{ kind: "output", label: "Confirm to site", detail: "Visitor sees success" }],
+      [{ kind: "app", label: "Email the owner", detail: "All inquiry details, via Gmail" }],
     ],
-    errorHandling: [
-      "Flag submissions with missing or invalid contact details",
-      "Check the email address before saving to avoid duplicate leads",
-      "Alert me when saving or notifying fails",
-      "Test with incomplete, duplicate, and spam-like submissions",
+    flowCaption: "This is the complete workflow: seven nodes.",
+    trigger: "A visitor submits the inquiry or viewing form on the website.",
+    output: "A stored inquiry record and an email notification.",
+    tools: ["n8n (self-hosted)", "Webhook", "n8n Data Tables", "Gmail", "Next.js", "Vercel"],
+    features: [
+      "Shared-secret check on every request",
+      "Handles general inquiries and viewing requests with date and viewing mode",
+      "Records the property and the advisor assigned to it",
+      "Responds to the website before sending the email, so visitors are not kept waiting",
     ],
-    learningGoals: [
-      "Receiving form data through a webhook",
-      "Validating and cleaning input data",
-      "Designing clear human approval points",
-      "Choosing between a spreadsheet and a CRM for lead storage",
+    benefits: [
+      "No inquiry is lost in an unchecked inbox",
+      "Every lead is stored in one place for follow-up",
+      "Fake submissions are blocked before they reach the database",
     ],
+    links: [{ label: "Try the live form", href: "https://brightkey-properties.vercel.app/#contact" }],
   },
   {
-    slug: "ai-customer-inquiry-assistant",
-    title: "AI-Powered Customer Inquiry Assistant",
-    status: "planned-demo",
+    slug: "ai-lead-triage",
+    title: "AI lead triage for website inquiries",
+    category: "AI automation · n8n",
+    kind: "automation",
+    status: "tested",
+    statusNote:
+      "Passed a test run on my self-hosted n8n. Not switched on yet: the simpler workflow above handles the live form today.",
     summary:
-      "Sort incoming customer questions, draft replies with an AI model, and send anything uncertain or sensitive to a person.",
+      "Scores each inquiry from 0 to 100 with Gemini, logs it to a monthly Google Sheet and emails the advisor a suggested reply.",
+    overview:
+      "An upgraded version of the Brightkey inquiry workflow. An AI agent reads each inquiry, checks whether the visitor has written before, and returns an intent, urgency, lead score, summary and suggested reply. If the AI step fails, keyword rules take over so no lead is dropped.",
     problem:
-      "Businesses repeatedly answer similar customer questions and may need help organising incoming inquiries. Answering each one from scratch takes time, but an unchecked automatic reply can do harm.",
-    solution:
-      "A workflow that classifies each incoming inquiry, uses an AI model to draft a response, and flags uncertain or sensitive cases for human review. In the first version, nothing is sent without a person's approval.",
-    tools: [
-      "n8n",
-      "An inbox or form as the inquiry source",
-      "An AI model through n8n's AI nodes (provider to be chosen)",
-      "Google Sheets for a review queue",
+      "When inquiries pile up, advisors need to know which visitors are ready to buy. Reading and sorting every message by hand slows down the replies that matter most.",
+    solution: [
+      "The same secure webhook and storage as the basic workflow. The AI step starts after the website already has its confirmation.",
+      "A Gemini-powered agent classifies the intent (viewing, price, financing, availability, general or spam), rates urgency as hot, warm or cold, and gives a lead score with a one-line reason. It can look up earlier inquiries from the same email address to spot repeat leads.",
+      "If the AI result is missing or invalid, keyword rules produce the same fields, so the workflow keeps going.",
+      "Each inquiry is added to a Google Sheet. A new tab is created automatically each month.",
+      "Spam stops there. Real leads trigger an email to the assigned advisor, with the urgency and score in the subject line, a summary and a reply draft to edit before sending.",
     ],
-    steps: [
-      {
-        id: "inquiry",
-        kind: "trigger",
-        title: "Incoming inquiry",
-        detail: "A customer message arrives.",
-        icon: "inbox",
-        control: "automated",
-      },
-      {
-        id: "classify",
-        kind: "process",
-        title: "Classify the message",
-        detail: "Label the topic and flag sensitive subjects.",
-        icon: "tags",
-        control: "automated",
-      },
-      {
-        id: "draft",
-        kind: "ai",
-        title: "Draft a response",
-        detail: "An AI model drafts a reply from approved information.",
-        icon: "sparkles",
-        control: "automated",
-      },
-      {
-        id: "check",
-        kind: "decision",
-        title: "Check confidence",
-        detail: "Route uncertain or sensitive cases away from the quick path.",
-        icon: "gitBranch",
-        control: "automated",
-      },
-      {
-        id: "review",
-        kind: "human",
-        title: "Human review",
-        detail: "A person approves, edits, or rejects the draft.",
-        icon: "userCheck",
-        control: "human",
-      },
+    flow: [
+      [{ kind: "trigger", label: "Form submitted", detail: "Secure webhook, saved first" }],
+      [{ kind: "ai", label: "AI triage", detail: "Intent, urgency, score, reply" }],
+      [{ kind: "logic", label: "Check or fall back", detail: "Keyword rules if the AI fails" }],
+      [{ kind: "app", label: "Log to Google Sheets", detail: "One tab per month" }],
+      [
+        { kind: "app", label: "Email the advisor", detail: "Score, summary, suggested reply", branch: "Real lead" },
+        { kind: "output", label: "Logged only", detail: "No email sent", branch: "Spam" },
+      ],
     ],
-    breakdown: {
-      trigger:
-        "A new customer inquiry, from an inbox or a form, starts the workflow. The source would be chosen to match whatever a business already uses.",
-      processing: [
-        "Classify the message by topic, such as a shipping question or a product question",
-        "Flag sensitive categories, such as complaints, refunds, billing disputes, or legal matters",
-        "Give the AI model only the question and a limited set of approved information",
-        "Ask the model to say when it does not know, and check its confidence before routing",
+    flowCaption: "Simplified from the 19-node workflow.",
+    trigger: "A visitor submits the inquiry or viewing form.",
+    output: "A scored lead in Google Sheets and a prioritised email to the advisor.",
+    tools: ["n8n (self-hosted)", "Google Gemini", "n8n AI Agent", "Google Sheets", "Gmail", "n8n Data Tables"],
+    features: [
+      "Structured AI output checked against allowed values before it is used",
+      "Rule-based fallback, so the workflow never stops because of the AI step",
+      "Repeat-lead detection using a lookup tool the agent can call",
+      "Automatic monthly tabs with headers in Google Sheets",
+      "Spam filtered out before anyone is notified",
+    ],
+    benefits: [
+      "Advisors reply to hot leads first",
+      "Each lead arrives with a summary and a reply draft, which saves writing time",
+      "A clean monthly record of every inquiry for reporting",
+    ],
+    links: [],
+    demo: "lead-triage",
+  },
+  {
+    slug: "telegram-personal-assistant",
+    title: "Telegram personal assistant",
+    category: "AI automation · n8n",
+    kind: "automation",
+    status: "built",
+    statusNote:
+      "Built and published on n8n Cloud. I have not moved it to my self-hosted n8n yet, so it is not verified there.",
+    summary:
+      "A Telegram chatbot that sends and labels Gmail emails, finds contacts in a Google Sheet and manages Google Calendar.",
+    overview:
+      "A personal assistant I message on Telegram by text or voice. It emails contacts stored in a Google Sheet, labels emails to keep the inbox organised, deletes emails after asking me to confirm, and schedules or removes calendar appointments.",
+    problem:
+      "Small admin jobs, like sending a quick email or booking an appointment, mean switching between several apps on the phone.",
+    solution: [
+      "A Telegram bot is the trigger. It accepts text and voice messages.",
+      "An AI agent works out what was asked and picks the right tool.",
+      "Recipient names are matched to email addresses from a Google Sheet, so I can say a name instead of typing an address.",
+      "Gmail actions cover sending, labelling and deleting. Deleting always asks for confirmation first.",
+      "Google Calendar actions cover creating and deleting appointments.",
+    ],
+    flow: [
+      [{ kind: "trigger", label: "Telegram message", detail: "Text or voice" }],
+      [{ kind: "ai", label: "AI agent", detail: "Understands the request" }],
+      [
+        { kind: "app", label: "Gmail", detail: "Send, label, delete (confirmed)" },
+        { kind: "app", label: "Google Sheets", detail: "Look up contacts" },
+        { kind: "app", label: "Google Calendar", detail: "Schedule or delete events" },
       ],
-      outputs: [
-        "A draft response that is ready for a person to review",
-        "A review queue entry for uncertain or sensitive messages",
-        "A log of each inquiry, its label, and the decision made",
-      ],
+      [{ kind: "output", label: "Reply on Telegram", detail: "Confirms what was done" }],
+    ],
+    flowCaption: "Overview of the tools the agent can use.",
+    tools: ["n8n Cloud", "Telegram Bot", "Gmail", "Google Sheets", "Google Calendar"],
+    features: [
+      "Text and voice requests",
+      "Contacts managed in a simple Google Sheet",
+      "Confirmation step before deleting an email",
+      "Calendar scheduling and deletion from chat",
+    ],
+    benefits: ["Routine admin done from one chat on the phone", "Fewer app switches during the day"],
+    links: [],
+  },
+  {
+    slug: "brightkey-properties-website",
+    title: "Brightkey Properties real estate website",
+    category: "Website · Next.js",
+    kind: "website",
+    status: "live",
+    statusNote: "Live demo site for a fictional Metro Manila agency.",
+    summary:
+      "A real estate site with 14 listings, search filters, neighbourhood guides, advisor profiles and an inquiry form connected to n8n.",
+    overview:
+      "A demo website for a property agency, built with Next.js and deployed on Vercel. Visitors can search by location, type and budget, browse residential and commercial listings, and send an inquiry that goes straight into an n8n workflow.",
+    problem:
+      "Property buyers want to compare listings quickly and reach the right advisor without hunting for contact details.",
+    solution: [
+      "I planned the structure around how buyers search: listings split into residential and commercial, then neighbourhoods, then the advisors who handle them.",
+      "Listings live in one data file, so a new property can be added without touching the layout.",
+      "Every listing shows price, floor area and parking up front, so properties can be compared on the same terms.",
+      "The inquiry and viewing forms post to the n8n workflow, which stores each lead and emails the owner.",
+    ],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Lucide icons", "Vercel", "n8n"],
+    features: [
+      "Search by location, property type and maximum budget",
+      "Menu for residential, commercial, featured and pre-selling listings",
+      "Neighbourhood guides that open the matching listings",
+      "Advisor directory with contact details",
+      "Inquiry and viewing-request form with a hidden spam trap, connected to n8n",
+    ],
+    benefits: [
+      "Buyers find suitable listings in a few clicks",
+      "Every inquiry is captured and followed up automatically",
+    ],
+    links: [{ label: "Visit the live site", href: "https://brightkey-properties.vercel.app" }],
+    screenshot: {
+      src: "/screenshots/brightkey-properties.jpg",
+      alt: "Brightkey Properties homepage with a property search bar and featured listings",
+      width: 1440,
+      height: 900,
     },
-    oversight: {
-      automated: [
-        "Receive and log the inquiry",
-        "Classify the topic and flag sensitive subjects",
-        "Draft a response with the AI model",
-        "Route the draft to the right review path",
-      ],
-      human: [
-        "Approve, edit, or reject every draft in the first version",
-        "Handle every sensitive or uncertain case personally",
-        "Decide when a topic is safe enough to automate further",
-      ],
+  },
+  {
+    slug: "furniture-assembly-webflow",
+    title: "Sample Furniture Assembly Co. (Webflow)",
+    category: "Website · Webflow",
+    kind: "website",
+    status: "live",
+    statusNote: "Live concept site on Webflow's free subdomain, with placeholder content.",
+    summary:
+      "A Webflow site for an installation company: service pages, city landing pages, FAQ and a quote form, all driven by the CMS.",
+    overview:
+      "A concept site for a U.S. company that installs saunas, pergolas, gazebos, sheds and playsets for homeowners and brands. Services, locations and FAQs are CMS collections, so the company can add a new service or city from the Webflow editor without a developer.",
+    problem:
+      "A fast-growing installation company needs a site that can expand to new services and cities quickly while still ranking in local search.",
+    solution: [
+      "Content is stored in three CMS collections: Services, Locations and FAQs.",
+      "City pages (Houston, Phoenix, Denver, Atlanta, Seattle and Chicago) target local searches such as “pergola installation in Denver”.",
+      "The homepage walks visitors through services, a four-step process, a section for brand partners, FAQs and a quote form.",
+    ],
+    tools: ["Webflow", "Webflow CMS"],
+    features: [
+      "Service pages for saunas, pergolas, gazebos and playsets",
+      "Six city landing pages for local SEO",
+      "Separate section for brands and retailers",
+      "FAQ managed from the CMS",
+      "Quote request form",
+    ],
+    benefits: [
+      "New services and cities can be added without code",
+      "Structure built for local search from the start",
+    ],
+    links: [{ label: "Visit the live site", href: "https://pm-furniture-assembly---sample.webflow.io" }],
+    screenshot: {
+      src: "/screenshots/furniture-assembly-webflow.jpg",
+      alt: "Sample Furniture Assembly Co. homepage built in Webflow",
+      width: 1440,
+      height: 900,
     },
-    safeguards: [
-      "Drafts are never sent automatically in the first version",
-      "Sensitive categories always go to a person, whatever the AI's confidence",
-      "The model works only from approved information and must admit when it does not know",
-      "Personal data sent to the model is kept to what the task needs",
-      "Credentials stay inside n8n and are never stored in this website's code",
-    ],
-    errorHandling: [
-      "If the AI step fails or times out, send the inquiry to the review queue rather than dropping it",
-      "Treat unclear classification results as uncertain",
-      "Alert me when the workflow fails so inquiries are not silently lost",
-      "Test with vague, off-topic, angry, and misleading messages before trusting any draft",
-    ],
-    learningGoals: [
-      "Prompt design for classification and drafting",
-      "Using confidence checks and routing logic",
-      "Designing human-in-the-loop review",
-      "Handling AI failures and unexpected output",
-    ],
   },
 ];
+
+/** Ideas I plan to build next. Shown separately and clearly marked as not built. */
+export const nextBuilds = [
+  { title: "Lead capture into GoHighLevel", detail: "Form leads created as CRM contacts with a follow-up task." },
+  { title: "Appointment reminders", detail: "Automatic reminders before each booking, with a reschedule link." },
+  { title: "Invoice follow-ups", detail: "Polite reminders for unpaid invoices on a set schedule." },
+  { title: "Review requests", detail: "A review request sent after a job is marked complete." },
+];
+
+export const automationProjects = projects.filter((p) => p.kind === "automation");
+export const websiteProjects = projects.filter((p) => p.kind === "website");
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
