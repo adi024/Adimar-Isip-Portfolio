@@ -84,7 +84,7 @@ export const projects: Project[] = [
     kind: "automation",
     status: "tested",
     statusNote:
-      "Built on my self-hosted n8n and tested with sample leads: valid, invalid and unauthorised requests, plus the daily follow-up check. Gmail steps were simulated in those tests. Not switched on yet.",
+      "Built on my self-hosted n8n and tested end to end with sample leads: a real run sent the alert email and saved the welcome draft in Gmail. Invalid and unauthorised requests and the daily follow-up check were tested too. Not switched on yet.",
     summary:
       "Captures website leads, scores them 0 to 100, saves them to a CRM-style table, drafts a welcome email and reminds me to follow up.",
     overview:
