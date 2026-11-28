@@ -1,14 +1,8 @@
 import Link from "next/link";
 import { FlowDiagram } from "@/components/FlowDiagram";
-import { EmailTriageSim } from "@/components/demos/EmailTriageSim";
-import { LeadTriageSim } from "@/components/demos/LeadTriageSim";
+import { demoComponents } from "@/components/demos";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { automationProjects } from "@/data/projects";
-
-const sims = {
-  "email-triage": EmailTriageSim,
-  "lead-triage": LeadTriageSim,
-} as const;
 
 export function AutomationDemos() {
   const withDemo = automationProjects.filter((p) => p.demo && p.flow);
@@ -27,7 +21,7 @@ export function AutomationDemos() {
 
         <div className="mt-14 space-y-20">
           {withDemo.map((project) => {
-            const Sim = sims[project.demo!];
+            const Sim = demoComponents[project.demo!];
             return (
               <article key={project.slug} aria-labelledby={`demo-${project.slug}`} className="grid gap-8 lg:grid-cols-2 lg:gap-10">
                 <div>

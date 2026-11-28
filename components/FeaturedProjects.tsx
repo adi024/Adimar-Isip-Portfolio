@@ -10,7 +10,7 @@ export function FeaturedProjects() {
     <Section
       id="projects"
       title="Featured projects"
-      intro="Workflows and websites I have built. Each one shows its real status, so you can see what is running today and what has only been tested."
+      intro="Workflows and websites I have built. Each one shows its real status, so you can see what is running today and what is built but not switched on yet."
     >
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <LeadCard project={lead} />
@@ -61,7 +61,7 @@ function CardShell({ project, className = "", children }: { project: Project; cl
 function LeadCard({ project }: { project: Project }) {
   const steps = (project.flow ?? []).map((stage) => stage[0]).slice(0, 7);
   return (
-    <CardShell project={project} className="md:col-span-2 lg:row-span-2 lg:p-8">
+    <CardShell project={project} className="md:col-span-2 lg:col-span-3 lg:p-8">
       {steps.length > 0 ? (
         <ol className="mt-6 flex flex-wrap items-center gap-2" aria-label="Main workflow steps">
           {steps.map((node, i) => (

@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FlowDiagram } from "@/components/FlowDiagram";
-import { EmailTriageSim } from "@/components/demos/EmailTriageSim";
-import { LeadTriageSim } from "@/components/demos/LeadTriageSim";
+import { demoComponents } from "@/components/demos";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { getProject, projects } from "@/data/projects";
@@ -36,7 +35,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const index = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
   const shot = project.screenshot && hasPublicFile(project.screenshot.src) ? project.screenshot : null;
-  const Sim = project.demo === "email-triage" ? EmailTriageSim : project.demo === "lead-triage" ? LeadTriageSim : null;
+  const Sim = project.demo ? demoComponents[project.demo] : null;
 
   return (
     <article className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pt-14">

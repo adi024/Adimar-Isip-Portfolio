@@ -73,17 +73,74 @@ export interface Project {
   links: ProjectLink[];
   screenshot?: Screenshot;
   /** Which interactive simulation belongs to this project, if any. */
-  demo?: "email-triage" | "lead-triage";
+  demo?: "email-triage" | "lead-triage" | "lead-capture";
 }
 
 export const projects: Project[] = [
+  {
+    slug: "lead-capture-follow-up",
+    title: "Lead capture and follow-up",
+    category: "Automation · n8n",
+    kind: "automation",
+    status: "tested",
+    statusNote:
+      "Built on my self-hosted n8n and tested with sample leads: valid, invalid and unauthorised requests, plus the daily follow-up check. Gmail steps were simulated in those tests. Not switched on yet.",
+    summary:
+      "Captures website leads, scores them 0 to 100, saves them to a CRM-style table, drafts a welcome email and reminds me to follow up.",
+    overview:
+      "A workflow for the first minutes and days after someone fills in a contact form. It checks the request is genuine, scores the lead from its budget, timeline and details, stores it, tells me straight away and prepares a welcome email for me to review. If nobody has replied after two days, a daily check sends me a reminder.",
+    problem:
+      "Small businesses lose leads when nobody replies quickly, or when the reply depends on someone remembering to check a spreadsheet. Hot leads and casual enquiries also get the same slow treatment.",
+    solution: [
+      "The website posts each lead to an n8n webhook with a shared secret. Requests without it get a 401 and stop there.",
+      "The lead is cleaned up (trimmed, email lowercased, lengths capped) and checked for a name and a valid email. Bad submissions get a 422 and are never stored.",
+      "A transparent rule set scores the lead from 0 to 100: budget, timeline, company name, message detail and service chosen. 70 and above is hot, 45 and above is warm.",
+      "The lead is saved to an n8n data table that works like a simple CRM, with a stage, score, tier and follow-up date. Sending the same email again updates the record instead of duplicating it.",
+      "The website gets an instant confirmation. Then I get an email with the lead's details, and a personalised welcome email is saved in Gmail Drafts, so a person still decides what is sent.",
+      "Every morning a scheduled check finds leads still marked new two days after they arrived, emails me one reminder for each, and marks the reminder as sent so it never repeats.",
+    ],
+    flow: [
+      [{ kind: "trigger", label: "Form submitted", detail: "Webhook with shared secret" }],
+      [
+        { kind: "logic", label: "Clean and check", detail: "Name and valid email", branch: "Valid" },
+        { kind: "output", label: "Reject", detail: "401 or 422, nothing saved", branch: "Invalid" },
+      ],
+      [{ kind: "logic", label: "Score 0 to 100", detail: "Budget, timeline, details" }],
+      [{ kind: "app", label: "Save to CRM table", detail: "Upsert by email, stage: new" }],
+      [
+        { kind: "app", label: "Email me the lead", detail: "Score and tier in the subject" },
+        { kind: "human", label: "Draft welcome email", detail: "Waits in Gmail for my review" },
+      ],
+      [{ kind: "trigger", label: "Daily check", detail: "09:00 every day" }],
+      [{ kind: "output", label: "Follow-up reminder", detail: "Still new after 2 days" }],
+    ],
+    flowCaption: "Two triggers in one workflow: the form webhook (steps 1 to 5) and the daily follow-up check (steps 6 and 7).",
+    trigger: "A visitor submits a contact or quote form.",
+    output: "A scored lead in the CRM table, an alert for me, a welcome draft, and a reminder if nobody follows up.",
+    tools: ["n8n (self-hosted)", "Webhook", "n8n Data Tables", "Gmail", "Schedule Trigger"],
+    features: [
+      "Shared-secret check and input validation before anything is stored",
+      "Transparent 0 to 100 lead score with hot, warm and cold tiers",
+      "Upsert by email, so repeat submissions update one record",
+      "Welcome email saved as a draft, never sent automatically",
+      "Daily follow-up reminder that fires once per lead",
+    ],
+    benefits: [
+      "Every lead is answered while it is still warm",
+      "The best leads stand out the moment they arrive",
+      "Nobody has to remember to check a spreadsheet for overdue replies",
+    ],
+    links: [],
+    demo: "lead-capture",
+  },
   {
     slug: "ai-email-manager",
     title: "AI Email Manager with Telegram approval",
     category: "AI automation · n8n",
     kind: "automation",
-    status: "tested",
-    statusNote: "Test runs completed on my self-hosted n8n. Not switched on for a live inbox yet.",
+    status: "built",
+    statusNote:
+      "Built in n8n. So far only the one-time Gmail label setup has run on my self-hosted instance. The AI steps need an OpenAI key connected before the full flow can be tested.",
     summary:
       "Sorts incoming Gmail into eight labelled categories, drafts replies with AI, and sends nothing until I approve it on Telegram.",
     overview:
@@ -183,9 +240,9 @@ export const projects: Project[] = [
     title: "AI lead triage for website inquiries",
     category: "AI automation · n8n",
     kind: "automation",
-    status: "tested",
+    status: "built",
     statusNote:
-      "Passed a test run on my self-hosted n8n. Not switched on yet: the simpler workflow above handles the live form today.",
+      "Built in n8n and test-run with sample data. The Gemini key isn't connected yet, so that run used the rule-based fallback; the advisor email worked and the Google Sheets step still needs its connection. The simpler workflow above handles the live form.",
     summary:
       "Scores each inquiry from 0 to 100 with Gemini, logs it to a monthly Google Sheet and emails the advisor a suggested reply.",
     overview:
@@ -351,7 +408,7 @@ export const projects: Project[] = [
 
 /** Ideas I plan to build next. Shown separately and clearly marked as not built. */
 export const nextBuilds = [
-  { title: "Lead capture into GoHighLevel", detail: "Form leads created as CRM contacts with a follow-up task." },
+  { title: "GoHighLevel CRM sync", detail: "The lead capture workflow sending contacts and tasks into GoHighLevel." },
   { title: "Appointment reminders", detail: "Automatic reminders before each booking, with a reschedule link." },
   { title: "Invoice follow-ups", detail: "Polite reminders for unpaid invoices on a set schedule." },
   { title: "Review requests", detail: "A review request sent after a job is marked complete." },
