@@ -18,7 +18,26 @@ export function DesignGallery({ items }: { items: DesignItem[] }) {
   return (
     <>
       <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
-        {items.map((item) => (
+        {items.map((item) =>
+          item.comingSoon || !item.src ? (
+            <li key={item.title} className="mb-5 break-inside-avoid">
+              <div className="overflow-hidden rounded-xl border border-dashed border-line-strong">
+                <div
+                  className="canvas-dots grid place-items-center p-6 text-center"
+                  style={{ aspectRatio: `${item.width} / ${item.height}` }}
+                >
+                  <div>
+                    <p className="text-sm font-medium text-blue-soft">Coming soon</p>
+                    <p className="mx-auto mt-2 max-w-[28ch] text-sm text-muted">{item.description}</p>
+                  </div>
+                </div>
+                <div className="border-t border-dashed border-line-strong px-4 py-3">
+                  <p className="font-semibold">{item.title}</p>
+                  <p className="text-sm text-muted">{item.type}</p>
+                </div>
+              </div>
+            </li>
+          ) : (
           <li key={item.src} className="mb-5 break-inside-avoid">
             <button
               type="button"
@@ -39,7 +58,8 @@ export function DesignGallery({ items }: { items: DesignItem[] }) {
               </span>
             </button>
           </li>
-        ))}
+          ),
+        )}
       </ul>
 
       <dialog

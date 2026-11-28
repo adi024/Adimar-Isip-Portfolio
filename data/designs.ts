@@ -2,10 +2,16 @@
  * Graphic design gallery.
  * 1. Put each image in public/designs/ (JPG, PNG or WebP, ideally 1600px on the long side).
  * 2. Add an entry below. The section appears on the site as soon as this list has items.
+ *
+ * Planned pieces: set `comingSoon: true` and leave `src` empty. They show as a labelled
+ * "coming soon" tile (not clickable) until you add the image and remove the flag.
  */
 
 export interface DesignItem {
+  /** Leave empty ("") for a coming-soon slot. */
   src: string;
+  /** Shows a placeholder tile instead of an image. */
+  comingSoon?: boolean;
   title: string;
   /** For example "Social media graphic", "Promotional flyer". */
   type: string;
@@ -50,5 +56,27 @@ export const designs: DesignItem[] = [
     width: 1080,
     height: 1350,
     tools: ["Canva", "AI-assisted design tools"],
+  },
+  {
+    src: "",
+    comingSoon: true,
+    title: "Spring pergola installation promo",
+    type: "Promotional graphic · Sample Furniture Assembly Co.",
+    description: "A square promo for the demo installation company: seasonal offer, three reasons to book and a quote button.",
+    alt: "",
+    width: 1080,
+    height: 1080,
+    tools: ["Canva"],
+  },
+  {
+    src: "",
+    comingSoon: true,
+    title: "Inbox automation marketing visual",
+    type: "Marketing visual · my automation services",
+    description: "A LinkedIn visual for my own services, showing an email workflow from new email to approved reply.",
+    alt: "",
+    width: 1080,
+    height: 1080,
+    tools: ["Canva"],
   },
 ];
