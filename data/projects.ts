@@ -82,9 +82,9 @@ export const projects: Project[] = [
     title: "Lead capture and follow-up",
     category: "Automation · n8n",
     kind: "automation",
-    status: "tested",
+    status: "live",
     statusNote:
-      "Built on my self-hosted n8n and tested inside n8n with sample leads fed straight into the webhook. Validation, scoring, saving and the follow-up check ran for real, and one run sent the real alert email and Gmail draft. No website form is connected to it yet, and it is not switched on.",
+      "Switched on and connected to this site's contact form. A test enquiry sent through the form on 29 Nov 2026 went through every step: secret check, scoring (80, hot), saved to the leads table, alert email to me and a welcome draft in Gmail. The daily follow-up check has been tested with sample leads but has not yet sent a reminder for a real enquiry.",
     summary:
       "Captures website leads, scores them 0 to 100, saves them to a CRM-style table, drafts a welcome email and reminds me to follow up.",
     overview:
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     problem:
       "Small businesses lose leads when nobody replies quickly, or when the reply depends on someone remembering to check a spreadsheet. Hot leads and casual enquiries also get the same slow treatment.",
     solution: [
-      "A contact or quote form posts each lead to an n8n webhook with a shared secret. Requests without it get a 401 and stop there. (No live form is connected to this demo yet.)",
+      "A contact or quote form posts each lead to an n8n webhook with a shared secret. Requests without it get a 401 and stop there. The contact form on this site is connected to it.",
       "The lead is cleaned up (trimmed, email lowercased, lengths capped) and checked for a name and a valid email. Bad submissions get a 422 and are never stored.",
       "A transparent rule set scores the lead from 0 to 100: budget, timeline, company name, message detail and service chosen. 70 and above is hot, 45 and above is warm.",
       "The lead is saved to an n8n data table that works like a simple CRM, with a stage, score, tier and follow-up date. Sending the same email again updates the record instead of duplicating it.",
@@ -130,7 +130,7 @@ export const projects: Project[] = [
       "The best leads stand out the moment they arrive",
       "Nobody has to remember to check a spreadsheet for overdue replies",
     ],
-    links: [],
+    links: [{ label: "Try it with the contact form", href: "/#contact" }],
     demo: "lead-capture",
   },
   {

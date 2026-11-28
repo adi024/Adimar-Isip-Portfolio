@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {project.links.length > 0 ? (
           <div className="mt-8 flex flex-wrap gap-3">
             {project.links.map((l) => (
-              <LinkButton key={l.href} href={l.href} external>
+              <LinkButton key={l.href} href={l.href} external={l.href.startsWith("http")}>
                 {l.label}
               </LinkButton>
             ))}
