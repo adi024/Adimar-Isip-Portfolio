@@ -64,13 +64,12 @@ function LeadCard({ project }: { project: Project }) {
     <CardShell project={project} className="md:col-span-2 lg:col-span-3 lg:p-8">
       {steps.length > 0 ? (
         <ol className="mt-6 flex flex-wrap items-center gap-2" aria-label="Main workflow steps">
-          {steps.map((node, i) => (
+          {steps.map((node) => (
             <li key={node.label} className="flex items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-panel-800 py-1.5 pl-1.5 pr-3 text-sm">
                 <FlowIcon kind={node.kind} size="sm" />
                 {node.label}
               </span>
-              {i < steps.length - 1 ? <span className="h-px w-3 bg-line-strong" aria-hidden="true" /> : null}
             </li>
           ))}
         </ol>
