@@ -58,6 +58,17 @@ export const designs: DesignItem[] = [
     tools: ["Canva", "AI-assisted design tools"],
   },
   {
+    src: "/designs/brightkey-open-house.jpg",
+    title: "Open house Instagram post",
+    type: "Social media graphic · Brightkey Properties (demo brand)",
+    description:
+      "A portrait Instagram post promoting a weekend open house for the Brightkey demo agency. It reuses the website's navy and blue so the post and the site read as one brand, and leads with the interior photo, then the date, time and a single call to action.",
+    alt: "Instagram post reading Open House This Weekend, Rockwell Designer Loft, Makati, Saturday and Sunday 10 AM to 5 PM, with a modern condo living room and city view",
+    width: 1080,
+    height: 1440,
+    tools: ["Canva", "AI-assisted design tools"],
+  },
+  {
     src: "",
     comingSoon: true,
     title: "Spring pergola installation promo",
