@@ -61,7 +61,7 @@ export function Hero() {
             {heroFlow.map((node, i) => (
               <li key={node.label} className="flex flex-col lg:flex-1 lg:flex-row lg:items-center">
                 <div
-                  className="hero-node flex items-center gap-3 rounded-xl border border-line-strong bg-charcoal-800 px-3 py-2.5 lg:min-w-0 lg:flex-1"
+                  className="hero-node flex items-center gap-3 rounded-xl border border-line-strong bg-panel-800 px-3 py-2.5 lg:min-w-0 lg:flex-1"
                   style={{ ["--i" as string]: i }}
                 >
                   <FlowIcon kind={node.kind} size="sm" />
@@ -73,10 +73,10 @@ export function Hero() {
                 {i < heroFlow.length - 1 ? (
                   <>
                     <span className="relative ml-6 h-4 w-px bg-line lg:hidden" aria-hidden="true">
-                      <span className="hero-wire-y wire-fill-y absolute inset-0 bg-blue" style={{ ["--i" as string]: i }} />
+                      <span className="hero-wire-y wire-fill-y absolute inset-0 bg-accent" style={{ ["--i" as string]: i }} />
                     </span>
                     <span className="relative hidden h-px w-5 shrink-0 bg-line lg:block" aria-hidden="true">
-                      <span className="hero-wire wire-fill absolute inset-0 bg-blue" style={{ ["--i" as string]: i }} />
+                      <span className="hero-wire wire-fill absolute inset-0 bg-accent" style={{ ["--i" as string]: i }} />
                     </span>
                   </>
                 ) : null}
@@ -85,7 +85,7 @@ export function Hero() {
           </ol>
           <figcaption className="mt-4 flex flex-col gap-1 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
             <span>The main path of my AI Email Manager in n8n. Nothing is sent without my approval.</span>
-            <Link href="/projects/ai-email-manager" className="font-medium text-blue-soft underline-offset-4 hover:underline">
+            <Link href="/projects/ai-email-manager" className="font-medium text-accent-soft underline-offset-4 hover:underline">
               See how it works
             </Link>
           </figcaption>

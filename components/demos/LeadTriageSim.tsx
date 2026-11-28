@@ -70,8 +70,8 @@ function scoreWithRules(f: Inputs): Triage {
 }
 
 const urgencyStyle: Record<Triage["urgency"], string> = {
-  hot: "bg-live/15 text-live",
-  warm: "bg-tested/15 text-tested",
+  hot: "bg-accent text-navy-950",
+  warm: "bg-accent/15 text-accent-soft",
   cold: "bg-white/10 text-muted",
 };
 
@@ -131,7 +131,7 @@ export function LeadTriageSim() {
           </Field>
         </div>
         <div className="sm:col-span-2">
-          <button type="submit" className="rounded-lg bg-blue px-5 py-2.5 text-[0.95rem] font-semibold text-navy-950 hover:bg-blue-soft">
+          <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-navy-950 hover:bg-accent-soft">
             Score this lead
           </button>
         </div>
@@ -151,7 +151,7 @@ export function LeadTriageSim() {
                   <span className="font-display text-2xl font-semibold">{result.score}<span className="text-base text-muted">/100</span></span>
                 </div>
                 <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/10" role="img" aria-label={`Lead score ${result.score} out of 100`}>
-                  <div className="h-full rounded-full bg-blue" style={{ width: `${result.score}%` }} />
+                  <div className="h-full rounded-full bg-accent" style={{ width: `${result.score}%` }} />
                 </div>
                 <ul className="mt-2 text-xs text-subtle">
                   {result.reasons.map((r) => (
@@ -169,7 +169,7 @@ export function LeadTriageSim() {
               </Step>
             ) : (
               <Step i={2} kind="app" title="Email to the advisor">
-                <div className="mt-3 rounded-xl border border-line-strong bg-charcoal-900 p-4 text-sm">
+                <div className="mt-3 rounded-xl border border-line-strong bg-panel-900 p-4 text-sm">
                   <p className="font-semibold">
                     [{result.urgency.toUpperCase()} · {result.score}/100] {f.name.trim() || "Visitor"} · {f.property}
                   </p>
@@ -188,7 +188,7 @@ export function LeadTriageSim() {
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-blue focus:outline-none [color-scheme:dark]";
+  "w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-accent focus:outline-none [color-scheme:dark]";
 
 function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
@@ -203,7 +203,7 @@ function Field({ id, label, children }: { id: string; label: string; children: R
 
 function Step({ i, kind, title, children }: { i: number; kind: "logic" | "app" | "output"; title: string; children: React.ReactNode }) {
   return (
-    <li className="sim-step flex gap-3 rounded-xl border border-line bg-charcoal-800 p-4" style={{ ["--i" as string]: i }}>
+    <li className="sim-step flex gap-3 rounded-xl border border-line bg-panel-800 p-4" style={{ ["--i" as string]: i }}>
       <FlowIcon kind={kind} size="sm" />
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{title}</p>

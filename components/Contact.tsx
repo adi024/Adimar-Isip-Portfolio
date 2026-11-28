@@ -31,7 +31,7 @@ export function Contact() {
                   {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="group inline-flex items-center gap-3"
                 >
-                  <span className="grid size-10 place-items-center rounded-lg border border-line-strong text-muted group-hover:border-blue group-hover:text-fg">
+                  <span className="grid size-10 place-items-center rounded-lg border border-line-strong text-muted group-hover:border-accent group-hover:text-fg">
                     {l.icon}
                   </span>
                   <span>

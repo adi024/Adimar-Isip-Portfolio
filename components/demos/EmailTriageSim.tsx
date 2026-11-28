@@ -171,7 +171,7 @@ export function EmailTriageSim() {
               onClick={() => pick(s)}
               aria-pressed={sampleId === s.id}
               className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-                sampleId === s.id ? "border-blue bg-blue/15 text-fg" : "border-line-strong text-muted hover:text-fg"
+                sampleId === s.id ? "border-accent bg-accent/15 text-fg" : "border-line-strong text-muted hover:text-fg"
               }`}
             >
               {s.name}
@@ -192,7 +192,7 @@ export function EmailTriageSim() {
         <Field id={`${ids}-body`} label="Email">
           <textarea id={`${ids}-body`} value={body} rows={4} maxLength={1200} required onChange={(e) => { setBody(e.target.value); setSampleId(""); }} className={`${inputCls} resize-y`} />
         </Field>
-        <button type="submit" className="rounded-lg bg-blue px-5 py-2.5 text-[0.95rem] font-semibold text-navy-950 hover:bg-blue-soft">
+        <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-navy-950 hover:bg-accent-soft">
           Run the workflow
         </button>
       </form>
@@ -214,7 +214,7 @@ export function EmailTriageSim() {
               <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
                 <span className="rounded-md bg-white/10 px-2 py-0.5 font-medium">{result.label}</span>
                 {result.priority === "High" ? (
-                  <span className="inline-flex items-center gap-1 text-tested">
+                  <span className="inline-flex items-center gap-1 text-accent-soft">
                     <Star className="size-3.5" aria-hidden="true" /> Starred
                   </span>
                 ) : null}
@@ -222,7 +222,7 @@ export function EmailTriageSim() {
             </Step>
             {result.needsReply ? (
               <Step i={2} kind="human" title="Draft sent to Telegram for approval">
-                <div className="mt-3 rounded-xl border border-line-strong bg-charcoal-900 p-4 text-sm">
+                <div className="mt-3 rounded-xl border border-line-strong bg-panel-900 p-4 text-sm">
                   <p className="whitespace-pre-line leading-relaxed">{result.draft}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <TgButton onClick={() => setAction("approved")} icon={<Check className="size-3.5" />}>Approve &amp; Send</TgButton>
@@ -257,7 +257,7 @@ export function EmailTriageSim() {
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-blue focus:outline-none";
+  "w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-accent focus:outline-none";
 
 function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
@@ -272,7 +272,7 @@ function Field({ id, label, children }: { id: string; label: string; children: R
 
 function Step({ i, kind, title, children }: { i: number; kind: "ai" | "app" | "human" | "output"; title: string; children: React.ReactNode }) {
   return (
-    <li className="sim-step flex gap-3 rounded-xl border border-line bg-charcoal-800 p-4" style={{ ["--i" as string]: i }}>
+    <li className="sim-step flex gap-3 rounded-xl border border-line bg-panel-800 p-4" style={{ ["--i" as string]: i }}>
       <FlowIcon kind={kind} size="sm" />
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{title}</p>
@@ -287,7 +287,7 @@ function TgButton({ children, icon, onClick }: { children: React.ReactNode; icon
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-navy-800 px-3 py-1.5 text-sm font-medium hover:border-blue"
+      className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-navy-800 px-3 py-1.5 text-sm font-medium hover:border-accent"
     >
       <span aria-hidden="true">{icon}</span>
       {children}

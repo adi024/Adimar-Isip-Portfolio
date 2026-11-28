@@ -10,7 +10,7 @@ export function Tools() {
       aside={
         <div className="flex gap-5 text-sm text-muted">
           <span className="inline-flex items-center gap-2">
-            <span className="size-2 rounded-full bg-blue" aria-hidden="true" /> Used in my projects
+            <span className="size-2 rounded-full bg-accent" aria-hidden="true" /> Used in my projects
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="size-2 rounded-full border border-subtle" aria-hidden="true" /> Learning
@@ -28,11 +28,11 @@ export function Tools() {
                   key={tool.name}
                   title={tool.note}
                   className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm ${
-                    tool.level === "used" ? "border-line-strong bg-charcoal-800" : "border-dashed border-line-strong text-muted"
+                    tool.level === "used" ? "border-line-strong bg-panel-800" : "border-dashed border-line-strong text-muted"
                   }`}
                 >
                   <span
-                    className={`size-1.5 rounded-full ${tool.level === "used" ? "bg-blue" : "border border-subtle"}`}
+                    className={`size-1.5 rounded-full ${tool.level === "used" ? "bg-accent" : "border border-subtle"}`}
                     aria-hidden="true"
                   />
                   {tool.name}

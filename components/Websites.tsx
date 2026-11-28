@@ -28,7 +28,7 @@ function WebsiteRow({ site, flip }: { site: Project; flip: boolean }) {
   return (
     <article className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
       <div className={flip ? "lg:order-2" : ""}>
-        <div className="overflow-hidden rounded-xl border border-line-strong bg-charcoal-900">
+        <div className="overflow-hidden rounded-xl border border-line-strong bg-panel-900">
           <div className="flex items-center gap-2 border-b border-line px-4 py-2.5" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-white/15" />
             <span className="size-2.5 rounded-full bg-white/15" />
@@ -49,7 +49,7 @@ function WebsiteRow({ site, flip }: { site: Project; flip: boolean }) {
               <p className="font-display text-2xl font-semibold leading-tight sm:text-3xl">{site.title}</p>
               <p className="mt-2 max-w-[44ch] text-sm text-muted">{site.summary}</p>
               {live ? (
-                <a href={live.href} target="_blank" rel="noopener noreferrer" className="mt-5 self-start text-sm font-medium text-blue-soft underline-offset-4 hover:underline">
+                <a href={live.href} target="_blank" rel="noopener noreferrer" className="mt-5 self-start text-sm font-medium text-accent-soft underline-offset-4 hover:underline">
                   Open the live site<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : null}
@@ -71,7 +71,7 @@ function WebsiteRow({ site, flip }: { site: Project; flip: boolean }) {
               {live.label}
             </LinkButton>
           ) : null}
-          <Link href={`/projects/${site.slug}`} className="font-medium text-blue-soft underline-offset-4 hover:underline">
+          <Link href={`/projects/${site.slug}`} className="font-medium text-accent-soft underline-offset-4 hover:underline">
             How I built it
           </Link>
         </div>

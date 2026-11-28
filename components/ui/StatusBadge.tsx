@@ -1,10 +1,10 @@
 import type { ProjectStatus } from "@/data/projects";
 
 const meta: Record<ProjectStatus, { label: string; dot: string; text: string }> = {
-  live: { label: "Live", dot: "bg-live", text: "text-live" },
-  tested: { label: "Tested, not switched on", dot: "bg-tested", text: "text-tested" },
-  built: { label: "Built", dot: "bg-blue-soft", text: "text-blue-soft" },
-  concept: { label: "Concept, not built yet", dot: "bg-subtle", text: "text-muted" },
+  live: { label: "Live", dot: "bg-accent", text: "text-accent-soft" },
+  tested: { label: "Tested, not switched on", dot: "border-2 border-accent", text: "text-fg" },
+  built: { label: "Built", dot: "bg-fg/70", text: "text-fg" },
+  concept: { label: "Concept, not built yet", dot: "border-2 border-subtle", text: "text-muted" },
 };
 
 export function statusLabel(status: ProjectStatus) {

@@ -53,8 +53,8 @@ export function FlowDiagram({ stages, title, caption }: FlowDiagramProps) {
 
 function FlowNodeCard({ node }: { node: FlowNode }) {
   return (
-    <div className="rounded-xl border border-line-strong/80 bg-charcoal-800 p-3.5">
-      {node.branch ? <p className="mb-2 text-xs font-medium text-blue-soft">If: {node.branch.toLowerCase()}</p> : null}
+    <div className="rounded-xl border border-line-strong/80 bg-panel-800 p-3.5">
+      {node.branch ? <p className="mb-2 text-xs font-medium text-accent-soft">If: {node.branch.toLowerCase()}</p> : null}
       <div className="flex items-start gap-3">
         <FlowIcon kind={node.kind} />
         <div className="min-w-0">

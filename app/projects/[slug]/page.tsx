@@ -112,7 +112,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {project.tools.map((t) => (
-                <li key={t} className="rounded-lg border border-line-strong bg-charcoal-800 px-3 py-1.5 text-sm">
+                <li key={t} className="rounded-lg border border-line-strong bg-panel-800 px-3 py-1.5 text-sm">
                   {t}
                 </li>
               ))}
@@ -126,13 +126,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <h2 id="features" className="text-2xl font-semibold">
             Key features
           </h2>
-          <BulletList items={project.features} dot="bg-blue" />
+          <BulletList items={project.features} dot="bg-accent" />
         </section>
         <section aria-labelledby="benefits">
           <h2 id="benefits" className="text-2xl font-semibold">
             What it does for a business
           </h2>
-          <BulletList items={project.benefits} dot="bg-live" />
+          <BulletList items={project.benefits} dot="bg-fg" />
         </section>
       </div>
 
@@ -153,7 +153,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Link>
         <Link href={`/projects/${next.slug}`} className="text-right">
           <span className="block text-sm text-subtle">Next project</span>
-          <span className="font-display text-xl font-semibold text-blue-soft hover:underline hover:underline-offset-4">{next.title}</span>
+          <span className="font-display text-xl font-semibold text-accent-soft hover:underline hover:underline-offset-4">{next.title}</span>
         </Link>
       </nav>
     </article>

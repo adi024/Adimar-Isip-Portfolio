@@ -50,7 +50,7 @@ function CardShell({ project, className = "", children }: { project: Project; cl
       {children}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
         <StatusBadge status={project.status} />
-        <span className="text-sm font-medium text-blue-soft group-hover:underline group-hover:underline-offset-4">
+        <span className="text-sm font-medium text-accent-soft group-hover:underline group-hover:underline-offset-4">
           View project
         </span>
       </div>
@@ -66,7 +66,7 @@ function LeadCard({ project }: { project: Project }) {
         <ol className="mt-6 flex flex-wrap items-center gap-2" aria-label="Main workflow steps">
           {steps.map((node, i) => (
             <li key={node.label} className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-charcoal-800 py-1.5 pl-1.5 pr-3 text-sm">
+              <span className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-panel-800 py-1.5 pl-1.5 pr-3 text-sm">
                 <FlowIcon kind={node.kind} size="sm" />
                 {node.label}
               </span>
@@ -79,7 +79,7 @@ function LeadCard({ project }: { project: Project }) {
       <ul className="mt-6 space-y-2.5 border-t border-line pt-6">
         {project.features.slice(0, 5).map((f) => (
           <li key={f} className="flex gap-3 text-sm leading-snug text-muted">
-            <span className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-violet" aria-hidden="true" />
+            <span className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
             {f}
           </li>
         ))}

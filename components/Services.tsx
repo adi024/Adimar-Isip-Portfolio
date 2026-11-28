@@ -29,7 +29,7 @@ export function Services() {
                       <span key={p.slug}>
                         <Link
                           href={`/projects/${p.slug}`}
-                          className="text-blue-soft underline-offset-4 hover:underline"
+                          className="text-accent-soft underline-offset-4 hover:underline"
                         >
                           {p.title}
                         </Link>
@@ -42,7 +42,7 @@ export function Services() {
               <ul className="space-y-2.5 self-center">
                 {service.includes.map((item) => (
                   <li key={item} className="flex gap-3 leading-snug">
-                    <span className="mt-[0.55rem] size-1.5 shrink-0 rounded-full bg-blue" aria-hidden="true" />
+                    <span className="mt-[0.55rem] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                     {item}
                   </li>
                 ))}

@@ -1,31 +1,38 @@
 @import "tailwindcss";
 
 /*
-  Design tokens
-  - Navy is the page, charcoal is the "node" surface (like cards on an n8n canvas).
-  - Blue marks triggers and app steps, violet marks AI steps. Neither is used as decoration.
-  - Green and amber are reserved for project status only.
+  Design tokens: three colours.
+  1. Navy    #0A1424  the page. Panels and lines are lighter tints of the same navy.
+  2. White   #F4F6FA  text. Muted and subtle text are white blended into the navy.
+  3. Accent  #4F8CFF  electric blue, the only accent: buttons, links, triggers and AI steps,
+                      the "Live" status and the hero animation. accent-soft is a lighter tint for small text.
+  Error red is used only for form validation messages.
 */
 @theme {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy-950: #070c1a;
-  --color-navy-900: #0b1224;
-  --color-navy-800: #111a31;
-  --color-charcoal-900: #15181f;
-  --color-charcoal-800: #1b1f28;
-  --color-charcoal-700: #252a35;
-  --color-line: #222b42;
-  --color-line-strong: #343f5c;
-  --color-fg: #f2f4f8;
-  --color-muted: #9ba5bb;
-  --color-subtle: #6f7a92;
-  --color-blue: #5b8cff;
-  --color-blue-soft: #8fb0ff;
-  --color-violet: #9d8cf7;
-  --color-live: #5fd3a0;
-  --color-tested: #e8b65a;
+  /* 1. Navy and its tints */
+  --color-navy-950: #0a1424;
+  --color-navy-900: #0e1a2e;
+  --color-navy-800: #132238;
+  --color-panel-900: #0f1c31;
+  --color-panel-800: #15253e;
+  --color-panel-700: #1c2e4a;
+  --color-line: #1d2c45;
+  --color-line-strong: #2b3e5e;
+
+  /* 2. White and its blends */
+  --color-fg: #f4f6fa;
+  --color-muted: #a7b1c3;
+  --color-subtle: #75829a;
+
+  /* 3. Accent */
+  --color-accent: #4f8cff;
+  --color-accent-soft: #8cb3ff;
+
+  /* Functional only */
+  --color-error: #ff9a9a;
 }
 
 @layer base {
@@ -58,19 +65,19 @@
     scroll-margin-top: 5rem;
   }
   :focus-visible {
-    outline: 2px solid var(--color-blue);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 6px;
   }
   ::selection {
-    background: rgb(91 140 255 / 0.35);
+    background: rgb(79 140 255 / 0.35);
   }
 }
 
 /* The n8n-style canvas: a quiet dot grid. */
 .canvas-dots {
   background-color: var(--color-navy-900);
-  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(244 246 250 / 0.07) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -92,8 +99,8 @@
     box-shadow: none;
   }
   40% {
-    border-color: var(--color-blue);
-    box-shadow: 0 0 0 4px rgb(91 140 255 / 0.14);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgb(79 140 255 / 0.16);
   }
 }
 @keyframes wire-fill {

@@ -53,7 +53,7 @@ export function AutomationDemos() {
                   </div>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="mt-5 inline-block font-medium text-blue-soft underline-offset-4 hover:underline"
+                    className="mt-5 inline-block font-medium text-accent-soft underline-offset-4 hover:underline"
                   >
                     Read the full breakdown
                   </Link>

@@ -84,7 +84,7 @@ export function Navbar() {
             <Link
               href="/#contact"
               onClick={close}
-              className="flex w-full items-center justify-center rounded-xl bg-blue px-5 py-3 text-sm font-medium text-navy-950"
+              className="flex w-full items-center justify-center rounded-xl bg-accent px-5 py-3 text-sm font-medium text-navy-950"
             >
               Let&apos;s Work Together
             </Link>

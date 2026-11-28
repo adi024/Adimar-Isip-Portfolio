@@ -27,7 +27,7 @@ export function DesignGallery({ items }: { items: DesignItem[] }) {
                   style={{ aspectRatio: `${item.width} / ${item.height}` }}
                 >
                   <div>
-                    <p className="text-sm font-medium text-blue-soft">Coming soon</p>
+                    <p className="text-sm font-medium text-accent-soft">Coming soon</p>
                     <p className="mx-auto mt-2 max-w-[28ch] text-sm text-muted">{item.description}</p>
                   </div>
                 </div>

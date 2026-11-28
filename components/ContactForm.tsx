@@ -74,10 +74,10 @@ export function ContactForm() {
 
   if (state.kind === "sent") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-live/40 bg-live/10 p-6">
+      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-accent/50 bg-accent/10 p-6">
         <p className="text-lg font-semibold">Message sent</p>
         <p className="mt-2 text-muted">Thanks for getting in touch. I&apos;ll reply to the email address you gave.</p>
-        <button type="button" onClick={() => setState({ kind: "idle" })} className="mt-4 text-sm font-medium text-blue-soft underline-offset-4 hover:underline">
+        <button type="button" onClick={() => setState({ kind: "idle" })} className="mt-4 text-sm font-medium text-accent-soft underline-offset-4 hover:underline">
           Send another message
         </button>
       </div>
@@ -115,23 +115,23 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4 pt-1">
-        <button type="submit" disabled={state.kind === "sending"} className="rounded-lg bg-blue px-6 py-3 text-[0.95rem] font-semibold text-navy-950 transition-colors hover:bg-blue-soft disabled:cursor-wait disabled:opacity-70">
+        <button type="submit" disabled={state.kind === "sending"} className="rounded-lg bg-accent px-6 py-3 text-[0.95rem] font-semibold text-navy-950 transition-colors hover:bg-accent-soft disabled:cursor-wait disabled:opacity-70">
           {state.kind === "sending" ? "Sending message..." : "Send message"}
         </button>
       </div>
 
       {state.kind === "error" ? (
-        <div ref={statusRef} tabIndex={-1} role="alert" className="rounded-xl border border-tested/40 bg-tested/10 p-4 text-sm">
+        <div ref={statusRef} tabIndex={-1} role="alert" className="rounded-xl border border-error/40 bg-error/10 p-4 text-sm">
           <p>{state.message}</p>
-          <a href={mailto()} className="mt-2 inline-block font-medium text-blue-soft underline-offset-4 hover:underline">
+          <a href={mailto()} className="mt-2 inline-block font-medium text-accent-soft underline-offset-4 hover:underline">
             Email {siteConfig.email}
           </a>
         </div>
       ) : null}
       {state.kind === "fallback" ? (
-        <div ref={statusRef} tabIndex={-1} role="status" className="rounded-xl border border-line-strong bg-charcoal-800 p-4 text-sm">
+        <div ref={statusRef} tabIndex={-1} role="status" className="rounded-xl border border-line-strong bg-panel-800 p-4 text-sm">
           <p>The form isn&apos;t connected to my inbox yet, so nothing was sent. Your message is ready to go by email instead.</p>
-          <a href={mailto()} className="mt-3 inline-flex rounded-lg bg-blue px-4 py-2 font-semibold text-navy-950 hover:bg-blue-soft">
+          <a href={mailto()} className="mt-3 inline-flex rounded-lg bg-accent px-4 py-2 font-semibold text-navy-950 hover:bg-accent-soft">
             Open it in your email app
           </a>
         </div>
@@ -141,7 +141,7 @@ export function ContactForm() {
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line-strong bg-navy-950 px-3.5 py-2.5 text-fg placeholder:text-subtle focus:border-blue focus:outline-none aria-[invalid=true]:border-tested";
+  "w-full rounded-lg border border-line-strong bg-navy-950 px-3.5 py-2.5 text-fg placeholder:text-subtle focus:border-accent focus:outline-none aria-[invalid=true]:border-error";
 
 function Field({ id, label, error, hint, children }: { id: string; label: string; error?: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -156,7 +156,7 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
       ) : null}
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-sm text-tested">
+        <p id={`${id}-error`} className="mt-1.5 text-sm text-error">
           {error}
         </p>
       ) : null}

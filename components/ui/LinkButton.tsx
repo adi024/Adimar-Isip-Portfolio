@@ -16,9 +16,9 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[0.95rem] font-semibold transition-colors duration-150";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-blue text-navy-950 hover:bg-blue-soft",
-  secondary: "border border-line-strong text-fg hover:border-blue/70 hover:bg-navy-800",
-  quiet: "px-0 py-0 text-blue-soft underline-offset-4 hover:underline",
+  primary: "bg-accent text-navy-950 hover:bg-accent-soft",
+  secondary: "border border-line-strong text-fg hover:border-accent/70 hover:bg-navy-800",
+  quiet: "px-0 py-0 text-accent-soft underline-offset-4 hover:underline",
 };
 
 export function LinkButton({ href, variant = "primary", external = false, children, className = "" }: LinkButtonProps) {

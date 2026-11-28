@@ -2,11 +2,11 @@ import { CircleCheck, Filter, Plug, Sparkles, UserCheck, Zap } from "lucide-reac
 import type { NodeKind } from "@/data/projects";
 
 export const kindMeta: Record<NodeKind, { name: string; tile: string; Icon: typeof Zap }> = {
-  trigger: { name: "Trigger", tile: "bg-blue/15 text-blue-soft ring-blue/30", Icon: Zap },
-  app: { name: "App step", tile: "bg-white/[0.06] text-fg ring-white/15", Icon: Plug },
-  ai: { name: "AI step", tile: "bg-violet/15 text-violet ring-violet/35", Icon: Sparkles },
+  trigger: { name: "Trigger", tile: "bg-accent/10 text-accent ring-accent/40", Icon: Zap },
+  app: { name: "App step", tile: "bg-white/[0.07] text-fg ring-white/15", Icon: Plug },
+  ai: { name: "AI step", tile: "bg-accent text-navy-950 ring-accent", Icon: Sparkles },
   logic: { name: "Check or rule", tile: "bg-white/[0.04] text-muted ring-white/10", Icon: Filter },
-  human: { name: "Human approval", tile: "bg-live/10 text-live ring-live/30", Icon: UserCheck },
+  human: { name: "Human approval", tile: "bg-fg text-navy-950 ring-fg", Icon: UserCheck },
   output: { name: "Result", tile: "bg-white/[0.04] text-muted ring-white/10", Icon: CircleCheck },
 };
 
