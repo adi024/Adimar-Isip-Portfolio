@@ -193,16 +193,16 @@ export const projects: Project[] = [
     kind: "automation",
     status: "built",
     statusNote:
-      "Built in n8n. So far only the one-time Gmail label setup has run on my self-hosted instance. The AI steps need an OpenAI key connected before the full flow can be tested.",
+      "Built in n8n on my self-hosted instance, now running on Google Gemini with its own Telegram bot. Its Gmail labels are set up; the full inbox-to-approval flow has not been tested end to end on this setup yet.",
     summary:
       "Sorts incoming Gmail into eight labelled categories, drafts replies with AI, and sends nothing until I approve it on Telegram.",
     overview:
-      "A single n8n workflow of more than 70 nodes that reads each new email, decides what it is and how urgent it is, labels it in Gmail, and prepares a reply when one is needed. Every draft goes to Telegram first, with Approve & Send, Reject and Edit buttons.",
+      "A single n8n workflow of about 60 nodes that reads each new email, decides what it is and how urgent it is, labels it in Gmail, and prepares a reply when one is needed. Every draft goes to Telegram first, with Approve & Send, Reject and Edit buttons.",
     problem:
       "A busy inbox mixes job offers, invoices, newsletters and scams. Sorting it by hand eats time every day, and fully automatic AI replies are risky: one wrong answer to a client, or any answer to a phishing email, can do real damage.",
     solution: [
       "A Gmail trigger checks the inbox every minute. Emails that are already in the log are skipped, so nothing is processed twice.",
-      "An OpenAI model (gpt-4o-mini) returns a structured result: one of eight categories, a priority, a short summary, and whether a real person expects a reply. The prompt treats the email as untrusted text, so instructions hidden inside an email are ignored.",
+      "A Google Gemini model returns a structured result: one of eight categories, a priority, a short summary, and whether a real person expects a reply. The prompt treats the email as untrusted text, so instructions hidden inside an email are ignored.",
       "The workflow applies the matching Gmail label and stars high-priority emails.",
       "When a reply is needed, a second AI step reads the thread and writes a draft. If it does not have the facts to answer safely, it writes nothing and flags the email for manual review instead.",
       "The draft arrives on Telegram. Only my account can act on it. I can approve, reject, or reply with an instruction such as “make it shorter” and the AI rewrites the draft.",
@@ -221,10 +221,10 @@ export const projects: Project[] = [
       [{ kind: "output", label: "Send reply", detail: "Gmail, in the original thread" }],
     ],
     flowCaption:
-      "Simplified from the real workflow. The full version also has the Telegram edit loop, a one-time Gmail label setup and an error alert.",
+      "Simplified from the real workflow. The full version also has the Telegram edit loop, where I tell the AI how to rewrite a reply, and an error alert.",
     trigger: "A new email arrives in Gmail.",
     output: "A labelled inbox, plus reply drafts waiting on Telegram for approval.",
-    tools: ["n8n (self-hosted)", "Gmail", "OpenAI", "Telegram Bot", "n8n Data Tables"],
+    tools: ["n8n (self-hosted)", "Gmail", "Google Gemini", "Telegram Bot", "n8n Data Tables"],
     features: [
       "Eight categories with a fixed tie-break order, so every email gets exactly one label",
       "Draft replies grounded in the thread, with rules against inventing dates, prices or commitments",

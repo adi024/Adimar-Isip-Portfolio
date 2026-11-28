@@ -6,7 +6,7 @@ import { FlowIcon } from "@/components/FlowIcon";
 
 /**
  * Browser-only simulation of the AI Email Manager.
- * The real workflow uses an OpenAI model; this uses keyword rules that follow
+ * The real workflow uses a Google Gemini model; this uses keyword rules that follow
  * the same categories, tie-break order and reply rules. Nothing leaves the page.
  */
 

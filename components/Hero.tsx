@@ -7,9 +7,9 @@ import { siteConfig } from "@/lib/site-config";
 
 const heroFlow: { label: string; tool: string; kind: NodeKind }[] = [
   { label: "New email", tool: "Gmail", kind: "trigger" },
-  { label: "Classify", tool: "OpenAI", kind: "ai" },
+  { label: "Classify", tool: "Gemini", kind: "ai" },
   { label: "Label", tool: "Gmail", kind: "app" },
-  { label: "Draft reply", tool: "OpenAI", kind: "ai" },
+  { label: "Draft reply", tool: "Gemini", kind: "ai" },
   { label: "Approve", tool: "Telegram", kind: "human" },
   { label: "Send", tool: "Gmail", kind: "output" },
 ];
