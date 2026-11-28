@@ -26,6 +26,7 @@ npm run build      # production build (run this before pushing)
 | "Next builds" ideas                                    | `data/projects.ts` (`nextBuilds`) |
 | Services                                               | `data/services.ts`     |
 | Tools and technologies                                 | `data/tools.ts`        |
+| Tool logos                                             | `public/logos/` (see the README there) |
 | Graphic design gallery                                 | `data/designs.ts` + images in `public/designs/` |
 | Colours (graphite, ivory, gold) and fonts             | `app/globals.css`, `app/layout.tsx` |
 

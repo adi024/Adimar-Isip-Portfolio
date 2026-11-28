@@ -3,12 +3,39 @@
  * "used"     = used in at least one project on this site.
  * "learning" = actively learning; not yet used in a published project.
  * Only list tools you have actually used or are learning.
+ *
+ * LOGOS: each tool has a `slug`. Save the tool's official logo (from the brand's own press or
+ * brand-assets page) as public/logos/<slug>.svg (or .png) and it replaces the generic icon
+ * automatically. Until then a matching icon from the `icon` list below is shown.
  */
 
 export type ToolLevel = "used" | "learning";
 
+/** Generic icon shown when no logo file exists. Names map to Lucide icons in components/Tools.tsx. */
+export type ToolIcon =
+  | "workflow"
+  | "webhook"
+  | "database"
+  | "crm"
+  | "ai"
+  | "agent"
+  | "mail"
+  | "sheet"
+  | "calendar"
+  | "chat"
+  | "site"
+  | "code"
+  | "style"
+  | "deploy"
+  | "server"
+  | "git"
+  | "design";
+
 export interface Tool {
   name: string;
+  /** File name (without extension) for the logo in public/logos/. */
+  slug: string;
+  icon: ToolIcon;
   level: ToolLevel;
   /** Optional short note, for example where it was used. */
   note?: string;
@@ -23,52 +50,52 @@ export const toolGroups: ToolGroup[] = [
   {
     title: "Automation",
     tools: [
-      { name: "n8n", level: "used", note: "Self-hosted and Cloud" },
-      { name: "Webhooks", level: "used" },
-      { name: "n8n Data Tables", level: "used" },
-      { name: "Make", level: "learning" },
-      { name: "GoHighLevel", level: "learning" },
+      { name: "n8n", slug: "n8n", icon: "workflow", level: "used", note: "Self-hosted and Cloud" },
+      { name: "Webhooks", slug: "webhooks", icon: "webhook", level: "used" },
+      { name: "n8n Data Tables", slug: "n8n-data-tables", icon: "database", level: "used" },
+      { name: "Make", slug: "make", icon: "workflow", level: "learning" },
+      { name: "GoHighLevel", slug: "gohighlevel", icon: "crm", level: "learning" },
     ],
   },
   {
     title: "AI",
     tools: [
-      { name: "OpenAI", level: "used", note: "Email classification and drafting" },
-      { name: "Google Gemini", level: "used", note: "Lead triage" },
-      { name: "Claude", level: "used", note: "Planning and building" },
-      { name: "n8n AI Agent", level: "used" },
+      { name: "OpenAI", slug: "openai", icon: "ai", level: "used", note: "Email classification and drafting" },
+      { name: "Google Gemini", slug: "google-gemini", icon: "ai", level: "used", note: "Lead triage" },
+      { name: "Claude", slug: "claude", icon: "ai", level: "used", note: "Planning and building" },
+      { name: "n8n AI Agent", slug: "n8n-ai-agent", icon: "agent", level: "used" },
     ],
   },
   {
     title: "Apps I integrate",
     tools: [
-      { name: "Gmail", level: "used" },
-      { name: "Google Sheets", level: "used" },
-      { name: "Google Calendar", level: "used" },
-      { name: "Telegram", level: "used" },
+      { name: "Gmail", slug: "gmail", icon: "mail", level: "used" },
+      { name: "Google Sheets", slug: "google-sheets", icon: "sheet", level: "used" },
+      { name: "Google Calendar", slug: "google-calendar", icon: "calendar", level: "used" },
+      { name: "Telegram", slug: "telegram", icon: "chat", level: "used" },
     ],
   },
   {
     title: "Website development",
     tools: [
-      { name: "Webflow", level: "used" },
-      { name: "Next.js", level: "used" },
-      { name: "TypeScript", level: "used" },
-      { name: "Tailwind CSS", level: "used" },
-      { name: "HTML & CSS", level: "used" },
-      { name: "JavaScript", level: "used" },
+      { name: "Webflow", slug: "webflow", icon: "site", level: "used" },
+      { name: "Next.js", slug: "nextjs", icon: "code", level: "used" },
+      { name: "TypeScript", slug: "typescript", icon: "code", level: "used" },
+      { name: "Tailwind CSS", slug: "tailwindcss", icon: "style", level: "used" },
+      { name: "HTML & CSS", slug: "html-css", icon: "code", level: "used" },
+      { name: "JavaScript", slug: "javascript", icon: "code", level: "used" },
     ],
   },
   {
     title: "Deployment & hosting",
     tools: [
-      { name: "Vercel", level: "used" },
-      { name: "Railway", level: "used", note: "Hosts my n8n instance" },
-      { name: "GitHub", level: "used" },
+      { name: "Vercel", slug: "vercel", icon: "deploy", level: "used" },
+      { name: "Railway", slug: "railway", icon: "server", level: "used", note: "Hosts my n8n instance" },
+      { name: "GitHub", slug: "github", icon: "git", level: "used" },
     ],
   },
   {
     title: "Design",
-    tools: [{ name: "Canva", level: "used" }],
+    tools: [{ name: "Canva", slug: "canva", icon: "design", level: "used" }],
   },
 ];
