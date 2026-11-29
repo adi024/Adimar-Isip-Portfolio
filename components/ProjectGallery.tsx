@@ -1,6 +1,6 @@
 "use client";
 
-import { Maximize2, Minus, Plus, X } from "lucide-react";
+import { Maximize2, Minus, Play, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import type { GalleryShot } from "@/data/projects";
@@ -91,7 +91,9 @@ export function ProjectGallery({ shots }: { shots: GalleryShot[] }) {
                   Fit
                 </button>
               </div>
-              <p className="hidden flex-1 truncate px-2 text-sm text-subtle sm:block">Click the image to zoom. Scroll to move around.</p>
+              <p className="hidden flex-1 truncate px-2 text-sm text-subtle sm:block">
+                {active.video ? "Use the zoom buttons to enlarge the recording." : "Click the image to zoom. Scroll to move around."}
+              </p>
               <button
                 type="button"
                 onClick={close}
@@ -102,22 +104,42 @@ export function ProjectGallery({ shots }: { shots: GalleryShot[] }) {
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-auto bg-black/30 p-4">
-              <button
-                type="button"
-                onClick={() => setZoomIndex((i) => (i === 0 ? 2 : 0))}
-                className={`mx-auto block ${zoom === 1 ? "cursor-zoom-in" : "cursor-zoom-out"}`}
-                style={{ width: activeIsTall ? `${26 * zoom}rem` : `${100 * zoom}%`, maxWidth: zoom === 1 ? "100%" : "none" }}
-                aria-label={zoom === 1 ? "Zoom in to 200%" : "Back to fit"}
-              >
-                <Image
-                  src={active.src}
-                  alt={active.alt}
-                  width={active.width}
-                  height={active.height}
-                  unoptimized
-                  className="h-auto w-full rounded-md"
+              {active.video ? (
+                <video
+                  key={active.video}
+                  src={active.video}
+                  poster={active.src}
+                  controls
+                  autoPlay
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={active.alt}
+                  className="mx-auto block rounded-md bg-black"
+                  style={
+                    activeIsTall
+                      ? { height: `${100 * zoom}%`, width: "auto", maxWidth: "none" }
+                      : { width: `${100 * zoom}%`, height: "auto", maxWidth: zoom === 1 ? "100%" : "none" }
+                  }
                 />
-              </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setZoomIndex((i) => (i === 0 ? 2 : 0))}
+                  className={`mx-auto block ${zoom === 1 ? "cursor-zoom-in" : "cursor-zoom-out"}`}
+                  style={{ width: activeIsTall ? `${26 * zoom}rem` : `${100 * zoom}%`, maxWidth: zoom === 1 ? "100%" : "none" }}
+                  aria-label={zoom === 1 ? "Zoom in to 200%" : "Back to fit"}
+                >
+                  <Image
+                    src={active.src}
+                    alt={active.alt}
+                    width={active.width}
+                    height={active.height}
+                    unoptimized
+                    className="h-auto w-full rounded-md"
+                  />
+                </button>
+              )}
             </div>
             <p className="border-t border-line px-4 py-3 text-sm leading-relaxed text-muted">{active.caption}</p>
           </div>
@@ -133,7 +155,7 @@ function Tile({ shot, tall, onOpen }: { shot: GalleryShot; tall: boolean; onOpen
       <button
         type="button"
         onClick={() => onOpen(shot)}
-        aria-label={`View full screenshot: ${shot.caption}`}
+        aria-label={`${shot.video ? "Play recording" : "View full screenshot"}: ${shot.caption}`}
         className={`group relative block w-full overflow-hidden rounded-xl border border-line-strong bg-panel-900 text-left transition-colors hover:border-accent ${
           tall ? "h-[30rem] sm:h-[34rem]" : ""
         }`}
@@ -149,9 +171,16 @@ function Tile({ shot, tall, onOpen }: { shot: GalleryShot; tall: boolean; onOpen
         {tall ? (
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-950 to-transparent" />
         ) : null}
+        {shot.video ? (
+          <span className="absolute inset-0 grid place-items-center" aria-hidden="true">
+            <span className="grid size-16 place-items-center rounded-full bg-accent text-navy-950 shadow-lg transition-transform group-hover:scale-105">
+              <Play className="ml-1 size-7 fill-current" />
+            </span>
+          </span>
+        ) : null}
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-navy-950/85 px-2.5 py-1 text-xs text-fg opacity-90 group-hover:opacity-100">
-          <Maximize2 className="size-3.5" aria-hidden="true" />
-          View full
+          {shot.video ? <Play className="size-3.5" aria-hidden="true" /> : <Maximize2 className="size-3.5" aria-hidden="true" />}
+          {shot.video ? `Watch recording${shot.duration ? ` (${shot.duration})` : ""}` : "View full"}
         </span>
       </button>
       <figcaption className="mt-3 max-w-[70ch] text-sm leading-relaxed text-muted">{shot.caption}</figcaption>

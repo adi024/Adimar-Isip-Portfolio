@@ -51,6 +51,10 @@ export interface Screenshot {
 /** A screenshot of the real thing (n8n canvas, inbox, Telegram) shown on the project page. */
 export interface GalleryShot extends Screenshot {
   caption: string;
+  /** Optional screen recording (mp4 in /public). `src` is then its poster frame. */
+  video?: string;
+  /** Recording length shown on the tile, e.g. "0:34". */
+  duration?: string;
 }
 
 export interface Project {
@@ -91,7 +95,7 @@ export const projects: Project[] = [
     kind: "automation",
     status: "live",
     statusNote:
-      "Switched on and connected to this site's contact form. Tested on 29 Nov 2026: an enquiry from the form was scored and saved, and a full run produced a Gemini draft, a rewrite I asked for on Telegram, and the approved reply arriving by Gmail. The reject, no-decision and AI-failure paths were checked with sample data.",
+      "Switched on and connected to this site's contact form. Tested on 29 Nov 2026 through the form itself: the enquiry was scored and saved, Gemini drafted the reply, I approved it on Telegram and Gmail delivered it. The rewrite, reject, no-decision and AI-failure paths were tested too.",
     summary:
       "Scores each website lead, has an AI agent choose how to reply and write the email, then waits for my approval on Telegram before anything is sent.",
     overview:
@@ -139,6 +143,25 @@ export const projects: Project[] = [
       "The AI saves writing time, but a person approves every email",
     ],
     links: [{ label: "Try it with the contact form", href: "/#contact" }],
+    gallery: [
+      {
+        src: "/shots/lead-capture-ai-reply/telegram-review-demo-poster.jpg",
+        video: "/shots/lead-capture-ai-reply/telegram-review-demo.mp4",
+        duration: "0:34",
+        alt: "Screen recording on a phone: the lead and Gemini's draft arrive in Telegram, the Review draft form opens, and the reply is sent.",
+        width: 576,
+        height: 1296,
+        caption:
+          "Recorded on my phone after a test enquiry from this site's contact form: the lead and Gemini's draft arrive in Telegram, I review it in the form and choose Send. The approval link and my n8n address are blurred.",
+      },
+      {
+        src: "/shots/lead-capture-ai-reply/reply-received.jpg",
+        alt: "Gmail on a phone showing the approved reply, subject Automating Appointment Requests for Santos Dental Clinic, proposing a short introductory call.",
+        width: 880,
+        height: 1360,
+        caption: "The approved reply as it arrived by Gmail. The test enquiry used my own address, so the reply landed in my inbox.",
+      },
+    ],
     demo: "lead-capture",
   },
   {
