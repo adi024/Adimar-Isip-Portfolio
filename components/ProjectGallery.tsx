@@ -8,8 +8,8 @@ import type { GalleryShot } from "@/data/projects";
 const ZOOM_STEPS = [1, 1.5, 2, 3];
 
 /**
- * Screenshots of the real workflow. Wide shots (an n8n canvas) span the full width;
- * tall phone shots sit side by side, cropped to the top, and open in full on click.
+ * Screenshots of the real workflow, shown in the order given. Wide shots (an n8n canvas)
+ * span the full width; tall phone shots sit side by side, cropped to the top, and open in full on click.
  * The full view can be zoomed with the buttons or by clicking the image.
  */
 export function ProjectGallery({ shots }: { shots: GalleryShot[] }) {
@@ -24,28 +24,21 @@ export function ProjectGallery({ shots }: { shots: GalleryShot[] }) {
   };
   const close = () => dialogRef.current?.close();
 
-  const wide = shots.filter((s) => s.width >= s.height);
-  const tall = shots.filter((s) => s.width < s.height);
   const zoom = ZOOM_STEPS[zoomIndex];
   const activeIsTall = active ? active.width < active.height : false;
 
   return (
     <>
-      <div className="space-y-8">
-        {wide.length > 0 ? (
-          <div className={wide.length > 1 ? "grid gap-5 md:grid-cols-2" : ""}>
-            {wide.map((shot) => (
-              <Tile key={shot.src} shot={shot} tall={false} onOpen={open} />
-            ))}
-          </div>
-        ) : null}
-        {tall.length > 0 ? (
-          <div className={`grid gap-5 ${tall.length > 2 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"}`}>
-            {tall.map((shot) => (
-              <Tile key={shot.src} shot={shot} tall onOpen={open} />
-            ))}
-          </div>
-        ) : null}
+      {/* Screenshots keep the order they have in the data. Wide shots span the full width; tall phone shots sit two per row. */}
+      <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
+        {shots.map((shot) => {
+          const tall = shot.width < shot.height;
+          return (
+            <div key={shot.src} className={tall ? "" : "sm:col-span-2"}>
+              <Tile shot={shot} tall={tall} onOpen={open} />
+            </div>
+          );
+        })}
       </div>
 
       <dialog
