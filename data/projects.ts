@@ -486,7 +486,7 @@ export const projects: Project[] = [
     links: [{ label: "Visit the live site", href: "https://pm-furniture-assembly---sample.webflow.io" }],
     screenshot: {
       src: "/screenshots/furniture-assembly-webflow.jpg",
-      alt: "Sample Furniture Assembly Co. homepage built in Webflow",
+      alt: "Furniture Assembly Co. demo homepage in Webflow: \"Outdoor living, installed right.\" over a patio photo, with a free quote button",
       width: 1440,
       height: 900,
     },
