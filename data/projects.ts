@@ -248,7 +248,7 @@ export const projects: Project[] = [
     links: [],
     gallery: [
       {
-        src: "/projects/ai-email-manager/n8n-canvas.jpg",
+        src: "/shots/ai-email-manager/n8n-canvas.jpg",
         alt: "The AI Email Manager workflow on the n8n canvas, with the inbox processor, Telegram approval handler, AI reply section and error alert grouped into labelled blocks.",
         width: 950,
         height: 500,
@@ -256,7 +256,7 @@ export const projects: Project[] = [
           "The workflow on my self-hosted n8n: the inbox processor (top), the Telegram approval handler (middle), replies the AI writes from my instructions (bottom) and the error alert.",
       },
       {
-        src: "/projects/ai-email-manager/gmail-labels.jpg",
+        src: "/shots/ai-email-manager/gmail-labels.jpg",
         alt: "Gmail inbox on a phone showing emails tagged with the workflow's labels, such as Finance-Receipts, Promotions-Marketing, Job-Applications and Spam-Suspicious.",
         width: 880,
         height: 1713,
