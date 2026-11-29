@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <h2 id="screenshots" className="text-2xl font-semibold">
             Screenshots
           </h2>
-          <p className="mt-2 text-muted">Taken from my own n8n instance and inbox.</p>
+          <p className="mt-2 text-muted">Taken from my own setup, not mock-ups.</p>
           <div className="mt-6">
             <ProjectGallery shots={gallery} />
           </div>

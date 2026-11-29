@@ -391,6 +391,16 @@ export const projects: Project[] = [
       "A clean monthly record of every inquiry for reporting",
     ],
     links: [],
+    gallery: [
+      {
+        src: "/shots/ai-lead-triage/n8n-canvas.jpg",
+        alt: "The Brightkey Website Inquiries (AI) workflow in n8n: webhook and secret check, save and respond, an AI Triage Agent with a Gemini chat model, previous-inquiries tool and output parser, rule fallback, monthly Google Sheet tab steps, and the advisor email for real leads.",
+        width: 896,
+        height: 546,
+        caption:
+          "The full 19-node workflow on my self-hosted n8n: the secure webhook saves the inquiry and answers the site first, then the AI Triage Agent (Gemini, with a lookup of previous inquiries) scores it, rules take over if the AI fails, the lead is logged to this month's Google Sheet tab, and real leads go to the assigned advisor.",
+      },
+    ],
     demo: "lead-triage",
   },
   {
