@@ -262,6 +262,14 @@ export const projects: Project[] = [
         height: 1713,
         caption: "My Gmail after the workflow ran: every email gets one of the eight AI labels. One sender's name is blurred for privacy.",
       },
+      {
+        src: "/shots/ai-email-manager/telegram-approval.jpg",
+        alt: "Telegram chat with the Email Manager bot: a manual review alert for a client enquiry, my instruction that I am free on Tuesday, the AI-written reply with Approve & Send, Reject and Edit Reply buttons, and the confirmation that the reply was sent.",
+        width: 528,
+        height: 1876,
+        caption:
+          "The approval loop on Telegram: the AI asks instead of guessing my availability, writes the reply from my one-line instruction, and sends it only after I tap Approve & Send.",
+      },
     ],
     demo: "email-triage",
   },
