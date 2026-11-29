@@ -80,6 +80,8 @@ export interface Project {
   features: string[];
   benefits: string[];
   links: ProjectLink[];
+  /** Optional line shown under the link buttons, e.g. what happens when someone uses them. */
+  linksNote?: string;
   screenshot?: Screenshot;
   /** Screenshots of the real workflow and its results, shown on the project page. */
   gallery?: GalleryShot[];
@@ -143,6 +145,7 @@ export const projects: Project[] = [
       "The AI saves writing time, but a person approves every email",
     ],
     links: [{ label: "Try it with the contact form", href: "/#contact" }],
+    linksNote: "This sends a real message to me. You'll get a reply once I've reviewed the AI's draft.",
     gallery: [
       {
         src: "/shots/lead-capture-ai-reply/telegram-review-demo-poster.jpg",

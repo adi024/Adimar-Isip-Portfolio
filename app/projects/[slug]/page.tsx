@@ -68,6 +68,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             ))}
           </div>
         ) : null}
+        {project.linksNote ? <p className="mt-3 text-sm text-subtle">{project.linksNote}</p> : null}
       </header>
 
       {shot ? (
