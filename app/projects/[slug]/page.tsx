@@ -4,10 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FlowDiagram } from "@/components/FlowDiagram";
 import { ProjectGallery } from "@/components/ProjectGallery";
+import { ToolIcon } from "@/components/ToolIcon";
 import { demoComponents } from "@/components/demos";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { getProject, projects } from "@/data/projects";
+import { findTool } from "@/data/tools";
 import { hasPublicFile } from "@/lib/public-file";
 
 export const dynamicParams = false;
@@ -124,11 +126,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               Tools and technologies
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {project.tools.map((t) => (
-                <li key={t} className="rounded-lg border border-line-strong bg-panel-800 px-3 py-1.5 text-sm">
-                  {t}
-                </li>
-              ))}
+              {project.tools.map((t) => {
+                const tool = findTool(t);
+                return (
+                  <li key={t} className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-panel-800 py-1.5 pl-2 pr-3 text-sm">
+                    <ToolIcon icon={tool.icon} slug={tool.slug} />
+                    {t}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         </div>

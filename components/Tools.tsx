@@ -1,55 +1,6 @@
-import {
-  Bot,
-  CalendarDays,
-  Cloud,
-  Code,
-  Database,
-  GitBranch,
-  LayoutTemplate,
-  Mail,
-  Paintbrush,
-  PenTool,
-  Send,
-  Server,
-  Sheet,
-  Sparkles,
-  Users,
-  Webhook,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { toolGroups, type Tool, type ToolIcon } from "@/data/tools";
-import { hasPublicFile } from "@/lib/public-file";
-
-const icons: Record<ToolIcon, LucideIcon> = {
-  workflow: Workflow,
-  webhook: Webhook,
-  database: Database,
-  crm: Users,
-  ai: Sparkles,
-  agent: Bot,
-  mail: Mail,
-  sheet: Sheet,
-  calendar: CalendarDays,
-  chat: Send,
-  site: LayoutTemplate,
-  code: Code,
-  style: Paintbrush,
-  deploy: Cloud,
-  server: Server,
-  git: GitBranch,
-  design: PenTool,
-};
-
-/** Uses public/logos/<slug>.svg or .png when it exists, otherwise the generic icon. */
-function logoFor(tool: Tool): string | null {
-  for (const ext of ["svg", "png"]) {
-    const src = `/logos/${tool.slug}.${ext}`;
-    if (hasPublicFile(src)) return src;
-  }
-  return null;
-}
+import { ToolIcon } from "@/components/ToolIcon";
+import { toolGroups } from "@/data/tools";
 
 export function Tools() {
   return (
@@ -74,8 +25,6 @@ export function Tools() {
             <h3 className="border-b border-line pb-3 text-lg font-semibold">{group.title}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {group.tools.map((tool) => {
-                const logo = logoFor(tool);
-                const Icon = icons[tool.icon];
                 const used = tool.level === "used";
                 return (
                   <li
@@ -85,12 +34,7 @@ export function Tools() {
                       used ? "border-line-strong bg-panel-800" : "border-dashed border-line-strong text-muted"
                     }`}
                   >
-                    {logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element -- tiny static logo, no optimisation needed
-                      <img src={logo} alt="" width={16} height={16} className="size-4 object-contain" />
-                    ) : (
-                      <Icon className={`size-4 ${used ? "text-accent" : "text-subtle"}`} aria-hidden="true" strokeWidth={2} />
-                    )}
+                    <ToolIcon icon={tool.icon} slug={tool.slug} muted={!used} />
                     {tool.name}
                     <span className="sr-only">{used ? "(used in my projects)" : "(learning)"}</span>
                   </li>

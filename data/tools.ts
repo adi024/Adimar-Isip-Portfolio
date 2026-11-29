@@ -29,7 +29,9 @@ export type ToolIcon =
   | "deploy"
   | "server"
   | "git"
-  | "design";
+  | "design"
+  | "clock"
+  | "icons";
 
 export interface Tool {
   name: string;
@@ -99,3 +101,25 @@ export const toolGroups: ToolGroup[] = [
     tools: [{ name: "Canva", slug: "canva", icon: "design", level: "used" }],
   },
 ];
+
+/** Names used in project tool lists that differ from the names above. */
+const projectToolAliases: Record<string, ToolIcon> = {
+  "n8n (self-hosted)": "workflow",
+  "n8n cloud": "workflow",
+  webhook: "webhook",
+  "ai agent": "agent",
+  "telegram bot": "chat",
+  "schedule trigger": "clock",
+  "lucide icons": "icons",
+  "webflow cms": "database",
+};
+
+/** Finds the icon (and logo slug) for a tool name as written in a project's tool list. */
+export function findTool(name: string): { icon: ToolIcon; slug?: string } {
+  const key = name.trim().toLowerCase();
+  for (const group of toolGroups) {
+    const tool = group.tools.find((t) => t.name.toLowerCase() === key);
+    if (tool) return { icon: tool.icon, slug: tool.slug };
+  }
+  return { icon: projectToolAliases[key] ?? "code" };
+}
