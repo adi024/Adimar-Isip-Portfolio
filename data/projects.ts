@@ -293,6 +293,14 @@ export const projects: Project[] = [
         caption:
           "The approval loop on Telegram: the AI asks instead of guessing my availability, writes the reply from my one-line instruction, and sends it only after I tap Approve & Send.",
       },
+      {
+        src: "/shots/ai-email-manager/gmail-reply-thread.jpg",
+        alt: "Gmail thread: a test enquiry from Jamie Cruz asking for a call about automating invoice reminders, followed by the reply from Adimar Isip offering a call on Tuesday. The sidebar shows the AI labels such as Finance-Receipts and Job-Applications.",
+        width: 1192,
+        height: 430,
+        caption:
+          "The result in Gmail: a test enquiry I sent from my second account, and the reply the AI wrote from my one-line Telegram instruction, sent in the same thread after I tapped Approve & Send. The sidebar shows the AI labels.",
+      },
     ],
     demo: "email-triage",
   },
