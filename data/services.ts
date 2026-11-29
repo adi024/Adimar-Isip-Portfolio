@@ -23,7 +23,7 @@ export const services: Service[] = [
       "Automated notifications and reports",
       "Troubleshooting and improving existing workflows",
     ],
-    proof: ["ai-email-manager", "brightkey-inquiry-automation", "ai-lead-triage"],
+    proof: ["ai-email-manager", "brightkey-inquiry-automation", "lead-capture-ai-reply"],
   },
   {
     id: "no-code",

@@ -298,74 +298,32 @@ export const projects: Project[] = [
   },
   {
     slug: "brightkey-inquiry-automation",
-    title: "Website inquiry automation",
-    category: "Automation · n8n + website",
+    title: "Website inquiry automation with AI triage",
+    category: "AI automation · n8n + website",
     kind: "automation",
     status: "live",
     statusNote:
-      "Running and connected to the Brightkey demo website. Brightkey is a fictional business I built for this portfolio.",
+      "Running on the Brightkey demo website, a fictional business I built for this portfolio. Tested on 29 Nov 2026: a submission from the live site was saved, logged to Google Sheets and emailed to the advisor, and in a test run Gemini rated a viewing request hot (85/100) and turned \"this Saturday\" into a date. On the free Gemini tier the AI step sometimes hits Google's limits; the keyword rules then take over.",
     summary:
-      "Each form submission on the Brightkey site is checked, saved and emailed to the owner within seconds.",
+      "Every inquiry on the Brightkey site is saved, scored by an AI agent, logged to a monthly Google Sheet and sent to the right advisor with a suggested reply.",
     overview:
-      "The inquiry and viewing-request forms on the Brightkey Properties demo site post to an n8n webhook. The workflow checks that the request really came from the website, stores it, confirms receipt to the site, and emails the full details.",
+      "The inquiry and viewing-request forms on the Brightkey Properties demo site post to an n8n webhook. The workflow checks the request is genuine, saves it and confirms to the site, then a Gemini agent reads the inquiry and returns an intent, urgency, lead score, summary and suggested reply. If the AI step fails, keyword rules take over so no lead is dropped. Brightkey is a fictional business I built for this portfolio.",
     problem:
-      "Website forms often land in an inbox nobody checks, or disappear entirely. A property business needs every inquiry recorded and the right person told straight away.",
+      "Website forms often land in an inbox nobody checks. When inquiries pile up, advisors also need to know which visitors are ready to buy, and reading and sorting every message by hand slows down the replies that matter most.",
     solution: [
-      "The website sends each submission to an n8n webhook with a shared secret in the request header.",
-      "Requests without the right secret are rejected, so random traffic cannot create fake inquiries.",
-      "Valid inquiries are formatted and saved to a data table: contact details, property, assigned advisor, preferred date and viewing mode.",
-      "The website gets an immediate confirmation, then Gmail sends the inquiry details to the owner.",
+      "The website sends each submission to an n8n webhook with a shared secret in the request header. Requests without it get a 401 and stop there.",
+      "Valid inquiries are saved to a data table (contact details, property, assigned advisor, preferred date, viewing mode) and the website gets its confirmation straight away, before any AI work starts.",
+      "A Gemini-powered agent classifies the intent (viewing, price, financing, availability, general or spam), rates urgency as hot, warm or cold, and gives a lead score with a one-line reason. It looks up earlier inquiries from the same email address to spot repeat leads, and turns phrases like \"this Saturday\" into a real date.",
+      "If the AI result is missing or invalid, keyword rules produce the same fields, so the workflow keeps going.",
+      "Each inquiry is added to a Google Sheet. A new tab with headers is created automatically each month.",
+      "Spam stops there. Real leads trigger an email to the assigned advisor, with the urgency and score in the subject line, a summary and a reply draft to edit before sending.",
     ],
     flow: [
       [{ kind: "trigger", label: "Form submitted", detail: "Brightkey website to n8n webhook" }],
       [
-        { kind: "logic", label: "Check secret", detail: "Only the real site gets through", branch: "Valid" },
+        { kind: "app", label: "Check and save", detail: "Secret check, data table, confirm to site", branch: "Valid" },
         { kind: "output", label: "Reject", detail: "Returns 401", branch: "Invalid" },
       ],
-      [{ kind: "app", label: "Save inquiry", detail: "n8n data table" }],
-      [{ kind: "output", label: "Confirm to site", detail: "Visitor sees success" }],
-      [{ kind: "app", label: "Email the owner", detail: "All inquiry details, via Gmail" }],
-    ],
-    flowCaption: "This is the complete workflow: seven nodes.",
-    trigger: "A visitor submits the inquiry or viewing form on the website.",
-    output: "A stored inquiry record and an email notification.",
-    tools: ["n8n (self-hosted)", "Webhook", "n8n Data Tables", "Gmail", "Next.js", "Vercel"],
-    features: [
-      "Shared-secret check on every request",
-      "Handles general inquiries and viewing requests with date and viewing mode",
-      "Records the property and the advisor assigned to it",
-      "Responds to the website before sending the email, so visitors are not kept waiting",
-    ],
-    benefits: [
-      "No inquiry is lost in an unchecked inbox",
-      "Every lead is stored in one place for follow-up",
-      "Fake submissions are blocked before they reach the database",
-    ],
-    links: [{ label: "Try the live form", href: "https://brightkey-properties.vercel.app/#contact" }],
-  },
-  {
-    slug: "ai-lead-triage",
-    title: "AI lead triage for website inquiries",
-    category: "AI automation · n8n",
-    kind: "automation",
-    status: "built",
-    statusNote:
-      "Built in n8n and test-run with sample data. The Gemini key isn't connected yet, so that run used the rule-based fallback; the advisor email worked and the Google Sheets step still needs its connection. The simpler workflow above handles the live form.",
-    summary:
-      "Scores each inquiry from 0 to 100 with Gemini, logs it to a monthly Google Sheet and emails the advisor a suggested reply.",
-    overview:
-      "An upgraded version of the Brightkey inquiry workflow. An AI agent reads each inquiry, checks whether the visitor has written before, and returns an intent, urgency, lead score, summary and suggested reply. If the AI step fails, keyword rules take over so no lead is dropped.",
-    problem:
-      "When inquiries pile up, advisors need to know which visitors are ready to buy. Reading and sorting every message by hand slows down the replies that matter most.",
-    solution: [
-      "The same secure webhook and storage as the basic workflow. The AI step starts after the website already has its confirmation.",
-      "A Gemini-powered agent classifies the intent (viewing, price, financing, availability, general or spam), rates urgency as hot, warm or cold, and gives a lead score with a one-line reason. It can look up earlier inquiries from the same email address to spot repeat leads.",
-      "If the AI result is missing or invalid, keyword rules produce the same fields, so the workflow keeps going.",
-      "Each inquiry is added to a Google Sheet. A new tab is created automatically each month.",
-      "Spam stops there. Real leads trigger an email to the assigned advisor, with the urgency and score in the subject line, a summary and a reply draft to edit before sending.",
-    ],
-    flow: [
-      [{ kind: "trigger", label: "Form submitted", detail: "Secure webhook, saved first" }],
       [{ kind: "ai", label: "AI triage", detail: "Intent, urgency, score, reply" }],
       [{ kind: "logic", label: "Check or fall back", detail: "Keyword rules if the AI fails" }],
       [{ kind: "app", label: "Log to Google Sheets", detail: "One tab per month" }],
@@ -375,10 +333,12 @@ export const projects: Project[] = [
       ],
     ],
     flowCaption: "Simplified from the 19-node workflow.",
-    trigger: "A visitor submits the inquiry or viewing form.",
-    output: "A scored lead in Google Sheets and a prioritised email to the advisor.",
-    tools: ["n8n (self-hosted)", "Google Gemini", "n8n AI Agent", "Google Sheets", "Gmail", "n8n Data Tables"],
+    trigger: "A visitor submits the inquiry or viewing form on the website.",
+    output: "A stored, scored lead in Google Sheets and a prioritised email to the advisor.",
+    tools: ["n8n (self-hosted)", "Webhook", "n8n Data Tables", "AI Agent", "Google Gemini", "Google Sheets", "Gmail", "Next.js", "Vercel"],
     features: [
+      "Shared-secret check on every request",
+      "The website is answered before the AI runs, so visitors are not kept waiting",
       "Structured AI output checked against allowed values before it is used",
       "Rule-based fallback, so the workflow never stops because of the AI step",
       "Repeat-lead detection using a lookup tool the agent can call",
@@ -386,14 +346,15 @@ export const projects: Project[] = [
       "Spam filtered out before anyone is notified",
     ],
     benefits: [
+      "No inquiry is lost in an unchecked inbox",
       "Advisors reply to hot leads first",
       "Each lead arrives with a summary and a reply draft, which saves writing time",
       "A clean monthly record of every inquiry for reporting",
     ],
-    links: [],
+    links: [{ label: "Try the live form", href: "https://brightkey-properties.vercel.app/#contact" }],
     gallery: [
       {
-        src: "/shots/ai-lead-triage/n8n-canvas.jpg",
+        src: "/shots/brightkey-inquiry-automation/n8n-canvas.jpg",
         alt: "The Brightkey Website Inquiries (AI) workflow in n8n: webhook and secret check, save and respond, an AI Triage Agent with a Gemini chat model, previous-inquiries tool and output parser, rule fallback, monthly Google Sheet tab steps, and the advisor email for real leads.",
         width: 896,
         height: 546,
