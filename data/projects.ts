@@ -448,7 +448,7 @@ export const projects: Project[] = [
     links: [{ label: "Visit the live site", href: "https://brightkey-properties.vercel.app" }],
     screenshot: {
       src: "/screenshots/brightkey-properties.jpg",
-      alt: "Brightkey Properties homepage with a property search bar and featured listings",
+      alt: "Brightkey Properties homepage: headline over a city skyline, a property search bar and key figures",
       width: 1440,
       height: 900,
     },
