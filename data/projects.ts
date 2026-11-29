@@ -191,9 +191,9 @@ export const projects: Project[] = [
     title: "AI Email Manager with Telegram approval",
     category: "AI automation · n8n",
     kind: "automation",
-    status: "built",
+    status: "live",
     statusNote:
-      "Built in n8n on my self-hosted instance, now running on Google Gemini with its own Telegram bot. Its Gmail labels are set up; the full inbox-to-approval flow has not been tested end to end on this setup yet.",
+      "Running on my own inbox. Tested end to end on 29 Nov 2026 with a real email: Gemini labelled it Work-Business (high priority), chose not to guess my availability and asked me on Telegram instead. From my one-line instruction it wrote the reply, and Approve & Send answered in the original Gmail thread.",
     summary:
       "Sorts incoming Gmail into eight labelled categories, drafts replies with AI, and sends nothing until I approve it on Telegram.",
     overview:
