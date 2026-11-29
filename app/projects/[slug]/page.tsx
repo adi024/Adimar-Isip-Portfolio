@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FlowDiagram } from "@/components/FlowDiagram";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { demoComponents } from "@/components/demos";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -35,6 +36,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const index = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
   const shot = project.screenshot && hasPublicFile(project.screenshot.src) ? project.screenshot : null;
+  const gallery = (project.gallery ?? []).filter((s) => hasPublicFile(s.src));
   const Sim = project.demo ? demoComponents[project.demo] : null;
 
   return (
@@ -70,6 +72,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="mt-12 overflow-hidden rounded-xl border border-line-strong">
           <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1152px) 1088px, 100vw" className="h-auto w-full" priority />
         </div>
+      ) : null}
+
+      {gallery.length > 0 ? (
+        <section aria-labelledby="screenshots" className="mt-14">
+          <h2 id="screenshots" className="text-2xl font-semibold">
+            Screenshots
+          </h2>
+          <p className="mt-2 text-muted">Taken from my own n8n instance and inbox.</p>
+          <div className="mt-6">
+            <ProjectGallery shots={gallery} />
+          </div>
+        </section>
       ) : null}
 
       <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-16">

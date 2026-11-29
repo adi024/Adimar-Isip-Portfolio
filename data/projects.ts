@@ -48,6 +48,11 @@ export interface Screenshot {
   height: number;
 }
 
+/** A screenshot of the real thing (n8n canvas, inbox, Telegram) shown on the project page. */
+export interface GalleryShot extends Screenshot {
+  caption: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -72,6 +77,8 @@ export interface Project {
   benefits: string[];
   links: ProjectLink[];
   screenshot?: Screenshot;
+  /** Screenshots of the real workflow and its results, shown on the project page. */
+  gallery?: GalleryShot[];
   /** Which interactive simulation belongs to this project, if any. */
   demo?: "email-triage" | "lead-triage" | "lead-capture" | "appointments";
 }
@@ -239,6 +246,23 @@ export const projects: Project[] = [
       "Suspicious emails are labelled and never answered automatically",
     ],
     links: [],
+    gallery: [
+      {
+        src: "/projects/ai-email-manager/n8n-canvas.jpg",
+        alt: "The AI Email Manager workflow on the n8n canvas, with the inbox processor, Telegram approval handler, AI reply section and error alert grouped into labelled blocks.",
+        width: 950,
+        height: 500,
+        caption:
+          "The workflow on my self-hosted n8n: the inbox processor (top), the Telegram approval handler (middle), replies the AI writes from my instructions (bottom) and the error alert.",
+      },
+      {
+        src: "/projects/ai-email-manager/gmail-labels.jpg",
+        alt: "Gmail inbox on a phone showing emails tagged with the workflow's labels, such as Finance-Receipts, Promotions-Marketing, Job-Applications and Spam-Suspicious.",
+        width: 880,
+        height: 1713,
+        caption: "My Gmail after the workflow ran: every email gets one of the eight AI labels. One sender's name is blurred for privacy.",
+      },
+    ],
     demo: "email-triage",
   },
   {
