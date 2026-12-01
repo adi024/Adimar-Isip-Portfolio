@@ -155,7 +155,7 @@ export const designGroups: DesignGroup[] = [
   },
   {
     title: "My automation services",
-    intro: "Visuals for my own services, sized for LinkedIn. Each one explains one of my live n8n workflows in four steps.",
+    intro: "Visuals for my own services, sized for LinkedIn. Each one explains one of my n8n workflows in four steps.",
     items: [
       {
         src: "/designs/services-inbox-automation.jpg",
@@ -175,6 +175,17 @@ export const designGroups: DesignGroup[] = [
         description:
           "Explains my lead capture workflow: a website lead is scored and saved, an AI agent drafts the reply, and nothing is sent until it's approved on Telegram. It reuses the inbox visual's layout so the series reads as one set.",
         alt: "Square visual reading Reply to every lead in minutes, An n8n workflow scores each website lead and an AI agent drafts the reply, you approve it on Telegram before it's sent, with four steps: New lead, Score and save, AI drafts reply, You approve",
+        width: 1080,
+        height: 1080,
+        tools: madeWith,
+      },
+      {
+        src: "/designs/services-inquiry-triage.jpg",
+        title: "Inquiry triage automation visual",
+        type: "Marketing visual · my automation services",
+        description:
+          "Explains my website inquiry workflow: each inquiry is rated hot, warm or cold by AI, logged to Google Sheets, and sent to the right advisor. It completes the three-part series, one visual per live workflow.",
+        alt: "Square visual reading Know which inquiries to call first, An n8n workflow with AI triage rates every website inquiry hot, warm or cold, logs it to Google Sheets and alerts the right advisor, with four steps: Website form, AI triage, Log to Sheets, Advisor alerted",
         width: 1080,
         height: 1080,
         tools: madeWith,
