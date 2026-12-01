@@ -46,13 +46,15 @@ export function About() {
           </div>
           {photo ? (
             <div className="mt-8 flex items-center gap-4">
-              <Image
-                src={photo.src}
-                alt=""
-                width={56}
-                height={56}
-                className="size-14 rounded-full border border-line-strong object-cover"
-              />
+              <span className="shrink-0 rounded-full border-2 border-accent p-1">
+                <Image
+                  src={photo.src}
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="size-16 rounded-full object-cover object-top"
+                />
+              </span>
               <div>
                 <p className="font-semibold">{siteConfig.name}</p>
                 <p className="text-sm text-muted">{siteConfig.availability}</p>
