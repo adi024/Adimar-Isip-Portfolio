@@ -40,7 +40,7 @@ export function About() {
               go out when something fails.
             </p>
             <p>
-              I&apos;m early in my automation career, and the work here is work I have built myself. If your team loses hours
+              I&apos;m early in my automation career. I plan, set up and test every project here myself, and I use AI tools, including AI coding assistants, to build faster. If your team loses hours
               to copying data, chasing inquiries or sorting messages, I&apos;d like to help you get that time back.
             </p>
           </div>
