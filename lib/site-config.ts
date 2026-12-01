@@ -38,7 +38,7 @@ export const siteConfig = {
 };
 
 export const siteMeta = {
-  title: "Adimar Isip | AI Automation Specialist & No-Code Solutions Developer",
+  title: "Adimar Isip | AI Automation Specialist (n8n) & No-Code Solutions Developer",
   shortTitle: "Adimar Isip",
   description:
     "n8n workflow automation, AI-powered processes and websites for small businesses. See working workflows, interactive demos and live websites built by Adimar Isip.",
