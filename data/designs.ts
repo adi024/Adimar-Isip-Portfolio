@@ -1,7 +1,7 @@
 /**
- * Graphic design gallery.
+ * Graphic design gallery, shown in groups.
  * 1. Put each image in public/designs/ (JPG, PNG or WebP, ideally 1600px on the long side).
- * 2. Add an entry below. The section appears on the site as soon as this list has items.
+ * 2. Add an entry to the right group below. The section appears as soon as a group has items.
  *
  * Planned pieces: set `comingSoon: true` and leave `src` empty. They show as a labelled
  * "coming soon" tile (not clickable) until you add the image and remove the flag.
@@ -23,71 +23,143 @@ export interface DesignItem {
   tools?: string[];
 }
 
-export const designs: DesignItem[] = [
+export interface DesignGroup {
+  title: string;
+  /** One or two sentences shown under the group heading. */
+  intro: string;
+  items: DesignItem[];
+}
+
+const madeWith = ["Canva", "AI-assisted design tools"];
+
+export const designGroups: DesignGroup[] = [
   {
-    src: "/designs/passenger-service-agent.jpg",
-    title: "Passenger Service Agent hiring post",
-    type: "Social media graphic · recruitment template",
-    description:
-      "A reusable square hiring post for an airport customer service role. The navy and amber layout keeps the job title, qualifications, requirements and apply button easy to scan in a feed. Text areas are placeholders, so the template can be filled in for any opening.",
-    alt: "Recruitment poster reading We're hiring, Passenger Service Agent, with an agent handing a boarding pass to a traveller at an airport counter",
-    width: 1080,
-    height: 1080,
-    tools: ["Canva", "AI-assisted design tools"],
+    title: "Airport recruitment series",
+    intro:
+      "Aviation is my background career, in airport customer service and operations. So I designed a set of hiring posts for roles I know first-hand, as demo pieces for this portfolio. The company, SkyBridge Ground Services, is fictional.",
+    items: [
+      {
+        src: "/designs/hiring-passenger-service-agent.jpg",
+        title: "Passenger Service Agent hiring post",
+        type: "Recruitment post · SkyBridge Ground Services (demo brand)",
+        description:
+          "A portrait hiring post for an airport customer service role. The job title leads, then a one-line pitch, what the agent will do and what the company is looking for, with a single apply button and email at the bottom.",
+        alt: "Hiring post reading We're hiring, Passenger Service Agent, Be the first friendly face travellers meet, with duties, requirements and an Apply now button, beside a smiling agent handing a boarding pass to a traveller",
+        width: 1080,
+        height: 1440,
+        tools: madeWith,
+      },
+      {
+        src: "/designs/hiring-ramp-service-agent.jpg",
+        title: "Ramp Service Agent hiring post",
+        type: "Recruitment post · SkyBridge Ground Services (demo brand)",
+        description:
+          "The same series adapted for a ground operations role. It keeps the shared layout, navy and amber colours and type, so a run of job posts looks consistent across a company's social channels.",
+        alt: "Hiring post reading We're hiring, Ramp Service Agent, Keep every flight moving on time, with duties, requirements and an Apply now bar, beside a ramp agent in a hi-vis vest and ear defenders next to an aircraft and baggage loader",
+        width: 1080,
+        height: 1440,
+        tools: madeWith,
+      },
+      {
+        src: "/designs/hiring-gse-mechanic.jpg",
+        title: "GSE Mechanic hiring post",
+        type: "Recruitment post · SkyBridge Ground Services (demo brand)",
+        description:
+          "A maintenance role in the series, with the SkyBridge logo added in the corner. The large condensed title keeps it readable as a small thumbnail in a feed.",
+        alt: "Hiring post reading We're hiring, GSE Mechanic, Ground Support Equipment, keep our fleet ready to roll, with duties, requirements and an Apply now button, beside a mechanic repairing an airport tug near an aircraft",
+        width: 1080,
+        height: 1440,
+        tools: madeWith,
+      },
+    ],
   },
   {
-    src: "/designs/ramp-service-agent.jpg",
-    title: "Ramp Service Agent hiring post",
-    type: "Social media graphic · recruitment template",
-    description:
-      "Part of the same airport recruitment series, adapted for a ground operations role. It keeps the shared layout and colours so a series of job posts looks consistent across a company's social channels.",
-    alt: "Recruitment poster reading We're hiring, Ramp Service Agent, with a ground crew member in a hi-vis vest beside an aircraft",
-    width: 1080,
-    height: 1080,
-    tools: ["Canva", "AI-assisted design tools"],
+    title: "Brightkey Properties",
+    intro:
+      "Social posts for the demo real estate agency whose website and inquiry automation are also in this portfolio. They reuse the site's navy and blue so everything reads as one brand.",
+    items: [
+      {
+        src: "/designs/brightkey-open-house.jpg",
+        title: "Open house Instagram post",
+        type: "Event promo · Brightkey Properties (demo brand)",
+        description:
+          "Promotes a weekend open house. It leads with the interior photo, then the date, time and a single call to action.",
+        alt: "Instagram post reading Open House This Weekend, Rockwell Designer Loft, Makati, Saturday and Sunday 10 AM to 5 PM, with a modern condo living room and city view",
+        width: 1080,
+        height: 1440,
+        tools: madeWith,
+      },
+      {
+        src: "/designs/brightkey-just-listed.jpg",
+        title: "Just listed post",
+        type: "Listing announcement · Brightkey Properties (demo brand)",
+        description:
+          "Announces a new listing. The price and four key facts sit in one card under the photo, so a buyer can judge the unit at a glance before booking a viewing.",
+        alt: "Instagram post reading Just listed, 2-Bedroom Condo, BGC, Taguig, 18,500,000 pesos, 2 bedrooms, 2 bathrooms, 78 sqm, 1 parking slot, Book a viewing, over a photo of a bright condo living room with a city view",
+        width: 1080,
+        height: 1440,
+        tools: madeWith,
+      },
+      {
+        src: "/designs/brightkey-condo-questions.jpg",
+        title: "Condo buyer tips post",
+        type: "Educational post · Brightkey Properties (demo brand)",
+        description:
+          "A helpful post rather than a sales one: five questions to ask before buying a condo. Content like this builds trust between listings. The dark layout keeps it easy on the eyes.",
+        alt: "Dark navy post titled 5 questions to ask before buying a condo, listing association dues, clean title, parking slots, turnover and what the price includes, with a line drawing of a tower",
+        width: 1080,
+        height: 1080,
+        tools: madeWith,
+      },
+    ],
   },
   {
-    src: "/designs/gse-mechanic.jpg",
-    title: "GSE Mechanic hiring post",
-    type: "Social media graphic · recruitment template",
-    description:
-      "A portrait 4:5 version of the series for a maintenance role, sized for Instagram and Facebook feeds. Qualifications and requirements sit side by side to fit the taller format.",
-    alt: "Recruitment poster reading We're hiring, GSE Mechanic, with a mechanic repairing ground support equipment near an aircraft",
-    width: 1080,
-    height: 1350,
-    tools: ["Canva", "AI-assisted design tools"],
+    title: "Sample Furniture Assembly Co.",
+    intro:
+      "Seasonal promos for the demo installation brand behind my Webflow sample site. Warm wood, charcoal and green suit outdoor living.",
+    items: [
+      {
+        src: "/designs/furniture-pergola-promo.jpg",
+        title: "Spring pergola installation promo",
+        type: "Promotional post · Sample Furniture Assembly Co. (demo brand)",
+        description:
+          "A seasonal offer with three reasons to book and one quote button. The dark panel keeps the text readable beside a busy outdoor photo.",
+        alt: "Square promo reading Spring Pergola Installation, Book in March, free on-site measurement, licensed and insured installers, same-week scheduling, clean-up included, Get a free quote, beside a wooden pergola over a patio",
+        width: 1080,
+        height: 1080,
+        tools: madeWith,
+      },
+      {
+        src: "/designs/furniture-gazebo-promo.jpg",
+        title: "Backyard gazebo installation promo",
+        type: "Promotional post · Sample Furniture Assembly Co. (demo brand)",
+        description:
+          "A companion promo for gazebos in a lighter layout, showing how one brand can vary its look while keeping the same colours and message structure.",
+        alt: "Square promo reading Backyard Gazebo Installation, Summer-ready in one day, free on-site quote, hardtop and soft-top gazebos, anchored for wind and rain, old packaging hauled away, Book your install, beside a wooden gazebo in a garden",
+        width: 1080,
+        height: 1080,
+        tools: madeWith,
+      },
+    ],
   },
   {
-    src: "/designs/brightkey-open-house.jpg",
-    title: "Open house Instagram post",
-    type: "Social media graphic · Brightkey Properties (demo brand)",
-    description:
-      "A portrait Instagram post promoting a weekend open house for the Brightkey demo agency. It reuses the website's navy and blue so the post and the site read as one brand, and leads with the interior photo, then the date, time and a single call to action.",
-    alt: "Instagram post reading Open House This Weekend, Rockwell Designer Loft, Makati, Saturday and Sunday 10 AM to 5 PM, with a modern condo living room and city view",
-    width: 1080,
-    height: 1440,
-    tools: ["Canva", "AI-assisted design tools"],
-  },
-  {
-    src: "",
-    comingSoon: true,
-    title: "Spring pergola installation promo",
-    type: "Promotional graphic · Sample Furniture Assembly Co.",
-    description: "A square promo for the demo installation company: seasonal offer, three reasons to book and a quote button.",
-    alt: "",
-    width: 1080,
-    height: 1080,
-    tools: ["Canva"],
-  },
-  {
-    src: "",
-    comingSoon: true,
-    title: "Inbox automation marketing visual",
-    type: "Marketing visual · my automation services",
-    description: "A LinkedIn visual for my own services, showing an email workflow from new email to approved reply.",
-    alt: "",
-    width: 1080,
-    height: 1080,
-    tools: ["Canva"],
+    title: "My automation services",
+    intro: "Visuals I use to explain my own automation work on LinkedIn.",
+    items: [
+      {
+        src: "",
+        comingSoon: true,
+        title: "Inbox automation marketing visual",
+        type: "Marketing visual · my automation services",
+        description: "A LinkedIn visual for my own services, showing an email workflow from new email to approved reply.",
+        alt: "",
+        width: 1080,
+        height: 1080,
+        tools: ["Canva"],
+      },
+    ],
   },
 ];
+
+/** Every design, in display order. */
+export const designs: DesignItem[] = designGroups.flatMap((g) => g.items);
