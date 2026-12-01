@@ -18,10 +18,26 @@ export function Hero() {
   const photo = siteConfig.profileImage;
   return (
     <section id="home" aria-labelledby="hero-heading" className="relative">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-14 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1fr_20rem] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-8 px-5 pb-14 pt-10 sm:gap-12 sm:px-8 sm:pt-20 lg:grid-cols-[1fr_20rem] lg:gap-16">
         <div>
-          <p className="rise rise-1 text-lg font-semibold text-fg">{siteConfig.name}</p>
-          <p className="rise rise-1 text-muted">{siteConfig.professionalTitle}</p>
+          {/* On phones the photo sits above this block, so the name and title are centred under it. */}
+          <div className="text-center lg:text-left">
+            <p className="rise rise-1 text-lg font-semibold text-fg">{siteConfig.name}</p>
+            <p className="rise rise-1 text-muted">
+              {/* Phones break the title after "&" and keep "No-Code" together. */}
+              {siteConfig.professionalTitle.split(" & ").map((part, i, all) => (
+                <span key={part}>
+                  <span className="whitespace-nowrap">{part}</span>
+                  {i < all.length - 1 ? (
+                    <>
+                      {" &"}
+                      <br className="sm:hidden" /> <wbr />
+                    </>
+                  ) : null}
+                </span>
+              ))}
+            </p>
+          </div>
           <h1
             id="hero-heading"
             className="rise rise-2 mt-6 max-w-[16ch] text-balance text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-[4.4rem]"
@@ -40,7 +56,7 @@ export function Hero() {
         </div>
 
         {photo ? (
-          <div className="rise rise-2 mx-auto w-full max-w-[18rem] lg:max-w-none">
+          <div className="rise rise-2 order-first mx-auto w-full max-w-[15rem] rounded-full border-2 border-accent p-1.5 sm:max-w-[18rem] lg:order-none lg:max-w-none">
             <Image
               src={photo.src}
               alt={photo.alt}
@@ -48,7 +64,7 @@ export function Hero() {
               height={photo.height}
               priority
               sizes="(min-width: 1024px) 320px, 288px"
-              className="aspect-square w-full rounded-[1.75rem] border border-line-strong object-cover"
+              className="aspect-square w-full rounded-full object-cover object-top"
             />
           </div>
         ) : null}
