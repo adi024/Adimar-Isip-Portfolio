@@ -155,7 +155,7 @@ export const designGroups: DesignGroup[] = [
   },
   {
     title: "My automation services",
-    intro: "A visual for my own services, sized for LinkedIn, that explains an AI email workflow in four steps.",
+    intro: "Visuals for my own services, sized for LinkedIn. Each one explains one of my live n8n workflows in four steps.",
     items: [
       {
         src: "/designs/services-inbox-automation.jpg",
@@ -164,6 +164,17 @@ export const designGroups: DesignGroup[] = [
         description:
           "Explains my AI Email Manager to a non-technical reader in a glance: a bold problem statement, one line on what the workflow does, and four steps from new email to your approval. The dark navy, blue and violet palette keeps it distinct from the client demo brands.",
         alt: "Square visual reading Stop sorting your inbox by hand, AI email workflows built in n8n that label, prioritise and draft replies, nothing is sent without your approval, with four steps: New email, AI classifies, Draft reply, You approve, and the footer Adimar Isip, AI Automation Specialist",
+        width: 1080,
+        height: 1080,
+        tools: madeWith,
+      },
+      {
+        src: "/designs/services-lead-reply.jpg",
+        title: "Lead reply automation visual",
+        type: "Marketing visual · my automation services",
+        description:
+          "Explains my lead capture workflow: a website lead is scored and saved, an AI agent drafts the reply, and nothing is sent until it's approved on Telegram. It reuses the inbox visual's layout so the series reads as one set.",
+        alt: "Square visual reading Reply to every lead in minutes, An n8n workflow scores each website lead and an AI agent drafts the reply, you approve it on Telegram before it's sent, with four steps: New lead, Score and save, AI drafts reply, You approve",
         width: 1080,
         height: 1080,
         tools: madeWith,
