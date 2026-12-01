@@ -28,7 +28,7 @@ export const siteConfig = {
   githubUrl: "",
   /** Optional. Shown in the contact section. Leave empty to hide. */
   location: "",
-  availability: "Available for freelance automation and website projects.",
+  availability: "Open to full-time roles and freelance projects.",
   profileImage: {
     src: "/profile.jpg",
     alt: "Portrait of Adimar Isip",

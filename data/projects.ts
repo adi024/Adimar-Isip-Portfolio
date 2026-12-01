@@ -442,7 +442,7 @@ export const projects: Project[] = [
       "I planned the structure around how buyers search: listings split into residential and commercial, then neighbourhoods, then the advisors who handle them.",
       "Listings live in one data file, so a new property can be added without touching the layout.",
       "Every listing shows price, floor area and parking up front, so properties can be compared on the same terms.",
-      "The inquiry and viewing forms post to the n8n workflow, which stores each lead and emails the owner.",
+      "The inquiry and viewing forms post to an n8n workflow that saves each lead, has an AI agent triage it, logs it to Google Sheets and emails the right advisor.",
     ],
     tools: ["Next.js", "TypeScript", "Tailwind CSS", "Lucide icons", "AI-assisted coding", "Vercel", "n8n"],
     features: [
@@ -454,7 +454,7 @@ export const projects: Project[] = [
     ],
     benefits: [
       "Buyers find suitable listings in a few clicks",
-      "Every inquiry is captured and followed up automatically",
+      "Every inquiry is captured, scored and sent to the right advisor",
     ],
     links: [{ label: "Visit the live site", href: "https://brightkey-properties.vercel.app" }],
     screenshot: {
