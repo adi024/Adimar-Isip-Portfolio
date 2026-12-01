@@ -19,7 +19,7 @@ export const siteConfig = {
   professionalTitle: "AI Automation Specialist & No-Code Solutions Developer",
   headline: "Let automation handle the busywork while you grow.",
   intro:
-    "I build n8n workflows, AI-assisted processes and websites that take repetitive work off small teams: sorting emails, routing website leads, keeping records up to date and sending the right notification at the right time.",
+    "I build n8n workflows, AI-assisted processes and websites that take repetitive work off small teams: sorting emails, routing website leads and keeping records up to date. I also design social media graphics and promo visuals in Canva, using its AI tools.",
   email: "isipadimar024@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/adimar-isip-3b36b835a/",
   /** International format, for example "+639171234567" */
@@ -41,7 +41,7 @@ export const siteMeta = {
   title: "Adimar Isip | AI Automation Specialist (n8n) & No-Code Solutions Developer",
   shortTitle: "Adimar Isip",
   description:
-    "n8n workflow automation, AI-powered processes and websites for small businesses. See working workflows, interactive demos and live websites built by Adimar Isip.",
+    "n8n workflow automation, AI-powered processes, websites and graphic design for small businesses. See working workflows, interactive demos, live websites and design samples by Adimar Isip.",
 };
 
 export const navItems = [
