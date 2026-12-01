@@ -388,9 +388,9 @@ export const projects: Project[] = [
     title: "Telegram personal assistant",
     category: "AI automation · n8n",
     kind: "automation",
-    status: "built",
+    status: "tested",
     statusNote:
-      "Built and published on n8n Cloud. I have not moved it to my self-hosted n8n yet, so it is not verified there.",
+      "Ran live on my n8n Cloud account and worked as expected. It's switched off now and not yet moved to my self-hosted n8n.",
     summary:
       "A Telegram chatbot that sends and labels Gmail emails, finds contacts in a Google Sheet and manages Google Calendar.",
     overview:
