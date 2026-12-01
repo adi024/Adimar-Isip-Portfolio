@@ -47,9 +47,19 @@ export function FeaturedProjects() {
           <p className="mt-1 text-sm text-muted">Ideas I plan to build next. None of these exist yet.</p>
           <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {nextBuilds.map((idea) => (
-              <li key={idea.title}>
+              <li key={idea.title} className={idea.points ? "sm:col-span-2 lg:col-span-3" : undefined}>
                 <p className="font-semibold">{idea.title}</p>
-                <p className="text-sm text-muted">{idea.detail}</p>
+                <p className="max-w-[70ch] text-sm text-muted">{idea.detail}</p>
+                {idea.points ? (
+                  <ul className="mt-3 grid max-w-3xl gap-x-6 gap-y-1.5 text-sm text-muted sm:grid-cols-2">
+                    {idea.points.map((point) => (
+                      <li key={point} className="flex gap-2">
+                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ul>

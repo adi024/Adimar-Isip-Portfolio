@@ -505,7 +505,18 @@ export const projects: Project[] = [
 ];
 
 /** Ideas I plan to build next. Shown separately and clearly marked as not built. */
-export const nextBuilds = [
+export const nextBuilds: { title: string; detail: string; points?: string[] }[] = [
+  {
+    title: "Multi-agent operations assistant",
+    detail:
+      "One Telegram chat for email, calendar, contacts and data. A main agent works out what each message needs and hands the job to the right specialist agent.",
+    points: [
+      "Email agent: reads, drafts, updates and labels Gmail",
+      "Calendar agent: books, updates and deletes events",
+      "Contacts agent: finds and updates contacts",
+      "Data entry agent: adds and updates rows in a set spreadsheet",
+    ],
+  },
   { title: "GoHighLevel CRM sync", detail: "The lead capture workflow sending contacts and tasks into GoHighLevel." },
   { title: "Invoice follow-ups", detail: "Polite reminders for unpaid invoices on a set schedule." },
   { title: "Review requests", detail: "A review request sent after a job is marked complete." },
