@@ -148,6 +148,14 @@ export const projects: Project[] = [
     linksNote: "This sends a real message to me. You'll get a reply once I've reviewed the AI's draft.",
     gallery: [
       {
+        src: "/shots/lead-capture-ai-reply/n8n-canvas.jpg",
+        alt: "The Portfolio Leads: AI Reply with Approval workflow in the n8n editor: webhook and validation, score and save, the Gemini reply agent, Telegram review, and send, rewrite, reject and expiry branches.",
+        width: 980,
+        height: 566,
+        caption:
+          "The full workflow in my n8n editor: intake and checks, scoring and saving, the Gemini reply agent, the Telegram review loop with AI rewrites, and the send, reject and no-decision branches, plus the failure alert.",
+      },
+      {
         src: "/shots/lead-capture-ai-reply/telegram-review-demo-poster.jpg",
         video: "/shots/lead-capture-ai-reply/telegram-review-demo.mp4",
         duration: "0:34",
