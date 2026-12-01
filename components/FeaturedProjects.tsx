@@ -4,24 +4,48 @@ import { Section } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { nextBuilds, projects, type Project } from "@/data/projects";
 
+/** The three automations shown up front. Other automations sit in the smaller "More projects" card; websites have their own section. */
+const featuredSlugs = ["lead-capture-ai-reply", "ai-email-manager", "brightkey-inquiry-automation"];
+
 export function FeaturedProjects() {
-  const [lead, ...rest] = projects;
+  const featured = featuredSlugs
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is Project => Boolean(p));
+  const [lead, ...rest] = featured;
+  const more = projects.filter((p) => p.kind === "automation" && !featuredSlugs.includes(p.slug));
   return (
     <Section
       id="projects"
       title="Featured projects"
-      intro="Workflows and websites I have built. Each one shows its real status, so you can see what is running today and what is built but not switched on yet."
+      intro="My strongest automations first, each with its real status, so you can see what is running today and what is built but not switched on yet."
     >
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <LeadCard project={lead} />
         {rest.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
-        {/* "Next builds" fills whatever space the last row leaves, so the grid always ends evenly. */}
-        <div className={`rounded-2xl border border-dashed border-line-strong p-6 ${nextBuildsSpan(rest.length)}`}>
+        {more.length > 0 ? (
+          <div className="rounded-2xl border border-line p-6 md:col-span-2 lg:col-span-1">
+            <h3 className="text-xl font-semibold">More projects</h3>
+            <p className="mt-1 text-sm text-muted">Smaller builds, each with its own page.</p>
+            <ul className="mt-5 divide-y divide-line">
+              {more.map((p) => (
+                <li key={p.slug} className="py-3 first:pt-0 last:pb-0">
+                  <Link href={`/projects/${p.slug}`} className="font-semibold hover:text-accent-soft hover:underline hover:underline-offset-4">
+                    {p.title}
+                  </Link>
+                  <div className="mt-1">
+                    <StatusBadge status={p.status} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <div className="rounded-2xl border border-dashed border-line-strong p-6 md:col-span-2 lg:col-span-3">
           <h3 className="text-xl font-semibold">Next builds</h3>
           <p className="mt-1 text-sm text-muted">Ideas I plan to build next. None of these exist yet.</p>
-          <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {nextBuilds.map((idea) => (
               <li key={idea.title}>
                 <p className="font-semibold">{idea.title}</p>
@@ -33,12 +57,6 @@ export function FeaturedProjects() {
       </div>
     </Section>
   );
-}
-
-function nextBuildsSpan(cards: number) {
-  const md = cards % 2 === 1 ? "md:col-span-1" : "md:col-span-2";
-  const lg = ["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"][cards % 3];
-  return `${md} ${lg}`;
 }
 
 function CardShell({ project, className = "", children }: { project: Project; className?: string; children?: React.ReactNode }) {
