@@ -155,18 +155,18 @@ export const designGroups: DesignGroup[] = [
   },
   {
     title: "My automation services",
-    intro: "Visuals I use to explain my own automation work on LinkedIn.",
+    intro: "A visual for my own services, sized for LinkedIn, that explains an AI email workflow in four steps.",
     items: [
       {
-        src: "",
-        comingSoon: true,
+        src: "/designs/services-inbox-automation.jpg",
         title: "Inbox automation marketing visual",
         type: "Marketing visual · my automation services",
-        description: "A LinkedIn visual for my own services, showing an email workflow from new email to approved reply.",
-        alt: "",
+        description:
+          "Explains my AI Email Manager to a non-technical reader in a glance: a bold problem statement, one line on what the workflow does, and four steps from new email to your approval. The dark navy, blue and violet palette keeps it distinct from the client demo brands.",
+        alt: "Square visual reading Stop sorting your inbox by hand, AI email workflows built in n8n that label, prioritise and draft replies, nothing is sent without your approval, with four steps: New email, AI classifies, Draft reply, You approve, and the footer Adimar Isip, AI Automation Specialist",
         width: 1080,
         height: 1080,
-        tools: ["Canva"],
+        tools: madeWith,
       },
     ],
   },
