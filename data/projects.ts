@@ -420,14 +420,14 @@ export const projects: Project[] = [
   {
     slug: "brightkey-properties-website",
     title: "Brightkey Properties real estate website",
-    category: "Website · Next.js",
+    category: "Website · Next.js · AI-assisted coding",
     kind: "website",
     status: "live",
     statusNote: "Live demo site for a fictional Metro Manila agency.",
     summary:
       "A real estate site with 14 listings, search filters, neighbourhood guides, advisor profiles and an inquiry form connected to n8n.",
     overview:
-      "A demo website for a property agency, built with Next.js and deployed on Vercel. Visitors can search by location, type and budget, browse residential and commercial listings, and send an inquiry that goes straight into an n8n workflow.",
+      "A demo website for a property agency, built in Next.js with AI-assisted coding and deployed on Vercel. I planned the structure, content and features and tested everything; the code itself was written with an AI coding assistant. Visitors can search by location, type and budget, browse residential and commercial listings, and send an inquiry that goes straight into an n8n workflow.",
     problem:
       "Property buyers want to compare listings quickly and reach the right advisor without hunting for contact details.",
     solution: [
@@ -436,7 +436,7 @@ export const projects: Project[] = [
       "Every listing shows price, floor area and parking up front, so properties can be compared on the same terms.",
       "The inquiry and viewing forms post to the n8n workflow, which stores each lead and emails the owner.",
     ],
-    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Lucide icons", "Vercel", "n8n"],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Lucide icons", "AI-assisted coding", "Vercel", "n8n"],
     features: [
       "Search by location, property type and maximum budget",
       "Menu for residential, commercial, featured and pre-selling listings",

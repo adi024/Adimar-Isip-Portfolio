@@ -81,11 +81,11 @@ export const toolGroups: ToolGroup[] = [
     title: "Website development",
     tools: [
       { name: "Webflow", slug: "webflow", icon: "site", level: "used" },
-      { name: "Next.js", slug: "nextjs", icon: "code", level: "used" },
-      { name: "TypeScript", slug: "typescript", icon: "code", level: "used" },
+      { name: "Next.js", slug: "nextjs", icon: "code", level: "used", note: "Used through AI-assisted coding" },
+      { name: "TypeScript", slug: "typescript", icon: "code", level: "used", note: "Used through AI-assisted coding" },
       { name: "Tailwind CSS", slug: "tailwindcss", icon: "style", level: "used" },
       { name: "HTML & CSS", slug: "html-css", icon: "code", level: "used" },
-      { name: "JavaScript", slug: "javascript", icon: "code", level: "used" },
+      { name: "JavaScript", slug: "javascript", icon: "code", level: "used", note: "Used through AI-assisted coding" },
     ],
   },
   {
@@ -112,6 +112,7 @@ const projectToolAliases: Record<string, ToolIcon> = {
   "schedule trigger": "clock",
   "lucide icons": "icons",
   "webflow cms": "database",
+  "ai-assisted coding": "agent",
 };
 
 /** Finds the icon (and logo slug) for a tool name as written in a project's tool list. */

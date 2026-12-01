@@ -43,7 +43,7 @@ export function Footer() {
         </ul>
       </div>
       <p className="border-t border-line py-6 text-center text-sm text-subtle">
-        &copy; <CurrentYear fallback={new Date().getFullYear()} /> {siteConfig.name}. Built with Next.js and deployed on Vercel.
+        &copy; <CurrentYear fallback={new Date().getFullYear()} /> {siteConfig.name}. Built with Next.js using AI-assisted coding, deployed on Vercel.
       </p>
     </footer>
   );

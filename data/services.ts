@@ -45,7 +45,7 @@ export const services: Service[] = [
       "A fast, responsive site that explains what you do and turns visitors into inquiries, with the contact form wired straight into your follow-up process.",
     includes: [
       "Responsive websites in Webflow",
-      "Custom-coded sites with Next.js",
+      "Next.js sites built with AI-assisted coding",
       "Deployment and hosting on Vercel",
       "Landing pages and business websites",
     ],

@@ -11,7 +11,7 @@ export function Websites() {
     <Section
       id="websites"
       title="Websites I've built"
-      intro="One site coded in Next.js and one built in Webflow, both live. The Brightkey site also feeds its inquiries into the n8n workflow above."
+      intro="One site built in Next.js with AI-assisted coding and one built in Webflow, both live. The Brightkey site also feeds its inquiries into the n8n workflow above."
     >
       <div className="space-y-16">
         {websiteProjects.map((site, i) => (
