@@ -22,7 +22,7 @@ export function Hero() {
         <div>
           {/* On phones the photo sits above this block, so the name and title are centred under it. */}
           <div className="text-center lg:text-left">
-            <p className="rise rise-1 text-lg font-semibold text-fg">{siteConfig.name}</p>
+            <p className="rise rise-1 text-2xl font-semibold text-fg lg:text-lg">{siteConfig.name}</p>
             <p className="rise rise-1 text-muted">
               {/* Phones break the title after "&" and keep "No-Code" together. */}
               {siteConfig.professionalTitle.split(" & ").map((part, i, all) => (
@@ -56,7 +56,7 @@ export function Hero() {
         </div>
 
         {photo ? (
-          <div className="rise rise-2 order-first mx-auto w-full max-w-[15rem] rounded-full border-2 border-accent p-1.5 sm:max-w-[18rem] lg:order-none lg:max-w-none">
+          <div className="rise rise-2 order-first mx-auto w-full max-w-[11.5rem] rounded-full border-2 border-accent p-1.5 sm:max-w-[18rem] lg:order-none lg:max-w-none">
             <Image
               src={photo.src}
               alt={photo.alt}
