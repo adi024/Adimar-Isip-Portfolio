@@ -167,3 +167,25 @@
     animation-delay: calc(var(--i) * 260ms);
   }
 }
+
+/* Tool ribbon under the hero: two copies of the list slide left, so the loop is seamless. */
+.ribbon-mask {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+@keyframes ribbon {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ribbon-track {
+    animation: ribbon 45s linear infinite;
+  }
+  .ribbon-mask:hover .ribbon-track {
+    animation-play-state: paused;
+  }
+}
+/* Without motion, visitors swipe or scroll the strip themselves. */
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-mask {
+    overflow-x: auto;
+  }
+}
