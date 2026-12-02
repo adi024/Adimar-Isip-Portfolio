@@ -8,6 +8,8 @@ import {
   GitBranch,
   LayoutTemplate,
   Mail,
+  MessagesSquare,
+  NotebookPen,
   Paintbrush,
   PenTool,
   Plug,
@@ -45,6 +47,8 @@ const icons: Record<ToolIconName, LucideIcon> = {
   clock: Clock,
   icons: Shapes,
   api: Plug,
+  notes: NotebookPen,
+  message: MessagesSquare,
 };
 
 /** Uses public/logos/<slug>.svg or .png when it exists, otherwise the generic Lucide icon. */

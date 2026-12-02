@@ -32,7 +32,9 @@ export type ToolIcon =
   | "design"
   | "clock"
   | "icons"
-  | "api";
+  | "api"
+  | "notes"
+  | "message";
 
 export interface Tool {
   name: string;
@@ -64,7 +66,7 @@ export const toolGroups: ToolGroup[] = [
   {
     title: "AI",
     tools: [
-      { name: "OpenAI", slug: "openai", icon: "ai", level: "learning", note: "Set up in workflows; using Gemini for now" },
+      { name: "OpenAI", slug: "openai", icon: "ai", level: "used", note: "Used on my n8n Cloud account; I now use Gemini's free tier" },
       { name: "Google Gemini", slug: "google-gemini", icon: "ai", level: "used", note: "Lead replies, email triage and drafting" },
       { name: "Claude", slug: "claude", icon: "ai", level: "used", note: "Planning and building" },
       { name: "n8n AI Agent", slug: "n8n-ai-agent", icon: "agent", level: "used" },
@@ -77,6 +79,9 @@ export const toolGroups: ToolGroup[] = [
       { name: "Google Sheets", slug: "google-sheets", icon: "sheet", level: "used" },
       { name: "Google Calendar", slug: "google-calendar", icon: "calendar", level: "used" },
       { name: "Telegram Bot", slug: "telegram", icon: "chat", level: "used" },
+      { name: "Notion", slug: "notion", icon: "notes", level: "learning" },
+      { name: "Slack", slug: "slack", icon: "message", level: "learning" },
+      { name: "Discord", slug: "discord", icon: "message", level: "learning" },
     ],
   },
   {
