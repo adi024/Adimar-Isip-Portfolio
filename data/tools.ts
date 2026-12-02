@@ -31,7 +31,8 @@ export type ToolIcon =
   | "git"
   | "design"
   | "clock"
-  | "icons";
+  | "icons"
+  | "api";
 
 export interface Tool {
   name: string;
@@ -54,6 +55,7 @@ export const toolGroups: ToolGroup[] = [
     tools: [
       { name: "n8n", slug: "n8n", icon: "workflow", level: "used", note: "Self-hosted and Cloud" },
       { name: "Webhooks", slug: "webhooks", icon: "webhook", level: "used" },
+      { name: "REST APIs", slug: "rest-apis", icon: "api", level: "used" },
       { name: "n8n Data Tables", slug: "n8n-data-tables", icon: "database", level: "used" },
       { name: "Make", slug: "make", icon: "workflow", level: "learning" },
       { name: "GoHighLevel", slug: "gohighlevel", icon: "crm", level: "learning" },
@@ -74,7 +76,7 @@ export const toolGroups: ToolGroup[] = [
       { name: "Gmail", slug: "gmail", icon: "mail", level: "used" },
       { name: "Google Sheets", slug: "google-sheets", icon: "sheet", level: "used" },
       { name: "Google Calendar", slug: "google-calendar", icon: "calendar", level: "used" },
-      { name: "Telegram", slug: "telegram", icon: "chat", level: "used" },
+      { name: "Telegram Bot", slug: "telegram", icon: "chat", level: "used" },
     ],
   },
   {
@@ -109,6 +111,7 @@ const projectToolAliases: Record<string, ToolIcon> = {
   webhook: "webhook",
   "ai agent": "agent",
   "telegram bot": "chat",
+  telegram: "chat",
   "schedule trigger": "clock",
   "lucide icons": "icons",
   "webflow cms": "database",

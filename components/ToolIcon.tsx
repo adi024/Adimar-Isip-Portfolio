@@ -10,6 +10,7 @@ import {
   Mail,
   Paintbrush,
   PenTool,
+  Plug,
   Send,
   Server,
   Shapes,
@@ -43,6 +44,7 @@ const icons: Record<ToolIconName, LucideIcon> = {
   design: PenTool,
   clock: Clock,
   icons: Shapes,
+  api: Plug,
 };
 
 /** Uses public/logos/<slug>.svg or .png when it exists, otherwise the generic Lucide icon. */
