@@ -66,7 +66,7 @@ export const toolGroups: ToolGroup[] = [
   {
     title: "AI",
     tools: [
-      { name: "OpenAI", slug: "openai", icon: "ai", level: "used", note: "Used on my n8n Cloud account; I now use Gemini's free tier" },
+      { name: "OpenAI", slug: "openai", icon: "ai", level: "used", note: "Used in my AI Email Manager and Telegram assistant; I switched to Gemini's free tier" },
       { name: "Google Gemini", slug: "google-gemini", icon: "ai", level: "used", note: "Lead replies, email triage and drafting" },
       { name: "Claude", slug: "claude", icon: "ai", level: "used", note: "Planning and building" },
       { name: "n8n AI Agent", slug: "n8n-ai-agent", icon: "agent", level: "used" },
@@ -117,6 +117,7 @@ const projectToolAliases: Record<string, ToolIcon> = {
   "ai agent": "agent",
   "telegram bot": "chat",
   telegram: "chat",
+  "openai (first version)": "ai",
   "schedule trigger": "clock",
   "lucide icons": "icons",
   "webflow cms": "database",

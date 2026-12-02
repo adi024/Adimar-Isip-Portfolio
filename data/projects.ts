@@ -265,7 +265,7 @@ export const projects: Project[] = [
       "Simplified from the real workflow. The full version also has the Telegram edit loop, where I tell the AI how to rewrite a reply, and an error alert.",
     trigger: "A new email arrives in Gmail.",
     output: "A labelled inbox, plus reply drafts waiting on Telegram for approval.",
-    tools: ["n8n (self-hosted)", "Gmail", "Google Gemini", "Telegram Bot", "n8n Data Tables"],
+    tools: ["n8n (self-hosted)", "Gmail", "Google Gemini", "OpenAI (first version)", "Telegram Bot", "n8n Data Tables"],
     features: [
       "Eight categories with a fixed tie-break order, so every email gets exactly one label",
       "Draft replies grounded in the thread, with rules against inventing dates, prices or commitments",
@@ -415,7 +415,7 @@ export const projects: Project[] = [
       [{ kind: "output", label: "Reply on Telegram", detail: "Confirms what was done" }],
     ],
     flowCaption: "Overview of the tools the agent can use.",
-    tools: ["n8n Cloud", "Telegram Bot", "Gmail", "Google Sheets", "Google Calendar"],
+    tools: ["n8n Cloud", "Telegram Bot", "AI Agent", "OpenAI", "Gmail", "Google Sheets", "Google Calendar"],
     features: [
       "Text and voice requests",
       "Contacts managed in a simple Google Sheet",
