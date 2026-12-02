@@ -189,3 +189,16 @@
     overflow-x: auto;
   }
 }
+
+/* Tool notes: shown on hover, or on tap/keyboard focus (phones and keyboards). */
+.tool-note {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.tool-pill:hover .tool-note,
+.tool-pill:focus .tool-note,
+.tool-pill:focus-within .tool-note {
+  opacity: 1;
+  transform: none;
+}

@@ -7,7 +7,7 @@ export function Tools() {
     <Section
       id="tools"
       title="Tools and technologies"
-      intro="Tools marked as used appear in at least one project on this site. The rest I am learning now."
+      intro="Tools marked as used appear in at least one project on this site. The rest I am learning now. Hover or tap an underlined tool for a short note."
       aside={
         <div className="flex gap-5 text-sm text-muted">
           <span className="inline-flex items-center gap-2">
@@ -29,14 +29,24 @@ export function Tools() {
                 return (
                   <li
                     key={tool.name}
-                    title={tool.note}
-                    className={`inline-flex items-center gap-2 rounded-lg border py-1.5 pl-2 pr-3 text-sm ${
+                    tabIndex={tool.note ? 0 : undefined}
+                    className={`tool-pill relative inline-flex items-center gap-2 rounded-lg border py-1.5 pl-2 pr-3 text-sm ${
                       used ? "border-line-strong bg-panel-800" : "border-dashed border-line-strong text-muted"
-                    }`}
+                    } ${tool.note ? "cursor-help focus-visible:outline-2 focus-visible:outline-accent" : ""}`}
                   >
                     <ToolIcon icon={tool.icon} slug={tool.slug} muted={!used} />
-                    {tool.name}
+                    <span className={tool.note ? "underline decoration-dotted decoration-subtle underline-offset-4" : undefined}>
+                      {tool.name}
+                    </span>
                     <span className="sr-only">{used ? "(used in my projects)" : "(learning)"}</span>
+                    {tool.note ? (
+                      <span
+                        role="tooltip"
+                        className="tool-note pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-max max-w-[12rem] sm:max-w-[15rem] rounded-lg border border-line-strong bg-panel-800 px-3 py-2 text-xs leading-snug text-fg shadow-lg"
+                      >
+                        {tool.note}
+                      </span>
+                    ) : null}
                   </li>
                 );
               })}
