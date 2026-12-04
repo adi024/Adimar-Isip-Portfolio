@@ -380,6 +380,22 @@ export const projects: Project[] = [
         caption:
           "The full 19-node workflow on my self-hosted n8n: the secure webhook saves the inquiry and answers the site first, then the AI Triage Agent (Gemini, with a lookup of previous inquiries) scores it, rules take over if the AI fails, the lead is logged to this month's Google Sheet tab, and real leads go to the assigned advisor.",
       },
+      {
+        src: "/shots/brightkey-inquiry-automation/advisor-email.jpg",
+        alt: "The advisor alert email for a hot lead: subject line with HOT and a score of 90/100, an AI summary, the urgency and lead score with the reason, the visitor's contact details, the property and viewing date, the visitor's message, and a suggested reply.",
+        width: 916,
+        height: 463,
+        caption:
+          "The alert the advisor gets for a hot lead: the AI's summary, score and reason, the visitor's details and message, and a suggested reply to edit before sending. A test inquiry with made-up details; in this demo the alerts arrive in my own inbox.",
+      },
+      {
+        src: "/shots/brightkey-inquiry-automation/sheet-log.jpg",
+        alt: "The December tab of the Brightkey Website Inquiries Google Sheet with four logged test leads, each with an intent, a colour-coded urgency of Hot, Warm or Cold, and a score.",
+        width: 1363,
+        height: 252,
+        caption:
+          "Every inquiry is logged to this month's Google Sheet tab with its intent, urgency (Hot, Warm or Cold) and a 0-100 score. These four are test leads with made-up contact details.",
+      },
     ],
     demo: "lead-triage",
   },
