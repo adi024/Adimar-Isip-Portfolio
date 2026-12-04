@@ -144,7 +144,7 @@ export function ProjectGallery({ shots }: { shots: GalleryShot[] }) {
 
 function Tile({ shot, tall, onOpen }: { shot: GalleryShot; tall: boolean; onOpen: (s: GalleryShot) => void }) {
   return (
-    <figure className="flex flex-col">
+    <figure className="flex flex-col" style={shot.maxWidth ? { maxWidth: shot.maxWidth } : undefined}>
       <button
         type="button"
         onClick={() => onOpen(shot)}

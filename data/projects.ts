@@ -55,6 +55,8 @@ export interface GalleryShot extends Screenshot {
   video?: string;
   /** Recording length shown on the tile, e.g. "0:34". */
   duration?: string;
+  /** Widest the tile may be, in pixels, for a small screenshot that would blur if stretched. */
+  maxWidth?: number;
 }
 
 export interface Project {
@@ -439,6 +441,17 @@ export const projects: Project[] = [
       "Calendar scheduling and deletion from chat",
     ],
     benefits: ["Routine admin done from one chat on the phone", "Fewer app switches during the day"],
+    gallery: [
+      {
+        src: "/shots/telegram-personal-assistant/n8n-cloud-canvas.jpg",
+        alt: "The Telegram Gmail and Calendar Assistant workflow in n8n Cloud: a Telegram trigger, a voice-message check with download and transcription, a Personal Assistant Agent with an OpenAI chat model and conversation memory, Google Sheets, Gmail and Google Calendar tools, and a Telegram reply. A banner says the workflow was paused when the trial ended.",
+        width: 588,
+        height: 399,
+        maxWidth: 680,
+        caption:
+          "The workflow as it ran on my n8n Cloud trial: a Telegram message, voice transcription, then an AI agent with Gmail, Google Sheets and Google Calendar tools. The trial has since ended, so n8n shows it as paused, with warning icons on the steps that used my accounts. I now use self-hosted n8n, and this workflow hasn't been moved there yet.",
+      },
+    ],
     links: [],
   },
   {
