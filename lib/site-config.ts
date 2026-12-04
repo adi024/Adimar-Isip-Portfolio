@@ -61,7 +61,7 @@ export function isConfigured(value: string | null | undefined): value is string 
   return Boolean(value && value.trim() !== "" && !value.startsWith(PLACEHOLDER_PREFIX));
 }
 
-export function getEmailHref(subject = "Project enquiry"): string | undefined {
+export function getEmailHref(subject = "Project inquiry"): string | undefined {
   const email = siteConfig.email.trim();
   if (!isConfigured(email) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return undefined;
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;

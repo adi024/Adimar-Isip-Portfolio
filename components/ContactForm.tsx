@@ -33,7 +33,7 @@ export function ContactForm() {
 
   const mailto = () => {
     const body = `Name: ${values.name}\nProject type: ${values.projectType}\n\n${values.message}`;
-    return `mailto:${siteConfig.email}?subject=${encodeURIComponent(`Project enquiry: ${values.projectType || "General"}`)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${siteConfig.email}?subject=${encodeURIComponent(`Project inquiry: ${values.projectType || "General"}`)}&body=${encodeURIComponent(body)}`;
   };
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {

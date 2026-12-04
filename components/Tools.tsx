@@ -1,5 +1,6 @@
 import { Section } from "@/components/ui/Section";
 import { ToolIcon } from "@/components/ToolIcon";
+import { ToolNote } from "@/components/ToolNote";
 import { toolGroups } from "@/data/tools";
 
 export function Tools() {
@@ -39,14 +40,7 @@ export function Tools() {
                       {tool.name}
                     </span>
                     <span className="sr-only">{used ? "(used in my projects)" : "(learning)"}</span>
-                    {tool.note ? (
-                      <span
-                        role="tooltip"
-                        className="tool-note pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-max max-w-[12rem] sm:max-w-[15rem] rounded-lg border border-line-strong bg-panel-800 px-3 py-2 text-xs leading-snug text-fg shadow-lg"
-                      >
-                        {tool.note}
-                      </span>
-                    ) : null}
+                    {tool.note ? <ToolNote text={tool.note} /> : null}
                   </li>
                 );
               })}

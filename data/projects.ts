@@ -99,7 +99,7 @@ export const projects: Project[] = [
     kind: "automation",
     status: "live",
     statusNote:
-      "Switched on and connected to this site's contact form. Tested on 29 Nov 2026 through the form itself: the enquiry was scored and saved, Gemini drafted the reply, I approved it on Telegram and Gmail delivered it. The rewrite, reject, no-decision and AI-failure paths were tested too.",
+      "Switched on and connected to this site's contact form. Tested on 29 Nov 2026 through the form itself: the inquiry was scored and saved, Gemini drafted the reply, I approved it on Telegram and Gmail delivered it. The rewrite, reject, no-decision and AI-failure paths were tested too.",
     summary:
       "Scores each website lead, has an AI agent choose how to reply and write the email, then waits for my approval on Telegram before anything is sent.",
     overview:
@@ -110,7 +110,7 @@ export const projects: Project[] = [
       "A contact form posts each lead to an n8n webhook with a shared secret. Requests without it get a 401 and stop there. The contact form on this site is connected to it.",
       "The lead is cleaned up (trimmed, email lowercased, lengths capped) and checked for a name and a valid email. Bad submissions get a 422 and are never stored.",
       "A transparent rule set scores the lead from 0 to 100 from budget, timeline, company name, message detail and service. The lead is saved to an n8n data table that works like a simple CRM, and the website gets its confirmation straight away.",
-      "A Gemini agent reads the enquiry and picks a strategy: propose a call, ask questions first, or flag it as not a fit (spam, sales pitches, tests). It writes the reply and one sentence explaining its choice. It is told never to quote prices or dates and to ignore instructions hidden in the visitor's message. If the AI fails, a template reply is used instead.",
+      "A Gemini agent reads the inquiry and picks a strategy: propose a call, ask questions first, or flag it as not a fit (spam, sales pitches, tests). It writes the reply and one sentence explaining its choice. It is told never to quote prices or dates and to ignore instructions hidden in the visitor's message. If the AI fails, a template reply is used instead.",
       "The draft and the AI's reasoning arrive on Telegram. A Review button opens a form with the reply already filled in: I can edit it and send, ask the AI to rewrite it from a short instruction (the new version comes back for review), or reject it.",
       "Only Send emails the visitor, through Gmail. The lead row records the AI's strategy and whether the reply was sent, rejected or left without a decision. If any step errors, the workflow emails me.",
     ],
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     ],
     benefits: [
       "Every lead gets a considered reply within minutes, from my phone",
-      "Spam and off-topic enquiries are flagged before I spend time on them",
+      "Spam and off-topic inquiries are flagged before I spend time on them",
       "The AI saves writing time, but a person approves every email",
     ],
     links: [{ label: "Try it with the contact form", href: "/#contact" }],
@@ -165,14 +165,14 @@ export const projects: Project[] = [
         width: 576,
         height: 1296,
         caption:
-          "Recorded on my phone after a test enquiry from this site's contact form: the lead and Gemini's draft arrive in Telegram, I review it in the form and choose Send. The approval link and my n8n address are blurred.",
+          "Recorded on my phone after a test inquiry from this site's contact form: the lead and Gemini's draft arrive in Telegram, I review it in the form and choose Send. The approval link and my n8n address are blurred.",
       },
       {
         src: "/shots/lead-capture-ai-reply/reply-received.jpg",
         alt: "Gmail on a phone showing the approved reply, subject Automating Appointment Requests for Santos Dental Clinic, proposing a short introductory call.",
         width: 880,
         height: 1360,
-        caption: "The approved reply as it arrived by Gmail. The test enquiry used my own address, so the reply landed in my inbox.",
+        caption: "The approved reply as it arrived by Gmail. The test inquiry used my own address, so the reply landed in my inbox.",
       },
     ],
     demo: "lead-capture",
@@ -246,7 +246,7 @@ export const projects: Project[] = [
       },
       {
         src: "/shots/appointment-reminders/reminder-1h-email.jpg",
-        alt: "One-hour reminder email from Booking Demo, subject \"[DEMO to nico@example.com] See you in an hour: Consultation\": the consultation starts at 8:00 AM Manila time with Sam, and running late? just reply.",
+        alt: "One-hour reminder email from Booking Demo, subject \"[DEMO to nico@example.com] See you in an hour: Consultation\": the consultation starts at 8:00 AM Manila time with Sam, and asks the customer to reply if they are running late.",
         width: 794,
         height: 279,
         maxWidth: 794,
@@ -264,7 +264,7 @@ export const projects: Project[] = [
     kind: "automation",
     status: "live",
     statusNote:
-      "Running on my own inbox. Tested end to end on 29 Nov 2026 with a real email: Gemini labelled it Work-Business (high priority), chose not to guess my availability and asked me on Telegram instead. From my one-line instruction it wrote the reply, and Approve & Send answered in the original Gmail thread.",
+      "Running on my own inbox. Tested end to end on 29 Nov 2026 with a real email: Gemini labelled it Work-Business (high priority), chose not to guess my availability and asked me on Telegram instead. From my one-line instruction it wrote the reply, and Approve & Send answered in the original Gmail thread. It runs on Gemini's free tier, so on a busy day it can reach Google's daily limit; when that happens I get an alert on Telegram.",
     summary:
       "Sorts incoming Gmail into eight labelled categories, drafts replies with AI, and sends nothing until I approve it on Telegram.",
     overview:
@@ -328,7 +328,7 @@ export const projects: Project[] = [
       },
       {
         src: "/shots/ai-email-manager/telegram-approval.jpg",
-        alt: "Telegram chat with the Email Manager bot: a manual review alert for a client enquiry, my instruction that I am free on Tuesday, the AI-written reply with Approve & Send, Reject and Edit Reply buttons, and the confirmation that the reply was sent.",
+        alt: "Telegram chat with the Email Manager bot: a manual review alert for a client inquiry, my instruction that I am free on Tuesday, the AI-written reply with Approve & Send, Reject and Edit Reply buttons, and the confirmation that the reply was sent.",
         width: 528,
         height: 1876,
         caption:
@@ -336,11 +336,11 @@ export const projects: Project[] = [
       },
       {
         src: "/shots/ai-email-manager/gmail-reply-thread.jpg",
-        alt: "Gmail thread: a test enquiry from Jamie Cruz asking for a call about automating invoice reminders, followed by the reply from Adimar Isip offering a call on Tuesday. The sidebar shows the AI labels such as Finance-Receipts and Job-Applications.",
+        alt: "Gmail thread: a test inquiry from Jamie Cruz asking for a call about automating invoice reminders, followed by the reply from Adimar Isip offering a call on Tuesday. The sidebar shows the AI labels such as Finance-Receipts and Job-Applications.",
         width: 1192,
         height: 430,
         caption:
-          "The result in Gmail: a test enquiry I sent from my second account, and the reply the AI wrote from my one-line Telegram instruction, sent in the same thread after I tapped Approve & Send. The sidebar shows the AI labels.",
+          "The result in Gmail: a test inquiry I sent from my second account, and the reply the AI wrote from my one-line Telegram instruction, sent in the same thread after I tapped Approve & Send. The sidebar shows the AI labels.",
       },
     ],
     demo: "email-triage",
@@ -424,7 +424,7 @@ export const projects: Project[] = [
         width: 1363,
         height: 252,
         caption:
-          "Every inquiry is logged to this month's Google Sheet tab with its intent, urgency (Hot, Warm or Cold) and a 0-100 score. These four are test leads with made-up contact details.",
+          "Every inquiry is logged to this month's Google Sheet tab with its intent, urgency (Hot, Warm or Cold) and a score from 0 to 100. These four are test leads with made-up contact details.",
       },
     ],
     demo: "lead-triage",
@@ -436,7 +436,7 @@ export const projects: Project[] = [
     kind: "automation",
     status: "tested",
     statusNote:
-      "Ran live on my n8n Cloud account and worked as expected. It's now moved to my self-hosted n8n and switched off.",
+      "Ran live on my n8n Cloud account and worked as expected. It has since been moved to my self-hosted n8n, where it is switched off.",
     summary:
       "A Telegram chatbot that sends and labels Gmail emails, finds contacts in a Google Sheet and manages Google Calendar.",
     overview:

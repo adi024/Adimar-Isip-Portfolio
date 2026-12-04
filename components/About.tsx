@@ -36,8 +36,8 @@ export function About() {
             </p>
             <p>
               Now I build those processes as workflows. I learn fast through courses, documentation and hands-on
-              projects, and I keep a person in control wherever it matters: AI drafts, checks block bad data, and alerts
-              go out when something fails.
+              projects, and I keep a person in control wherever it matters: the AI writes drafts but a person approves them,
+              checks stop bad data, and I get an alert when something fails.
             </p>
             <p>
               I&apos;m early in my automation career. I plan, set up and test every project here myself, and I use AI tools, including AI coding assistants, to build faster. If your team loses hours
