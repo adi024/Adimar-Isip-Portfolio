@@ -235,6 +235,24 @@ export const projects: Project[] = [
         caption:
           "The workflow on my self-hosted n8n. Top: bookings come in through a secured webhook, are checked, saved and confirmed by email. Bottom: every 15 minutes it sends the 24-hour and 1-hour reminders and marks each as sent so nobody gets it twice.",
       },
+      {
+        src: "/shots/appointment-reminders/confirmation-email.jpg",
+        alt: "Booking confirmation email from Booking Demo, subject \"[DEMO to dana@example.com] Booking confirmed: Haircut\": Haircut on Monday, 7 December at 2:00 PM Manila time with Jamie, with a note that reminders come 24 hours and 1 hour before.",
+        width: 845,
+        height: 396,
+        maxWidth: 845,
+        caption:
+          "The confirmation sent the moment a test booking came in on 5 Dec, with the service, time and staff member. In this demo it lands in my own inbox, with the customer's address in the subject.",
+      },
+      {
+        src: "/shots/appointment-reminders/reminder-1h-email.jpg",
+        alt: "One-hour reminder email from Booking Demo, subject \"[DEMO to nico@example.com] See you in an hour: Consultation\": the consultation starts at 8:00 AM Manila time with Sam, and running late? just reply.",
+        width: 794,
+        height: 279,
+        maxWidth: 794,
+        caption:
+          "The 1-hour reminder from the same test, sent by the 15-minute check for a booking at 8:00 AM. A second check straight after sent nothing, so no one gets the same reminder twice.",
+      },
     ],
     links: [],
     demo: "appointments",
