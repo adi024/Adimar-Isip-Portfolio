@@ -184,7 +184,7 @@ export const projects: Project[] = [
     kind: "automation",
     status: "tested",
     statusNote:
-      "Built on my self-hosted n8n and tested inside n8n with sample bookings fed straight into the webhook. Validation, saving and the reminder checks ran for real against the bookings table; the emails were simulated. No booking form is connected to it yet, and it is not switched on.",
+      "Built on my self-hosted n8n and tested on 5 Dec 2026 with sample bookings sent straight into the webhook. Bookings with a wrong secret or a bad email were rejected, valid ones were saved and confirmed by email, and the 24-hour and 1-hour reminders each went out once, with no repeats on a second check. In this demo every email goes to my own inbox. No booking form is connected to it yet, and it is switched off.",
     summary:
       "Saves each booking, confirms it straight away, and sends reminders 24 hours and 1 hour before, each exactly once.",
     overview:
@@ -226,6 +226,16 @@ export const projects: Project[] = [
       "Cancelled or completed bookings stop all reminders",
     ],
     benefits: ["Fewer no-shows", "No manual reminder calls or messages", "Customers always know when and where to come"],
+    gallery: [
+      {
+        src: "/shots/appointment-reminders/n8n-canvas.jpg",
+        alt: "The Demo: Appointment Reminders workflow in n8n: New Booking Webhook, Valid Secret?, Normalize Booking, Valid Booking?, Respond 401 and Respond 422, a Save and confirm group (Save Booking, Respond OK, Send Booking Confirmation), and an Every 15 Minutes trigger feeding 24-hour and 1-hour reminder groups that get bookings, send a Gmail reminder and mark it as sent.",
+        width: 1072,
+        height: 593,
+        caption:
+          "The workflow on my self-hosted n8n. Top: bookings come in through a secured webhook, are checked, saved and confirmed by email. Bottom: every 15 minutes it sends the 24-hour and 1-hour reminders and marks each as sent so nobody gets it twice.",
+      },
+    ],
     links: [],
     demo: "appointments",
   },
