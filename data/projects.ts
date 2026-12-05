@@ -352,7 +352,7 @@ export const projects: Project[] = [
     kind: "automation",
     status: "live",
     statusNote:
-      "Running on the Brightkey demo website, a fictional business I built for this portfolio. Tested on 29 Nov 2026: a submission from the live site was saved, logged to Google Sheets and emailed to the advisor, and in a test run Gemini rated a viewing request hot (85/100) and turned \"this Saturday\" into a date. On the free Gemini tier the AI step sometimes hits Google's limits; the keyword rules then take over.",
+      "Running on the Brightkey demo website, a fictional business I built for this portfolio. Tested on 29 Nov 2026: a submission from the live site was saved, logged to Google Sheets and emailed to the advisor, and in a test run Gemini rated a viewing request hot (85/100) and turned \"this Saturday\" into a date. If the AI step ever fails, keyword rules take over so no lead is lost.",
     summary:
       "Every inquiry on the Brightkey site is saved, scored by an AI agent, logged to a monthly Google Sheet and sent to the right advisor with a suggested reply.",
     overview:
