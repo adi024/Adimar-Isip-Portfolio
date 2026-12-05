@@ -264,7 +264,7 @@ export const projects: Project[] = [
     kind: "automation",
     status: "live",
     statusNote:
-      "Running on my own inbox. Tested end to end on 29 Nov 2026 with a real email: Gemini labelled it Work-Business (high priority), chose not to guess my availability and asked me on Telegram instead. From my one-line instruction it wrote the reply, and Approve & Send answered in the original Gmail thread. It runs on Gemini's free tier, so on a busy day it can reach Google's daily limit; when that happens I get an alert on Telegram.",
+      "Running on my own inbox. Tested end to end on 29 Nov 2026 with a real email: Gemini labelled it Work-Business (high priority), chose not to guess my availability and asked me on Telegram instead. From my one-line instruction it wrote the reply, and Approve & Send answered in the original Gmail thread.",
     summary:
       "Sorts incoming Gmail into eight labelled categories, drafts replies with AI, and sends nothing until I approve it on Telegram.",
     overview:
