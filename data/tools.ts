@@ -66,7 +66,7 @@ export const toolGroups: ToolGroup[] = [
   {
     title: "AI",
     tools: [
-      { name: "OpenAI", slug: "openai", icon: "ai", level: "used", note: "Used in my Telegram assistant and the first version of my AI Email Manager, which now runs on Gemini's free tier" },
+      { name: "OpenAI", slug: "openai", icon: "ai", level: "used", note: "Used in my Telegram assistant and AI Email Manager" },
       { name: "Google Gemini", slug: "google-gemini", icon: "ai", level: "used", note: "Lead replies, inquiry triage, email sorting and drafting" },
       { name: "Claude", slug: "claude", icon: "ai", level: "used", note: "Planning and building" },
       { name: "n8n AI Agent", slug: "n8n-ai-agent", icon: "agent", level: "used" },
