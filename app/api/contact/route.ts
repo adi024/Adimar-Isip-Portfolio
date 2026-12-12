@@ -36,8 +36,12 @@ export async function POST(request: Request) {
   }
 
   // Bots: honeypot filled, or submitted faster than a person could type. Pretend success, send nothing.
-  const tooFast = typeof body.startedAt === "number" && Date.now() - body.startedAt < MIN_FILL_MS;
-  if ((body.website ?? "").trim() !== "" || tooFast) {
+  const elapsedMs = typeof body.startedAt === "number" ? Date.now() - body.startedAt : null;
+  const tooFast = elapsedMs !== null && elapsedMs < MIN_FILL_MS;
+  const trapFilled = (body.hpCheck ?? "").trim() !== "";
+  if (trapFilled || tooFast) {
+    // Logged without any personal details, so a filtered real visitor can be spotted in the logs.
+    console.warn(`Contact form filtered as bot: ${trapFilled ? "hidden field filled" : `sent ${elapsedMs} ms after the form loaded`}`);
     return NextResponse.json({ ok: true });
   }
 
@@ -76,6 +80,7 @@ export async function POST(request: Request) {
       cache: "no-store",
     });
     if (!res.ok) throw new Error(`Webhook answered ${res.status}`);
+    console.log("Contact delivered to n8n");
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Contact delivery failed:", error instanceof Error ? error.message : error);

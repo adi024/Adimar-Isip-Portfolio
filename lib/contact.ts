@@ -22,7 +22,7 @@ export interface ContactPayload {
   budget?: string;
   timeline?: string;
   /** Honeypot. Real visitors never see or fill this field. */
-  website?: string;
+  hpCheck?: string;
   /** When the form was first shown (ms). Very fast submissions are treated as bots. */
   startedAt?: number;
 }

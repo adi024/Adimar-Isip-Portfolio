@@ -12,7 +12,7 @@ type State =
   | { kind: "fallback" };
 
 export function ContactForm() {
-  const [values, setValues] = useState({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", message: "", website: "" });
+  const [values, setValues] = useState({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", message: "", hpCheck: "" });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [state, setState] = useState<State>({ kind: "idle" });
   const startedAt = useRef<number>(0);
@@ -55,7 +55,7 @@ export function ContactForm() {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: ContactErrors };
       if (res.ok && data.ok) {
         setState({ kind: "sent" });
-        setValues({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", message: "", website: "" });
+        setValues({ name: "", email: "", company: "", projectType: "", budget: "", timeline: "", message: "", hpCheck: "" });
         return;
       }
       if (data.error === "not_configured") return setState({ kind: "fallback" });
@@ -131,8 +131,8 @@ export function ContactForm() {
 
       {/* Honeypot: hidden from people and screen readers. */}
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-        <label htmlFor="contact-website">Website</label>
-        <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set("website")} />
+        <label htmlFor="contact-hp-check">Leave this field empty</label>
+        <input id="contact-hp-check" name="hp_check_7f3" type="text" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-form-type="other" value={values.hpCheck} onChange={set("hpCheck")} />
       </div>
 
       <div className="flex flex-wrap items-center gap-4 pt-1">
