@@ -50,7 +50,8 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...values, startedAt: startedAt.current }),
+        // Time spent on the form, measured on this device only, so a wrong device clock does not matter.
+        body: JSON.stringify({ ...values, fillMs: Date.now() - startedAt.current }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: ContactErrors };
       if (res.ok && data.ok) {

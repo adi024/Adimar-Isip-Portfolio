@@ -23,8 +23,8 @@ export interface ContactPayload {
   timeline?: string;
   /** Honeypot. Real visitors never see or fill this field. */
   hpCheck?: string;
-  /** When the form was first shown (ms). Very fast submissions are treated as bots. */
-  startedAt?: number;
+  /** Milliseconds between the form appearing and being sent, measured in the browser. Very fast submissions are treated as bots. */
+  fillMs?: number;
 }
 
 export type ContactErrors = Partial<Record<"name" | "email" | "projectType" | "message", string>>;

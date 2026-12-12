@@ -36,8 +36,9 @@ export async function POST(request: Request) {
   }
 
   // Bots: honeypot filled, or submitted faster than a person could type. Pretend success, send nothing.
-  const elapsedMs = typeof body.startedAt === "number" ? Date.now() - body.startedAt : null;
-  const tooFast = elapsedMs !== null && elapsedMs < MIN_FILL_MS;
+  // fillMs is measured on the visitor's device. Ignore odd values rather than blocking a real person.
+  const elapsedMs = typeof body.fillMs === "number" && Number.isFinite(body.fillMs) ? body.fillMs : null;
+  const tooFast = elapsedMs !== null && elapsedMs >= 0 && elapsedMs < MIN_FILL_MS;
   const trapFilled = (body.hpCheck ?? "").trim() !== "";
   if (trapFilled || tooFast) {
     // Logged without any personal details, so a filtered real visitor can be spotted in the logs.
