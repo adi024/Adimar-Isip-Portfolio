@@ -16,7 +16,7 @@ export interface ProfileImage {
 
 export const siteConfig = {
   name: "Adimar Isip",
-  professionalTitle: "AI Automation Specialist & No-Code Solutions Developer",
+  professionalTitle: "AI Automation Specialist | AI-assisted builds with Claude Code, Next.js & n8n",
   headline: "Let automation handle the busywork while you grow.",
   intro:
     "I build n8n workflows, AI-assisted processes and websites that take repetitive work off small teams: sorting emails, routing website leads and keeping records up to date. I also design social media graphics and promo visuals in Canva, with the help of its AI tools.",
@@ -38,7 +38,7 @@ export const siteConfig = {
 };
 
 export const siteMeta = {
-  title: "Adimar Isip | AI Automation Specialist (n8n) & No-Code Solutions Developer",
+  title: "Adimar Isip | AI Automation Specialist | AI-assisted builds with Claude Code, Next.js & n8n",
   shortTitle: "Adimar Isip",
   description:
     "n8n workflow automation, AI-powered processes, websites and graphic design for small businesses. See working workflows, interactive demos, live websites and design samples by Adimar Isip.",

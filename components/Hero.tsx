@@ -13,16 +13,19 @@ export function Hero() {
           <div className="text-center lg:text-left">
             <p className="rise rise-1 text-2xl font-semibold text-fg lg:text-lg">{siteConfig.name}</p>
             <p className="rise rise-1 text-muted">
-              {/* Phones break the title after "&" and keep "No-Code" together. */}
-              {siteConfig.professionalTitle.split(" & ").map((part, i, all) => (
+              {/* Phones put each part of the title on its own line; wider screens show "A | B". */}
+              {siteConfig.professionalTitle.split(" | ").map((part, i) => (
                 <span key={part}>
-                  <span className="whitespace-nowrap">{part}</span>
-                  {i < all.length - 1 ? (
+                  {i > 0 ? (
                     <>
-                      {" &"}
-                      <br className="sm:hidden" /> <wbr />
+                      <span className="hidden sm:inline"> | </span>
+                      <br className="sm:hidden" />
                     </>
                   ) : null}
+                  {/* Non-breaking spaces keep "Next.js & n8n" on one line. */}
+                  <span className={i === 0 ? "whitespace-nowrap" : undefined}>
+                    {part.replaceAll(" & ", " & ")}
+                  </span>
                 </span>
               ))}
             </p>
