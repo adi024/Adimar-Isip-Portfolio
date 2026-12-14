@@ -27,7 +27,7 @@ export function Hero() {
         <HeroFlow />
       </div>
 
-      <div className="mx-auto grid min-h-[max(44rem,100svh)] w-full max-w-6xl items-center gap-12 px-5 pb-28 pt-28 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pb-36 lg:pt-32">
+      <div className="mx-auto grid min-h-[max(44rem,100svh)] w-full max-w-6xl items-center gap-12 px-5 pb-28 pt-48 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pb-36 lg:pt-32">
         <div className="lg:col-span-6">
           <div className="rise flex items-center gap-3" style={{ ["--i" as string]: 0 }}>
             {photo ? (

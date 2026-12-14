@@ -95,7 +95,7 @@
   --color-focus: var(--color-accent-deep);
   background: var(--color-well);
   color: var(--color-well-ink);
-  color-scheme: light;
+  color-scheme: only light; /* stops Chrome's Auto Dark Theme from darkening the light canvas on phones in dark mode */
 }
 .well ::selection {
   background: color-mix(in oklab, var(--color-accent-deep) 22%, transparent);
