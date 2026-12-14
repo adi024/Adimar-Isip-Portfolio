@@ -162,6 +162,14 @@ export const projects: Project[] = [
           "The full workflow in my n8n editor, updated on 14 Dec 2026 with the Google Sheet log: intake and checks, scoring and saving, the Gemini reply agent, the monthly sheet log, the Telegram review loop with AI rewrites, and the send, reject and no-decision branches that update the sheet's status, plus the failure alert.",
       },
       {
+        src: "/shots/lead-capture-ai-reply/google-sheet-log.jpg",
+        alt: "The Portfolio Leads Google Sheet, December tab, with the Received and Name columns frozen and the view on Score, Tier, AI suggestion, Why this suggestion, Message, Status, Status updated and Lead ID. Three test leads, scored 90 Hot, 90 Hot and 65 Warm, all with Status Rejected.",
+        width: 3200,
+        height: 344,
+        caption:
+          "The Google Sheet the workflow writes to, on its December tab, scrolled past the contact details to the score and status columns. The rows are my own test leads. The newest, PL-164, was logged by the workflow on 14 Dec. I rejected each draft because these were demo inquiries, not real clients, and I keep my records clean. Rejecting one marks its row Rejected.",
+      },
+      {
         src: "/shots/lead-capture-ai-reply/telegram-review-demo-poster.jpg",
         video: "/shots/lead-capture-ai-reply/telegram-review-demo.mp4",
         duration: "0:34",
