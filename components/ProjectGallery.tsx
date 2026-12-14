@@ -58,7 +58,7 @@ export function ProjectGallery({ shots }: { shots: GalleryShot[] }) {
                   type="button"
                   onClick={() => setZoomIndex((i) => Math.max(0, i - 1))}
                   disabled={zoomIndex === 0}
-                  className="grid size-9 place-items-center rounded-lg border border-line-strong hover:bg-navy-800 disabled:opacity-40"
+                  className="grid size-9 place-items-center rounded-lg border border-line-strong hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-40"
                   aria-label="Zoom out"
                 >
                   <Minus className="size-4" aria-hidden="true" />
@@ -70,7 +70,7 @@ export function ProjectGallery({ shots }: { shots: GalleryShot[] }) {
                   type="button"
                   onClick={() => setZoomIndex((i) => Math.min(ZOOM_STEPS.length - 1, i + 1))}
                   disabled={zoomIndex === ZOOM_STEPS.length - 1}
-                  className="grid size-9 place-items-center rounded-lg border border-line-strong hover:bg-navy-800 disabled:opacity-40"
+                  className="grid size-9 place-items-center rounded-lg border border-line-strong hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-40"
                   aria-label="Zoom in"
                 >
                   <Plus className="size-4" aria-hidden="true" />
@@ -79,7 +79,7 @@ export function ProjectGallery({ shots }: { shots: GalleryShot[] }) {
                   type="button"
                   onClick={() => setZoomIndex(0)}
                   disabled={zoomIndex === 0}
-                  className="ml-1 h-9 rounded-lg border border-line-strong px-3 text-sm hover:bg-navy-800 disabled:opacity-40"
+                  className="ml-1 h-9 rounded-lg border border-line-strong px-3 text-sm hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Fit
                 </button>
@@ -166,7 +166,7 @@ function Tile({ shot, tall, onOpen }: { shot: GalleryShot; tall: boolean; onOpen
         ) : null}
         {shot.video ? (
           <span className="absolute inset-0 grid place-items-center" aria-hidden="true">
-            <span className="grid size-16 place-items-center rounded-full bg-accent text-navy-950 shadow-lg transition-transform group-hover:scale-105">
+            <span className="grid size-16 place-items-center rounded-full bg-accent text-accent-ink shadow-lg transition-transform group-hover:scale-105">
               <Play className="ml-1 size-7 fill-current" />
             </span>
           </span>

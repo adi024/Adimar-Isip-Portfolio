@@ -75,8 +75,8 @@ export function ContactForm() {
 
   if (state.kind === "sent") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-accent/50 bg-accent/10 p-6">
-        <p className="text-lg font-semibold">Message sent</p>
+      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-[var(--radius-card)] border border-accent/50 bg-accent/10 p-6">
+        <p className="text-lg font-medium">Message sent</p>
         <p className="mt-2 text-muted">Thanks for getting in touch. I&apos;ll reply to the email address you gave.</p>
         <button type="button" onClick={() => setState({ kind: "idle" })} className="mt-4 text-sm font-medium text-accent-soft underline-offset-4 hover:underline">
           Send another message
@@ -86,7 +86,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border border-line bg-navy-900 p-5 sm:p-7">
+    <form onSubmit={submit} noValidate data-glow className="space-y-4 rounded-[var(--radius-card)] border border-line bg-panel-900 p-5 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="contact-name" label="Name" error={errors.name}>
           <input id="contact-name" name="name" autoComplete="name" value={values.name} onChange={set("name")} maxLength={80} aria-invalid={!!errors.name} aria-describedby={errors.name ? "contact-name-error" : undefined} className={inputCls} />
@@ -137,7 +137,7 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4 pt-1">
-        <button type="submit" disabled={state.kind === "sending"} className="rounded-lg bg-accent px-6 py-3 text-[0.95rem] font-semibold text-navy-950 transition-colors hover:bg-accent-soft disabled:cursor-wait disabled:opacity-70">
+        <button type="submit" disabled={state.kind === "sending"} className="min-h-11 rounded-full bg-accent px-6 py-2.5 text-[0.95rem] font-medium text-accent-ink transition-colors duration-[var(--dur-short)] hover:bg-accent-hi disabled:cursor-wait disabled:opacity-70">
           {state.kind === "sending" ? "Sending message..." : "Send message"}
         </button>
       </div>
@@ -153,7 +153,7 @@ export function ContactForm() {
       {state.kind === "fallback" ? (
         <div ref={statusRef} tabIndex={-1} role="status" className="rounded-xl border border-line-strong bg-panel-800 p-4 text-sm">
           <p>The form isn&apos;t connected to my inbox yet, so nothing was sent. Your message is ready to go by email instead.</p>
-          <a href={mailto()} className="mt-3 inline-flex rounded-lg bg-accent px-4 py-2 font-semibold text-navy-950 hover:bg-accent-soft">
+          <a href={mailto()} className="mt-3 inline-flex rounded-full bg-accent px-4 py-2 font-medium text-accent-ink hover:bg-accent-hi">
             Open it in your email app
           </a>
         </div>
@@ -163,7 +163,7 @@ export function ContactForm() {
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line-strong bg-navy-950 px-3.5 py-2.5 text-fg placeholder:text-subtle focus:border-accent focus:outline-none aria-[invalid=true]:border-error";
+  "w-full rounded-lg border border-field bg-navy-950 px-3.5 py-2.5 text-fg placeholder:text-subtle focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-accent aria-[invalid=true]:border-error";
 
 function Field({ id, label, error, hint, children }: { id: string; label: string; error?: string; hint?: string; children: React.ReactNode }) {
   return (

@@ -11,10 +11,10 @@ export function Contact() {
   ].filter((l) => l.href);
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="py-20 sm:py-28">
+    <section id="contact" aria-labelledby="contact-heading" className="well py-20 sm:py-28 lg:py-32">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
         <div>
-          <h2 id="contact-heading" className="text-balance text-3xl font-semibold sm:text-[2.6rem] sm:leading-[1.1]">
+          <h2 id="contact-heading" className="text-balance text-[length:var(--text-section)] leading-[1.06]">
             Let&apos;s work together
           </h2>
           <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">
@@ -31,7 +31,7 @@ export function Contact() {
                   {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="group inline-flex items-center gap-3"
                 >
-                  <span className="grid size-10 place-items-center rounded-lg border border-line-strong text-muted group-hover:border-accent group-hover:text-fg">
+                  <span className="grid size-11 place-items-center rounded-full border border-line-strong text-muted transition-colors duration-[var(--dur-short)] group-hover:border-accent group-hover:text-fg">
                     {l.icon}
                   </span>
                   <span>

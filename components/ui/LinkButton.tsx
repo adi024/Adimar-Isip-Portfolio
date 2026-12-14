@@ -13,12 +13,12 @@ interface LinkButtonProps {
 }
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[0.95rem] font-semibold transition-colors duration-150";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-medium transition-[background-color,border-color,color,translate] duration-[var(--dur-short)] ease-[var(--ease-out)] active:translate-y-px";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-navy-950 hover:bg-accent-soft",
-  secondary: "border border-line-strong text-fg hover:border-accent/70 hover:bg-navy-800",
-  quiet: "px-0 py-0 text-accent-soft underline-offset-4 hover:underline",
+  primary: "bg-accent text-accent-ink hover:bg-accent-hi",
+  secondary: "border border-line-strong text-fg hover:border-fg/60 hover:bg-fg/5",
+  quiet: "min-h-0 rounded-none px-0 py-0 text-accent-soft underline-offset-4 hover:underline",
 };
 
 export function LinkButton({ href, variant = "primary", external = false, children, className = "" }: LinkButtonProps) {

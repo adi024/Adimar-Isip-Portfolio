@@ -77,7 +77,7 @@ export function AppointmentSim() {
   return (
     <div className="rounded-2xl border border-line bg-navy-900 p-5 sm:p-6">
       <p className="text-sm text-muted">
-        <span className="font-semibold text-fg">Simulation.</span> Shows what the workflow would send and when, using its
+        <span className="font-medium text-fg">Simulation.</span> Shows what the workflow would send and when, using its
         15-minute check. Nothing is saved or sent.
       </p>
 
@@ -112,7 +112,7 @@ export function AppointmentSim() {
           </div>
         </div>
         <div className="sm:col-span-2">
-          <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-navy-950 hover:bg-accent-soft">
+          <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-medium text-accent-ink hover:bg-accent-soft">
             Book the appointment
           </button>
         </div>
@@ -145,7 +145,7 @@ export function AppointmentSim() {
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2 text-[0.95rem] text-fg focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-field bg-navy-950 px-3 py-2 text-[0.95rem] text-fg focus:border-accent focus:outline-none";
 
 function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
@@ -164,7 +164,7 @@ function Step({ i, kind, title, at, children }: { i: number; kind: "logic" | "ap
       <FlowIcon kind={kind} size="sm" />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <p className="font-semibold">{title}</p>
+          <p className="font-medium">{title}</p>
           {at ? <p className="text-xs text-accent-soft">{at}</p> : null}
         </div>
         {children}

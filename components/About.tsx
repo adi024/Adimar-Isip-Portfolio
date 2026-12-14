@@ -20,14 +20,44 @@ const strengths = [
 ];
 
 export function About() {
-  const photo = siteConfig.profileImage;
+  const photo = siteConfig.aboutImage;
   return (
-    <section id="about" aria-labelledby="about-heading" className="border-y border-line bg-navy-900 py-20 sm:py-28">
-      <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-        <div>
-          <h2 id="about-heading" className="text-balance text-3xl font-semibold sm:text-[2.6rem] sm:leading-[1.1]">
-            From operations to automation
-          </h2>
+    <section id="about" aria-labelledby="about-heading" className="border-y border-line bg-navy-900 py-20 sm:py-28 lg:py-32">
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0">
+        {/* On phones the heading comes first and the photo rises under it, so the title sits over the head.
+            On desktop it is placed beside the photo, at the top of the text column. */}
+        <h2
+          id="about-heading"
+          className="relative z-10 text-balance text-[length:var(--text-section)] leading-[1.06] lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:pt-10"
+        >
+          From operations to automation
+        </h2>
+        {photo ? (
+          <figure className="-mt-12 sm:-mt-16 lg:col-span-8 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
+            <div className="about-photo">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                sizes="(min-width: 1024px) 780px, 100vw"
+                className="aspect-[5/4] w-full object-cover object-[45%_22%] lg:aspect-square lg:object-[45%_30%]"
+              />
+            </div>
+            <figcaption className="relative hidden lg:-mt-20 lg:block">
+              <span className="block font-medium">{siteConfig.name}</span>
+              <span className="block text-sm text-muted">{siteConfig.availability}</span>
+            </figcaption>
+          </figure>
+        ) : null}
+
+        <div className="relative -mt-20 sm:-mt-28 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-0">
+          {photo ? (
+            <p className="mt-4 lg:hidden">
+              <span className="block font-medium">{siteConfig.name}</span>
+              <span className="block text-sm text-muted">{siteConfig.availability}</span>
+            </p>
+          ) : null}
           <div className="mt-6 max-w-[62ch] space-y-5 text-lg leading-relaxed text-muted">
             <p>
               My background is in customer support and aviation-related operations. That work built the habits I bring
@@ -44,33 +74,16 @@ export function About() {
               to copying data, chasing inquiries or sorting messages, I&apos;d like to help you get that time back.
             </p>
           </div>
-          {photo ? (
-            <div className="mt-8 flex items-center gap-4">
-              <span className="shrink-0 rounded-full border-2 border-accent p-1">
-                <Image
-                  src={photo.src}
-                  alt=""
-                  width={64}
-                  height={64}
-                  className="size-16 rounded-full object-cover object-top"
-                />
-              </span>
-              <div>
-                <p className="font-semibold">{siteConfig.name}</p>
-                <p className="text-sm text-muted">{siteConfig.availability}</p>
-              </div>
-            </div>
-          ) : null}
-        </div>
 
-        <dl className="divide-y divide-line self-start border-y border-line">
-          {strengths.map((s) => (
-            <div key={s.term} className="py-6">
-              <dt className="font-display text-xl font-semibold">{s.term}</dt>
-              <dd className="mt-2 leading-relaxed text-muted">{s.detail}</dd>
-            </div>
-          ))}
-        </dl>
+          <dl className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-3 sm:gap-6">
+            {strengths.map((s) => (
+              <div key={s.term}>
+                <dt className="font-display text-lg font-medium leading-snug">{s.term}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-muted">{s.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

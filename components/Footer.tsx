@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="font-display text-lg font-semibold">{siteConfig.name}</p>
+          <p className="font-display text-lg font-medium">{siteConfig.name}</p>
           <p className="mt-1 text-sm text-muted">{siteConfig.professionalTitle}</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -42,9 +42,11 @@ export function Footer() {
           ))}
         </ul>
       </div>
-      <p className="border-t border-line py-6 text-center text-sm text-subtle">
-        &copy; <CurrentYear fallback={new Date().getFullYear()} /> {siteConfig.name}. Built with Next.js using AI-assisted coding, deployed on Vercel.
-      </p>
+      <div className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-subtle sm:px-8 md:flex-row md:justify-between">
+          <p>&copy; <CurrentYear fallback={new Date().getFullYear()} /> {siteConfig.name}. Built with Next.js using AI-assisted coding, deployed on Vercel.</p>
+        </div>
+      </div>
     </footer>
   );
 }

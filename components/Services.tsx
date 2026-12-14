@@ -14,10 +14,11 @@ export function Services() {
         {services.map((service, index) => {
           const proof = service.proof.map(getProject).filter((p) => p !== undefined);
           return (
-            <li key={service.id} className="grid gap-6 py-9 md:grid-cols-[1.15fr_1fr] md:gap-12">
+            <li key={service.id} className="grid gap-6 py-10 md:grid-cols-[3rem_1.15fr_1fr] md:gap-10">
+              <span className="num font-display text-lg text-subtle" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <div>
                 <h3
-                  className={`font-semibold ${index === 0 ? "text-[1.9rem] leading-tight sm:text-[2.2rem]" : "text-2xl"}`}
+                  className={`font-display font-medium tracking-[-0.02em] ${index === 0 ? "text-[2rem] leading-tight sm:text-[2.6rem]" : "text-[length:var(--text-title)]"}`}
                 >
                   {service.title}
                 </h3>
@@ -41,8 +42,7 @@ export function Services() {
               </div>
               <ul className="space-y-2.5 self-center">
                 {service.includes.map((item) => (
-                  <li key={item} className="flex gap-3 leading-snug">
-                    <span className="mt-[0.55rem] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  <li key={item} className="border-l border-accent/50 pl-3 leading-snug">
                     {item}
                   </li>
                 ))}

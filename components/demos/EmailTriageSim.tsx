@@ -157,7 +157,7 @@ export function EmailTriageSim() {
   return (
     <div className="rounded-2xl border border-line bg-navy-900 p-5 sm:p-6">
       <p className="text-sm text-muted">
-        <span className="font-semibold text-fg">Simulation.</span> Runs in your browser with simple keyword rules in
+        <span className="font-medium text-fg">Simulation.</span> Runs in your browser with simple keyword rules in
         place of the AI model. Nothing is sent anywhere.
       </p>
 
@@ -192,7 +192,7 @@ export function EmailTriageSim() {
         <Field id={`${ids}-body`} label="Email">
           <textarea id={`${ids}-body`} value={body} rows={4} maxLength={1200} required onChange={(e) => { setBody(e.target.value); setSampleId(""); }} className={`${inputCls} resize-y`} />
         </Field>
-        <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-navy-950 hover:bg-accent-soft">
+        <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-medium text-accent-ink hover:bg-accent-soft">
           Run the workflow
         </button>
       </form>
@@ -212,7 +212,7 @@ export function EmailTriageSim() {
             </Step>
             <Step i={1} kind="app" title="Labelled in Gmail">
               <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
-                <span className="rounded-md bg-white/10 px-2 py-0.5 font-medium">{result.label}</span>
+                <span className="rounded-md bg-fg/10 px-2 py-0.5 font-medium">{result.label}</span>
                 {result.priority === "High" ? (
                   <span className="inline-flex items-center gap-1 text-accent-soft">
                     <Star className="size-3.5" aria-hidden="true" /> Starred
@@ -257,7 +257,7 @@ export function EmailTriageSim() {
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-field bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-accent focus:outline-none";
 
 function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
@@ -275,7 +275,7 @@ function Step({ i, kind, title, children }: { i: number; kind: "ai" | "app" | "h
     <li className="sim-step flex gap-3 rounded-xl border border-line bg-panel-800 p-4" style={{ ["--i" as string]: i }}>
       <FlowIcon kind={kind} size="sm" />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold">{title}</p>
+        <p className="font-medium">{title}</p>
         {children}
       </div>
     </li>

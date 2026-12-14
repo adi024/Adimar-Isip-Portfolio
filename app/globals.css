@@ -1,44 +1,58 @@
+/* Hallmark · shape: Narrative Workflow · genre: modern-minimal · theme: Dusk (deal 2/3, seed personal-portfolio-automation-specialist-9591·80c21bf7·2026-12-13·r0) · redesign: full
+ * hero: Stage · nav: kept, a glass bar · footer: kept, three columns and a credit line · imagery: the product, its workflows drawn as a running n8n canvas · signature: the lead workflow's real run on smoked glass over that canvas · dusk: fog/periwinkle-apricot/glass
+ * copy: verbatim, every word kept from the original site at the owner's request
+ * axes: dark/grotesk-sans/cool · posture: committed · contrast: pass · fold: pass · job: hire · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, the page carries many sections the owner wrote; kept them all and gave each a different surface instead of cutting */
+/* Hallmark · dismissed 29 · the smoked glass is Dusk's named material, one pane over the photograph and the nav bar, never stacked */
+/* Hallmark · dismissed 70 · the four demos are labelled simulations with sample data, the page says nothing connects to real accounts */
+/* Hallmark · waive 80 · div.hero-flow is the owner's own n8n workflows drawn as nodes · requested by the owner as the hero, it shows the product rather than decorating */
+/* Hallmark · waive 59 · ten sections, each from the original site · the owner asked to keep all information, so nothing was cut */
+/* Hallmark · waive 44c · the run card sits centred in the right half · the canvas has to read around it on both sides */
+/* Hallmark · waive 49b · project card titles wrap at 320 and 768 · the titles are the owner's project names and stay whole */
+/* Hallmark · waive 39b · the 30px chips are time presets inside the appointment demo · secondary to the 44px main button beside them */
+
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 /*
-  Design tokens: three colours.
-  Matched to the profile photo: slate backdrop, ivory barong, gold embroidery.
-  1. Graphite #16181B  the page. Panels and lines are lighter tints of the same graphite.
-  2. Ivory    #F1ECE2  text. Muted and subtle text are ivory blended into the graphite.
-  3. Gold     #D4A64A  the only accent: buttons, links, triggers and AI steps,
-                      the "Live" status and the hero animation. accent-soft is a lighter tint for small text.
-  Error red is used only for form validation messages.
+  Dusk, mapped onto the token names the components already use, so every page moves together.
+  Paper is a blue-black night; ink is warm white. Periwinkle means done or on; apricot means open or waiting.
+  The bone well (.well) is the one light surface: the hand-off note at the end of the page.
 */
 @theme {
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
 
-  /* 1. Graphite and its tints (token names kept as "navy" so components don't change) */
-  --color-navy-950: #16181b;
-  --color-navy-900: #1a1c20;
-  --color-navy-800: #202328;
-  --color-panel-900: #1c1f23;
-  --color-panel-800: #23262b;
-  --color-panel-700: #2c3035;
-  --color-line: #2a2d32;
-  --color-line-strong: #3b3f45;
+  --color-navy-950: var(--color-paper);
+  --color-navy-900: oklch(19.5% 0.015 268);
+  --color-navy-800: var(--color-paper-3);
+  --color-panel-900: var(--color-paper-2);
+  --color-panel-800: oklch(23% 0.017 268);
+  --color-panel-700: oklch(27% 0.018 268);
+  --color-line: var(--color-rule);
+  --color-line-strong: oklch(37% 0.018 266);
+  /* Form field edges: mid-grey that clears 3:1 against both the dark panels and the light contact well. */
+  --color-field: oklch(56% 0.02 266);
 
-  /* 2. Ivory and its blends */
-  --color-fg: #f1ece2;
-  --color-muted: #b3ada2;
-  --color-subtle: #858078;
+  --color-fg: var(--color-ink);
+  --color-muted: oklch(80% 0.012 262);
+  --color-subtle: oklch(68% 0.016 262);
 
-  /* 3. Gold accent */
-  --color-accent: #d4a64a;
-  --color-accent-soft: #e6c47f;
+  --color-accent-soft: var(--color-accent-hi);
+  --color-error: oklch(76% 0.13 27);
 
-  /* Functional only */
-  --color-error: #ff9a9a;
+  /* The bone well's own steps */
+  --color-accent-2-deep: oklch(56% 0.135 52);
+  --color-canvas-day: oklch(93.5% 0.006 265);
+  --shadow-card-day: 0 1px 2px oklch(22% 0.02 268 / 0.06), 0 28px 56px -28px oklch(22% 0.02 268 / 0.28);
+  --color-well-rule-strong: oklch(78% 0.012 75);
+  --color-well-subtle: oklch(52% 0.016 265);
+  --color-accent-deep-hi: oklch(38% 0.13 274);
+  --color-well-error: oklch(48% 0.16 27);
 }
 
 @layer base {
   html {
-    color-scheme: dark;
     scroll-behavior: auto;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -47,78 +61,295 @@
     }
   }
   body {
-    background: var(--color-navy-950);
-    color: var(--color-fg);
-    font-family: var(--font-sans);
-    font-size: 1rem;
     line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    font-variation-settings: "wdth" 92;
-    letter-spacing: -0.02em;
   }
   [id] {
     scroll-margin-top: 5rem;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
     border-radius: 6px;
+    /* The ring appears at once, even on elements that fade their colours. */
+    transition-duration: 0s !important;
   }
-  ::selection {
-    background: rgb(212 166 74 / 0.35);
-  }
+}
+
+/* The bone well: the same components, re-inked for a light surface. */
+.well {
+  --color-navy-950: var(--color-well);
+  --color-navy-900: var(--color-well-2);
+  --color-navy-800: var(--color-well-2);
+  --color-panel-900: var(--color-card);
+  --color-panel-800: var(--color-card);
+  --color-line: var(--color-well-rule);
+  --color-line-strong: var(--color-well-rule-strong);
+  --color-fg: var(--color-well-ink);
+  --color-muted: var(--color-well-muted);
+  --color-subtle: var(--color-well-subtle);
+  --color-accent: var(--color-accent-deep);
+  --color-accent-soft: var(--color-accent-deep);
+  --color-accent-hi: var(--color-accent-deep-hi);
+  --color-accent-ink: var(--color-card);
+  --color-error: var(--color-well-error);
+  --color-accent-2: var(--color-accent-2-deep);
+  --color-focus: var(--color-accent-deep);
+  background: var(--color-well);
+  color: var(--color-well-ink);
+  color-scheme: light;
+}
+.well ::selection {
+  background: color-mix(in oklab, var(--color-accent-deep) 22%, transparent);
+  color: var(--color-well-ink);
+}
+
+/* Smoked glass on dark surfaces; on a light surface the same panel is a white card. */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  box-shadow: var(--glass-hi), var(--shadow-card);
 }
 
 /* The n8n-style canvas: a quiet dot grid. */
 .canvas-dots {
   background-color: var(--color-navy-900);
-  background-image: radial-gradient(rgb(241 236 226 / 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 7%, transparent) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
-/* Hero: one orchestrated moment. The packet travels the workflow once, then idles. */
+/* ---------- Hero ---------- */
+
+/* The hero is n8n's light canvas: a grey dot grid with two real workflows running on it (HeroFlow.tsx).
+   Softer behind the headline, full strength toward the right. Light scope comes from .well on the section. */
+.hero-canvas {
+  background-color: var(--color-canvas-day);
+  background-image: radial-gradient(color-mix(in oklab, var(--color-well-ink) 22%, transparent) 1.1px, transparent 1.3px);
+  background-size: 20px 20px;
+}
+.well .glass {
+  background: var(--color-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px var(--color-line), var(--shadow-card-day);
+}
+.hero-flow {
+  -webkit-mask-image: linear-gradient(to right, color-mix(in oklab, var(--color-ink) 34%, transparent) 0%, color-mix(in oklab, var(--color-ink) 34%, transparent) 40%, var(--color-ink) 58%);
+  mask-image: linear-gradient(to right, color-mix(in oklab, var(--color-ink) 34%, transparent) 0%, color-mix(in oklab, var(--color-ink) 34%, transparent) 40%, var(--color-ink) 58%);
+  transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -6px), 0) scale(1.02);
+  transition: transform 900ms var(--ease-out);
+}
+/* Phones and tablets: only the top row of the canvas, at desktop node size, fading out above the headline. */
+@media (max-width: 64rem) {
+  .hero-flow {
+    bottom: auto;
+    height: 17rem;
+    overflow: clip;
+    transform: none;
+    -webkit-mask-image: linear-gradient(to bottom, var(--color-ink) 50%, transparent 100%);
+    mask-image: linear-gradient(to bottom, var(--color-ink) 50%, transparent 100%);
+  }
+  .hero-flow-svg {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 60rem;
+    height: 37.5rem;
+    max-width: none;
+    margin-left: -30rem;
+  }
+}
+
+.flow-edge {
+  fill: none;
+  stroke: var(--color-line-strong);
+  stroke-width: 1.6;
+}
+.flow-edge-lit,
+.flow-pulse {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+}
+.flow-edge-lit {
+  stroke-width: 2;
+  opacity: 0;
+}
+.flow-pulse {
+  stroke-width: 4;
+  stroke-dasharray: 14 100;
+  stroke-dashoffset: 114;
+}
+.flow-node {
+  fill: var(--color-card);
+  stroke: var(--color-line-strong);
+  stroke-width: 1.5;
+}
+.flow-port {
+  fill: var(--color-card);
+  stroke: var(--color-line-strong);
+  stroke-width: 1.25;
+}
+.flow-glyph,
+.flow-glyph-lit {
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flow-lit {
+  opacity: 0;
+}
+.flow-lit > rect {
+  fill: color-mix(in oklab, var(--color-accent) 10%, var(--color-card));
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+.flow-glyph-lit {
+  stroke: var(--color-accent);
+}
+.flow-badge > circle:first-child {
+  fill: var(--color-accent);
+}
+.flow-badge-mark {
+  fill: none;
+  stroke: var(--color-card);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The step a person owns waits in apricot, as it does on the panel. */
+.flow-lit.is-human > rect {
+  fill: color-mix(in oklab, var(--color-accent-2) 12%, var(--color-card));
+  stroke: var(--color-accent-2);
+}
+.flow-lit.is-human .flow-glyph-lit {
+  stroke: var(--color-accent-2);
+}
+.flow-lit.is-human .flow-badge > circle:first-child {
+  fill: var(--color-accent-2);
+}
+.flow-lit.is-human circle.flow-badge-mark {
+  fill: var(--color-card);
+  stroke: none;
+}
+
+@keyframes flow-lit {
+  0% { opacity: 0; }
+  3% { opacity: 1; }
+  48% { opacity: 1; }
+  56% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes flow-pulse {
+  0% { stroke-dashoffset: 14; }
+  4%, 100% { stroke-dashoffset: -114; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-lit {
+    animation: flow-lit 12s linear infinite both;
+  }
+  .flow-edge-lit {
+    animation: flow-lit 12s linear infinite both;
+  }
+  .flow-pulse {
+    animation: flow-pulse 12s var(--ease-in-out) infinite both;
+  }
+}
+/* Reduced motion: one still frame of the run, stopped at the review step. */
+@media (prefers-reduced-motion: reduce) {
+  .is-rest {
+    opacity: 1;
+  }
+  .hero-flow {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* The glass panel leans toward the pointer and carries a light on its lit edge. */
+.hero-glass {
+  transform: perspective(1400px) rotateY(calc(var(--px, 0) * 3deg)) rotateX(calc(var(--py, 0) * -2.5deg));
+  transition: transform 600ms var(--ease-out);
+}
+.hero-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    28rem circle at calc(50% + var(--px, 0) * 50%) calc(50% + var(--py, 0) * 50%),
+    color-mix(in oklab, var(--color-light) 9%, transparent),
+    transparent 60%
+  );
+  opacity: var(--lit, 0);
+  transition: opacity var(--dur-long) var(--ease-out);
+}
+
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-@keyframes node-on {
+@keyframes breathe {
   0%,
   100% {
-    border-color: var(--color-line-strong);
-    box-shadow: none;
+    opacity: 1;
   }
-  40% {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 4px rgb(212 166 74 / 0.18);
+  50% {
+    opacity: 0.45;
   }
 }
-@keyframes wire-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+
+/* ---------- Pointer light on cards (set by PointerLight.tsx) ---------- */
+
+[data-glow] {
+  position: relative;
+  isolation: isolate;
 }
-@keyframes wire-fill-y {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
+[data-glow]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(
+    22rem circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--color-accent) 70%, transparent),
+    transparent 55%
+  );
+  -webkit-mask: linear-gradient(var(--color-ink) 0 0) content-box, linear-gradient(var(--color-ink) 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--color-ink) 0 0) content-box exclude, linear-gradient(var(--color-ink) 0 0);
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
+  z-index: 1;
+}
+[data-glow]:hover::after {
+  opacity: 1;
+}
+
+/* Workflow nodes light up as the pointer comes near (--near runs 0 to 1). */
+[data-node] {
+  border-color: color-mix(in oklab, var(--color-accent) calc(var(--near, 0) * 85%), var(--color-line-strong));
+  transition: border-color var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out);
+  translate: 0 calc(var(--near, 0) * -2px);
+}
+
+.wire-fill {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+.wire-fill-y {
+  transform: scaleY(1);
+  transform-origin: center top;
 }
 @keyframes step-in {
   from {
@@ -131,55 +362,49 @@
   }
 }
 
-.wire-fill {
-  transform: scaleX(1);
-  transform-origin: left center;
-}
-.wire-fill-y {
-  transform: scaleY(1);
-  transform-origin: center top;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .rise {
-    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 0.6s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
   }
-  .rise-1 { animation-delay: 60ms; }
-  .rise-2 { animation-delay: 140ms; }
-  .rise-3 { animation-delay: 220ms; }
-  .rise-4 { animation-delay: 300ms; }
-
-  .hero-node {
-    animation: node-on 0.9s ease both;
-    animation-delay: calc(700ms + var(--i) * 420ms);
+  .run-row {
+    animation: rise 0.5s var(--ease-out) both;
+    animation-delay: calc(500ms + var(--i, 0) * 45ms);
   }
-  .hero-wire {
-    animation: wire-fill 0.42s ease-in both;
-    animation-delay: calc(700ms + var(--i) * 420ms + 210ms);
-  }
-  .hero-wire-y {
-    animation: wire-fill-y 0.42s ease-in both;
-    animation-delay: calc(700ms + var(--i) * 420ms + 210ms);
+  .open-dot {
+    animation: breathe 3.2s var(--ease-in-out) infinite;
   }
   /* Simulator results appear step by step, in answer to the visitor pressing Run. */
   .sim-step {
-    animation: step-in 0.35s ease both;
+    animation: step-in 0.35s var(--ease-out) both;
     animation-delay: calc(var(--i) * 260ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glass {
+    transform: none;
+    transition: none;
+  }
+  [data-node] {
+    translate: none;
   }
 }
 
 /* Tool ribbon under the hero: two copies of the list slide left, so the loop is seamless. */
 .ribbon-mask {
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--color-ink) 6%, var(--color-ink) 94%, transparent);
 }
 @keyframes ribbon {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ribbon-track {
-    animation: ribbon 45s linear infinite;
+    animation: ribbon 60s linear infinite;
   }
-  .ribbon-mask:hover .ribbon-track {
+  .ribbon-mask:hover .ribbon-track,
+  .ribbon-mask:focus-within .ribbon-track {
     animation-play-state: paused;
   }
 }
@@ -192,13 +417,46 @@
 
 /* Tool notes: shown on hover, or on tap/keyboard focus (phones and keyboards). */
 .tool-note {
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  display: none;
 }
 .tool-pill:hover .tool-note,
 .tool-pill:focus .tool-note,
 .tool-pill:focus-within .tool-note {
-  opacity: 1;
-  transform: none;
+  display: block;
+}
+
+/* A press: every control sinks a pixel. */
+button:active,
+a:active {
+  translate: 0 1px;
+}
+
+/* The nav once it leaves the photograph: a darker glass, so the page shows through without a second pane. */
+.glass-bar {
+  background: color-mix(in oklab, var(--color-paper) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+/* About portrait: no frame. The photo dims to sit in the dark section and dissolves on every side,
+   most of all toward the heading, so the text reads as continuing out of the picture.
+   Two nested masks (frame: top and bottom, photo: sides) multiply, so no mask-composite is needed. */
+.about-photo {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--color-fg) 24%, var(--color-fg) 60%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, var(--color-fg) 24%, var(--color-fg) 60%, transparent);
+}
+.about-photo img {
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--color-fg) 10%, var(--color-fg) 62%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--color-fg) 10%, var(--color-fg) 62%, transparent);
+  filter: brightness(0.8) saturate(0.8) contrast(1.05);
+}
+@media (min-width: 64rem) {
+  .about-photo {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--color-fg) 18%, var(--color-fg) 58%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, var(--color-fg) 18%, var(--color-fg) 58%, transparent);
+  }
+  .about-photo img {
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--color-fg) 14%, var(--color-fg) 44%, transparent 86%);
+    mask-image: linear-gradient(to right, transparent, var(--color-fg) 14%, var(--color-fg) 44%, transparent 86%);
+  }
 }

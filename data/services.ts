@@ -15,28 +15,19 @@ export const services: Service[] = [
     id: "automation",
     title: "AI automation & workflow development",
     value:
-      "I connect the apps you already use so routine work runs on its own: new leads recorded, emails sorted, the right people notified, with AI handling the reading and drafting and a person approving anything important.",
+      "I connect the apps you already use so routine work runs on its own: new leads recorded, emails sorted, the right people notified, with AI handling the reading and drafting and a person approving anything important. Most of it is built without a long development project, so a process can be improved this month rather than next year.",
     includes: [
       "Automated business processes in n8n",
       "App integrations and data syncing",
       "AI-powered steps: classifying, summarising, drafting",
       "Automated notifications and reports",
       "Troubleshooting and improving existing workflows",
-    ],
-    proof: ["ai-email-manager", "brightkey-inquiry-automation", "lead-capture-ai-reply"],
-  },
-  {
-    id: "no-code",
-    title: "No-code & low-code solutions",
-    value:
-      "Practical tools built without a long development project, so a process can be improved this month rather than next year.",
-    includes: [
       "Business process automation",
       "Workflow design and mapping",
       "Connecting forms, sheets, email and chat apps",
       "Simple internal tools on no-code platforms",
     ],
-    proof: ["telegram-personal-assistant"],
+    proof: ["ai-email-manager", "brightkey-inquiry-automation", "lead-capture-ai-reply", "telegram-personal-assistant"],
   },
   {
     id: "websites",

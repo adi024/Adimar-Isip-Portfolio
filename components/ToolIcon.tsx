@@ -17,7 +17,6 @@ import {
   Server,
   Shapes,
   Sheet,
-  Sparkles,
   Users,
   Webhook,
   Workflow,
@@ -31,7 +30,7 @@ const icons: Record<ToolIconName, LucideIcon> = {
   webhook: Webhook,
   database: Database,
   crm: Users,
-  ai: Sparkles,
+  ai: Bot,
   agent: Bot,
   mail: Mail,
   sheet: Sheet,
@@ -52,7 +51,7 @@ const icons: Record<ToolIconName, LucideIcon> = {
 };
 
 /** Uses public/logos/<slug>.svg or .png when it exists, otherwise the generic Lucide icon. */
-export function ToolIcon({ icon, slug, muted = false }: { icon: ToolIconName; slug?: string; muted?: boolean }) {
+export function ToolIcon({ icon, slug, muted = false, accent = false }: { icon: ToolIconName; slug?: string; muted?: boolean; accent?: boolean }) {
   if (slug) {
     for (const ext of ["svg", "png"]) {
       const src = `/logos/${slug}.${ext}`;
@@ -63,5 +62,5 @@ export function ToolIcon({ icon, slug, muted = false }: { icon: ToolIconName; sl
     }
   }
   const Icon = icons[icon];
-  return <Icon className={`size-4 ${muted ? "text-subtle" : "text-accent"}`} aria-hidden="true" strokeWidth={2} />;
+  return <Icon className={`size-4 ${muted ? "text-subtle" : accent ? "text-accent" : "text-muted"}`} aria-hidden="true" strokeWidth={1.75} />;
 }

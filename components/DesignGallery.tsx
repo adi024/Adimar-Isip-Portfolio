@@ -32,7 +32,7 @@ export function DesignGallery({ items }: { items: DesignItem[] }) {
                   </div>
                 </div>
                 <div className="border-t border-dashed border-line-strong px-4 py-3">
-                  <p className="font-semibold">{item.title}</p>
+                  <p className="font-medium">{item.title}</p>
                   <p className="text-sm text-muted">{item.type}</p>
                 </div>
               </div>
@@ -53,7 +53,7 @@ export function DesignGallery({ items }: { items: DesignItem[] }) {
                 className="h-auto w-full"
               />
               <span className="block px-4 py-3">
-                <span className="block font-semibold">{item.title}</span>
+                <span className="block font-medium">{item.title}</span>
                 <span className="block text-sm text-muted">{item.type}</span>
               </span>
             </button>
@@ -91,7 +91,7 @@ export function DesignGallery({ items }: { items: DesignItem[] }) {
                 <X className="size-4" aria-hidden="true" />
               </button>
               <p className="pr-10 text-sm text-subtle">{active.type}</p>
-              <h3 className="mt-1 pr-10 text-xl font-semibold">{active.title}</h3>
+              <h3 className="mt-1 pr-10 text-xl font-medium">{active.title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{active.description}</p>
               {active.tools?.length ? <p className="mt-4 text-sm text-subtle">Made with {active.tools.join(", ")}</p> : null}
             </div>

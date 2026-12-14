@@ -10,7 +10,7 @@ export function AutomationDemos() {
     <section id="demos" aria-labelledby="demos-heading" className="border-y border-line bg-navy-900/60 py-20 sm:py-28">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <header className="max-w-2xl">
-          <h2 id="demos-heading" className="text-balance text-3xl font-semibold sm:text-[2.6rem] sm:leading-[1.1]">
+          <h2 id="demos-heading" className="text-balance text-3xl font-medium sm:text-[length:var(--text-section)] sm:leading-[1.06]">
             Try the workflows
           </h2>
           <p className="mt-4 text-pretty text-lg leading-relaxed text-muted">
@@ -25,7 +25,7 @@ export function AutomationDemos() {
             return (
               <article key={project.slug} aria-labelledby={`demo-${project.slug}`} className="grid gap-8 lg:grid-cols-2 lg:gap-10">
                 <div>
-                  <h3 id={`demo-${project.slug}`} className="text-2xl font-semibold">
+                  <h3 id={`demo-${project.slug}`} className="text-2xl font-medium">
                     {project.title}
                   </h3>
                   <div className="mt-2 flex flex-col gap-1">
@@ -52,7 +52,7 @@ export function AutomationDemos() {
                     Read the full breakdown
                   </Link>
                 </div>
-                <div className="lg:sticky lg:top-24 lg:self-start">
+                <div className="lg:sticky lg:top-24 lg:self-start" data-demo={project.demo}>
                   <Sim />
                 </div>
               </article>

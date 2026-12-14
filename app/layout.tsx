@@ -1,21 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Wix_Madefor_Display, Wix_Madefor_Text } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { PointerLight } from "@/components/PointerLight";
 import { getSiteUrl, siteConfig, siteMeta } from "@/lib/site-config";
 import "./globals.css";
 
-// Self-hosted variable fonts (no request to Google at build or run time).
-const display = localFont({
-  src: "../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
-  variable: "--font-display-face",
-  weight: "200 800",
+// Dusk's two faces. next/font downloads them at build time and serves them from this site,
+// so visitors make no request to Google.
+const display = Wix_Madefor_Display({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-wix-display",
   display: "swap",
 });
-const body = localFont({
-  src: "../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2",
-  variable: "--font-body",
-  weight: "100 900",
+const body = Wix_Madefor_Text({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-wix-text",
   display: "swap",
 });
 
@@ -42,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#16181b",
+  themeColor: "#14161c",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -60,16 +62,17 @@ const personJsonLd = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body className="min-h-screen overflow-x-hidden">
+      <body className="min-h-screen overflow-x-clip">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-navy-950"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-ink"
         >
           Skip to content
         </a>
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <PointerLight />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </body>
     </html>

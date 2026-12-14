@@ -83,7 +83,7 @@ function scoreLead(raw: Lead): Result {
   return { ok: true, score, tier, reasons, firstName: name.split(/\s+/)[0] };
 }
 
-const tierStyle = { hot: "bg-accent text-navy-950", warm: "bg-accent/15 text-accent-soft", cold: "bg-white/10 text-muted" } as const;
+const tierStyle = { hot: "bg-accent text-accent-ink", warm: "bg-accent/15 text-accent-soft", cold: "bg-fg/10 text-muted" } as const;
 
 export function LeadCaptureSim() {
   const ids = useId();
@@ -111,7 +111,7 @@ export function LeadCaptureSim() {
   return (
     <div className="rounded-2xl border border-line bg-navy-900 p-5 sm:p-6">
       <p className="text-sm text-muted">
-        <span className="font-semibold text-fg">Simulation.</span> Uses the same scoring rules as the workflow. A few
+        <span className="font-medium text-fg">Simulation.</span> Uses the same scoring rules as the workflow. A few
         simple rules stand in for the Gemini agent here. Nothing is saved or sent.
       </p>
 
@@ -152,7 +152,7 @@ export function LeadCaptureSim() {
           </Field>
         </div>
         <div className="sm:col-span-2">
-          <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-navy-950 hover:bg-accent-soft">
+          <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-medium text-accent-ink hover:bg-accent-soft">
             Submit the lead
           </button>
         </div>
@@ -171,13 +171,13 @@ export function LeadCaptureSim() {
           <ol key={runKey} className="space-y-3">
             <Step i={0} kind="logic" title="Scored">
               <div className="mt-3 flex items-baseline justify-between">
-                <span className={`rounded-md px-2 py-0.5 text-sm font-semibold capitalize ${tierStyle[result.tier]}`}>{result.tier}</span>
-                <span className="font-display text-2xl font-semibold">
+                <span className={`rounded-md px-2 py-0.5 text-sm font-medium capitalize ${tierStyle[result.tier]}`}>{result.tier}</span>
+                <span className="font-display text-2xl font-medium">
                   {result.score}
                   <span className="text-base text-muted">/100</span>
                 </span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10" role="img" aria-label={`Lead score ${result.score} out of 100`}>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-fg/10" role="img" aria-label={`Lead score ${result.score} out of 100`}>
                 <div className="h-full rounded-full bg-accent" style={{ width: `${result.score}%` }} />
               </div>
               <ul className="mt-2 text-xs text-subtle">
@@ -237,7 +237,7 @@ function AiAndReview({
               onClick={() => onDecide(value)}
               aria-pressed={decision === value}
               className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${
-                decision === value ? "border-accent bg-accent text-navy-950" : "border-line-strong text-fg hover:border-accent"
+                decision === value ? "border-accent bg-accent text-accent-ink" : "border-line-strong text-fg hover:border-accent"
               }`}
             >
               {label}
@@ -253,7 +253,7 @@ function AiAndReview({
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-field bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-accent focus:outline-none";
 
 function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
@@ -271,7 +271,7 @@ function Step({ i, kind, title, children }: { i: number; kind: "logic" | "app" |
     <li className="sim-step flex gap-3 rounded-xl border border-line bg-panel-800 p-4" style={{ ["--i" as string]: i }}>
       <FlowIcon kind={kind} size="sm" />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold">{title}</p>
+        <p className="font-medium">{title}</p>
         {children}
       </div>
     </li>

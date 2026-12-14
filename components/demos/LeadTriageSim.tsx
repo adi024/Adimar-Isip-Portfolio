@@ -70,9 +70,9 @@ function scoreWithRules(f: Inputs): Triage {
 }
 
 const urgencyStyle: Record<Triage["urgency"], string> = {
-  hot: "bg-accent text-navy-950",
+  hot: "bg-accent text-accent-ink",
   warm: "bg-accent/15 text-accent-soft",
-  cold: "bg-white/10 text-muted",
+  cold: "bg-fg/10 text-muted",
 };
 
 export function LeadTriageSim() {
@@ -98,7 +98,7 @@ export function LeadTriageSim() {
   return (
     <div className="rounded-2xl border border-line bg-navy-900 p-5 sm:p-6">
       <p className="text-sm text-muted">
-        <span className="font-semibold text-fg">Simulation.</span> Uses the same scoring rules as the workflow&apos;s
+        <span className="font-medium text-fg">Simulation.</span> Uses the same scoring rules as the workflow&apos;s
         fallback step. The real workflow asks Gemini first. Nothing is sent anywhere.
       </p>
 
@@ -131,7 +131,7 @@ export function LeadTriageSim() {
           </Field>
         </div>
         <div className="sm:col-span-2">
-          <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-navy-950 hover:bg-accent-soft">
+          <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-medium text-accent-ink hover:bg-accent-soft">
             Score this lead
           </button>
         </div>
@@ -142,15 +142,15 @@ export function LeadTriageSim() {
           <ol key={runKey} className="space-y-3">
             <Step i={0} kind="logic" title="Triage result">
               <div className="mt-3 flex flex-wrap items-center gap-3">
-                <span className={`rounded-md px-2 py-0.5 text-sm font-semibold capitalize ${urgencyStyle[result.urgency]}`}>{result.urgency}</span>
+                <span className={`rounded-md px-2 py-0.5 text-sm font-medium capitalize ${urgencyStyle[result.urgency]}`}>{result.urgency}</span>
                 <span className="text-sm text-muted">Intent: {result.intent.replace(/_/g, " ")}</span>
               </div>
               <div className="mt-3">
                 <div className="flex items-baseline justify-between text-sm">
                   <span className="text-muted">Lead score</span>
-                  <span className="font-display text-2xl font-semibold">{result.score}<span className="text-base text-muted">/100</span></span>
+                  <span className="font-display text-2xl font-medium">{result.score}<span className="text-base text-muted">/100</span></span>
                 </div>
-                <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/10" role="img" aria-label={`Lead score ${result.score} out of 100`}>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-fg/10" role="img" aria-label={`Lead score ${result.score} out of 100`}>
                   <div className="h-full rounded-full bg-accent" style={{ width: `${result.score}%` }} />
                 </div>
                 <ul className="mt-2 text-xs text-subtle">
@@ -170,7 +170,7 @@ export function LeadTriageSim() {
             ) : (
               <Step i={2} kind="app" title="Email to the advisor">
                 <div className="mt-3 rounded-xl border border-line-strong bg-panel-900 p-4 text-sm">
-                  <p className="font-semibold">
+                  <p className="font-medium">
                     [{result.urgency.toUpperCase()} · {result.score}/100] {f.name.trim() || "Visitor"} · {f.property}
                   </p>
                   <p className="mt-3 text-muted">Suggested reply (edit before sending)</p>
@@ -188,7 +188,7 @@ export function LeadTriageSim() {
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line-strong bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-accent focus:outline-none [color-scheme:dark]";
+  "w-full rounded-lg border border-field bg-navy-950 px-3 py-2 text-[0.95rem] text-fg placeholder:text-subtle focus:border-accent focus:outline-none [color-scheme:dark]";
 
 function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
@@ -206,7 +206,7 @@ function Step({ i, kind, title, children }: { i: number; kind: "logic" | "app" |
     <li className="sim-step flex gap-3 rounded-xl border border-line bg-panel-800 p-4" style={{ ["--i" as string]: i }}>
       <FlowIcon kind={kind} size="sm" />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold">{title}</p>
+        <p className="font-medium">{title}</p>
         {children}
       </div>
     </li>

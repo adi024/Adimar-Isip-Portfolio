@@ -52,8 +52,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </nav>
 
       <header className="mt-8 max-w-3xl">
-        <p className="text-subtle">{project.category}</p>
-        <h1 className="mt-2 text-balance text-4xl font-semibold leading-[1.05] sm:text-[3.4rem]">{project.title}</h1>
+        <p className="text-subtle">{project.category.split(" · ").join(", ")}</p>
+        <h1 className="mt-2 text-balance text-4xl font-medium leading-[1.05] sm:text-[3.4rem]">{project.title}</h1>
         <div className="mt-5 flex flex-col gap-1">
           <StatusBadge status={project.status} />
           <p className="text-muted">{project.statusNote}</p>
@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {gallery.length > 0 ? (
         <section aria-labelledby="screenshots" className="mt-14">
-          <h2 id="screenshots" className="text-2xl font-semibold">
+          <h2 id="screenshots" className="text-2xl font-medium">
             Screenshots
           </h2>
           <p className="mt-2 text-muted">Taken from my own setup, not mock-ups.</p>
@@ -92,19 +92,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div className="space-y-12">
           <section aria-labelledby="problem">
-            <h2 id="problem" className="text-2xl font-semibold">
+            <h2 id="problem" className="text-2xl font-medium">
               The problem
             </h2>
             <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">{project.problem}</p>
           </section>
           <section aria-labelledby="how">
-            <h2 id="how" className="text-2xl font-semibold">
+            <h2 id="how" className="text-2xl font-medium">
               {project.kind === "website" ? "How I built it" : "How it works"}
             </h2>
             <ol className="mt-4 space-y-4">
               {project.solution.map((step, i) => (
                 <li key={i} className="grid grid-cols-[1.75rem_1fr] gap-3 leading-relaxed text-muted">
-                  <span className="font-display font-semibold text-fg">{i + 1}.</span>
+                  <span className="font-display font-medium text-fg">{i + 1}.</span>
                   <span>{step}</span>
                 </li>
               ))}
@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="space-y-12">
           {project.flow ? (
             <section aria-labelledby="diagram">
-              <h2 id="diagram" className="text-2xl font-semibold">
+              <h2 id="diagram" className="text-2xl font-medium">
                 Workflow diagram
               </h2>
               <div className="mt-4">
@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </section>
           ) : null}
           <section aria-labelledby="tools">
-            <h2 id="tools" className="text-2xl font-semibold">
+            <h2 id="tools" className="text-2xl font-medium">
               Tools and technologies
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -143,13 +143,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <div className="mt-16 grid gap-12 border-t border-line pt-14 md:grid-cols-2">
         <section aria-labelledby="features">
-          <h2 id="features" className="text-2xl font-semibold">
+          <h2 id="features" className="text-2xl font-medium">
             Key features
           </h2>
           <BulletList items={project.features} dot="bg-accent" />
         </section>
         <section aria-labelledby="benefits">
-          <h2 id="benefits" className="text-2xl font-semibold">
+          <h2 id="benefits" className="text-2xl font-medium">
             What it does for a business
           </h2>
           <BulletList items={project.benefits} dot="bg-fg" />
@@ -158,10 +158,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {Sim ? (
         <section aria-labelledby="try" className="mt-16 border-t border-line pt-14">
-          <h2 id="try" className="text-2xl font-semibold">
+          <h2 id="try" className="text-2xl font-medium">
             Try it with sample data
           </h2>
-          <div className="mt-6 max-w-3xl">
+          <div className="mt-6 max-w-3xl" data-demo={project.demo}>
             <Sim />
           </div>
         </section>
@@ -173,7 +173,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Link>
         <Link href={`/projects/${next.slug}`} className="text-right">
           <span className="block text-sm text-subtle">Next project</span>
-          <span className="font-display text-xl font-semibold text-accent-soft hover:underline hover:underline-offset-4">{next.title}</span>
+          <span className="font-display text-xl font-medium text-accent-soft hover:underline hover:underline-offset-4">{next.title}</span>
         </Link>
       </nav>
     </article>

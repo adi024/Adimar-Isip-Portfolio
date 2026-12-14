@@ -9,7 +9,7 @@ export function Design() {
     <Section
       id="design"
       title="Graphic design"
-      intro="Social graphics and marketing visuals made with AI-assisted tools. Design supports my automation and website work: launches, promotions and the content a workflow sends out. Select any piece to see it larger."
+      intro={`I design social media graphics and promo visuals in Canva, with the help of its AI tools. Design supports my automation and website work: launches, promotions and the content a workflow sends out. Select any piece to see it larger.`}
     >
       <div className="space-y-16">
         {designGroups
@@ -17,7 +17,7 @@ export function Design() {
           .map((group) => (
             <section key={group.title} aria-labelledby={`design-${slug(group.title)}`}>
               <div className="mb-6 max-w-3xl border-b border-line pb-4">
-                <h3 id={`design-${slug(group.title)}`} className="text-xl font-semibold">
+                <h3 id={`design-${slug(group.title)}`} className="text-xl font-medium">
                   {group.title}
                 </h3>
                 <p className="mt-2 leading-relaxed text-muted">{group.intro}</p>

@@ -26,15 +26,9 @@ function WebsiteRow({ site, flip }: { site: Project; flip: boolean }) {
   const live = site.links[0];
   const shot = site.screenshot && hasPublicFile(site.screenshot.src) ? site.screenshot : null;
   return (
-    <article className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
+    <article className="group grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
       <div className={flip ? "lg:order-2" : ""}>
-        <div className="overflow-hidden rounded-xl border border-line-strong bg-panel-900">
-          <div className="flex items-center gap-2 border-b border-line px-4 py-2.5" aria-hidden="true">
-            <span className="size-2.5 rounded-full bg-white/15" />
-            <span className="size-2.5 rounded-full bg-white/15" />
-            <span className="size-2.5 rounded-full bg-white/15" />
-            <span className="ml-3 truncate text-xs text-subtle">{live ? new URL(live.href).host : ""}</span>
-          </div>
+        <figure data-glow className="overflow-hidden rounded-[var(--radius-card)] border border-line-strong bg-panel-900">
           {shot ? (
             <Image
               src={shot.src}
@@ -46,7 +40,7 @@ function WebsiteRow({ site, flip }: { site: Project; flip: boolean }) {
             />
           ) : (
             <div className="canvas-dots flex aspect-[16/10] flex-col justify-end p-6 sm:p-8">
-              <p className="font-display text-2xl font-semibold leading-tight sm:text-3xl">{site.title}</p>
+              <p className="font-display text-2xl font-medium leading-tight sm:text-3xl">{site.title}</p>
               <p className="mt-2 max-w-[44ch] text-sm text-muted">{site.summary}</p>
               {live ? (
                 <a href={live.href} target="_blank" rel="noopener noreferrer" className="mt-5 self-start text-sm font-medium text-accent-soft underline-offset-4 hover:underline">
@@ -55,11 +49,12 @@ function WebsiteRow({ site, flip }: { site: Project; flip: boolean }) {
               ) : null}
             </div>
           )}
-        </div>
+        {live ? <figcaption className="border-t border-line px-4 py-2.5 text-xs text-subtle">{new URL(live.href).host}</figcaption> : null}
+        </figure>
       </div>
       <div>
-        <p className="text-sm text-subtle">{site.category}</p>
-        <h3 className="mt-2 text-2xl font-semibold">{site.title}</h3>
+        <p className="text-sm text-subtle">{site.category.split(" · ").join(", ")}</p>
+        <h3 className="mt-2 text-[length:var(--text-title)] font-medium">{site.title}</h3>
         <div className="mt-2">
           <StatusBadge status={site.status} />
         </div>

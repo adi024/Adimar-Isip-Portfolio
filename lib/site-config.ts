@@ -35,6 +35,13 @@ export const siteConfig = {
     width: 640,
     height: 640,
   } as ProfileImage | null,
+  /** The larger portrait in the About section. The hero avatar keeps profileImage. */
+  aboutImage: {
+    src: "/about-photo.jpg",
+    alt: "Adimar Isip in a dark suit, fastening a shirt cuff",
+    width: 1080,
+    height: 1080,
+  } as ProfileImage | null,
 };
 
 export const siteMeta = {

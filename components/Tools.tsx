@@ -12,10 +12,10 @@ export function Tools() {
       aside={
         <div className="flex gap-5 text-sm text-muted">
           <span className="inline-flex items-center gap-2">
-            <span className="size-2 rounded-full bg-accent" aria-hidden="true" /> Used in my projects
+            <span className="h-3 w-5 rounded border border-accent/75 bg-accent/15" aria-hidden="true" /> Used in my projects
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="size-2 rounded-full border border-subtle" aria-hidden="true" /> Learning
+            <span className="h-3 w-5 rounded border border-dashed border-line-strong" aria-hidden="true" /> Learning
           </span>
         </div>
       }
@@ -23,7 +23,7 @@ export function Tools() {
       <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {toolGroups.map((group) => (
           <div key={group.title}>
-            <h3 className="border-b border-line pb-3 text-lg font-semibold">{group.title}</h3>
+            <h3 className="border-b border-line pb-3 text-lg font-medium">{group.title}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {group.tools.map((tool) => {
                 const used = tool.level === "used";
@@ -32,10 +32,10 @@ export function Tools() {
                     key={tool.name}
                     tabIndex={tool.note ? 0 : undefined}
                     className={`tool-pill relative inline-flex items-center gap-2 rounded-lg border py-1.5 pl-2 pr-3 text-sm ${
-                      used ? "border-line-strong bg-panel-800" : "border-dashed border-line-strong text-muted"
+                      used ? "border-accent/75 bg-accent/15 text-fg" : "border-dashed border-line-strong text-muted"
                     } ${tool.note ? "cursor-help focus-visible:outline-2 focus-visible:outline-accent" : ""}`}
                   >
-                    <ToolIcon icon={tool.icon} slug={tool.slug} muted={!used} />
+                    <ToolIcon icon={tool.icon} slug={tool.slug} muted={!used} accent={used} />
                     <span className={tool.note ? "underline decoration-dotted decoration-subtle underline-offset-4" : undefined}>
                       {tool.name}
                     </span>
