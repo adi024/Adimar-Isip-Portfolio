@@ -10,7 +10,7 @@ const featuredSlugs = ["lead-capture-ai-reply", "ai-email-manager", "brightkey-i
 
 /** Which real screenshot each featured card leads with, and where to crop it. */
 const cover: Record<string, { src: string; position: string }> = {
-  "lead-capture-ai-reply": { src: "/shots/lead-capture-ai-reply/n8n-canvas.jpg", position: "object-[20%_45%]" },
+  "lead-capture-ai-reply": { src: "/shots/lead-capture-ai-reply/n8n-canvas-sheet-log.jpg", position: "object-[20%_45%]" },
   "ai-email-manager": { src: "/shots/ai-email-manager/gmail-labels.jpg", position: "object-top" },
   "brightkey-inquiry-automation": { src: "/shots/brightkey-inquiry-automation/advisor-email.jpg", position: "object-left-top" },
 };

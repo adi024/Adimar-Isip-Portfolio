@@ -186,8 +186,8 @@ export function LeadCaptureSim() {
                 ))}
               </ul>
             </Step>
-            <Step i={1} kind="app" title="Saved to the CRM table">
-              <p className="mt-1 text-sm text-muted">Stage: new. Reply status: awaiting review.</p>
+            <Step i={1} kind="app" title="Saved to the CRM table and the Google Sheet">
+              <p className="mt-1 text-sm text-muted">Stage: new. Sheet status: Awaiting review.</p>
             </Step>
             <AiAndReview key={runKey} lead={lead} result={result} decision={decision} onDecide={setDecision} />
           </ol>
@@ -211,9 +211,9 @@ function AiAndReview({
   const { strategy, reason } = pickStrategy(lead, result.tier);
   const draft = draftFor(strategy, result.firstName, lead.service);
   const outcome = {
-    send: "Sent through Gmail. The lead is marked contacted.",
+    send: "Sent through Gmail. The lead is marked contacted and the sheet says Replied.",
     rewrite: "In the real workflow, Gemini rewrites the draft from your instruction and sends version 2 back to Telegram. That step needs the AI, so it is not simulated here.",
-    reject: "Nothing was sent. The lead is marked closed.",
+    reject: "Nothing was sent. The lead is marked closed and the sheet says Rejected.",
   } as const;
   return (
     <>

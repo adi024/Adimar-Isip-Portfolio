@@ -99,11 +99,11 @@ export const projects: Project[] = [
     kind: "automation",
     status: "live",
     statusNote:
-      "Switched on and connected to this site's contact form. Tested on 29 Nov 2026 through the form itself: the inquiry was scored and saved, Gemini drafted the reply, I approved it on Telegram and Gmail delivered it. The rewrite, reject, no-decision and AI-failure paths were tested too.",
+      "Switched on and connected to this site's contact form. Tested on 29 Nov 2026 through the form itself: the inquiry was scored and saved, Gemini drafted the reply, I approved it on Telegram and Gmail delivered it. The rewrite, reject, no-decision and AI-failure paths were tested too. On 14 Dec 2026 I added a monthly Google Sheet log and tested it the same day.",
     summary:
       "Scores each website lead, has an AI agent choose how to reply and write the email, then waits for my approval on Telegram before anything is sent.",
     overview:
-      "A workflow for the first minutes after someone fills in a contact form. It checks the request is genuine, scores and stores the lead, and asks a Gemini agent to decide on a reply strategy and write the email. The draft comes to my phone on Telegram, where I can edit and send it, ask the AI to rewrite it, or reject it.",
+      "A workflow for the first minutes after someone fills in a contact form. It checks the request is genuine, scores the lead, stores it in a CRM table and a monthly Google Sheet, and asks a Gemini agent to decide on a reply strategy and write the email. The draft comes to my phone on Telegram, where I can edit and send it, ask the AI to rewrite it, or reject it.",
     problem:
       "Small businesses lose leads when nobody replies quickly. Writing a thoughtful first reply takes time, but letting an AI email strangers on its own is risky.",
     solution: [
@@ -111,8 +111,9 @@ export const projects: Project[] = [
       "The lead is cleaned up (trimmed, email lowercased, lengths capped) and checked for a name and a valid email. Bad submissions get a 422 and are never stored.",
       "A transparent rule set scores the lead from 0 to 100 from budget, timeline, company name, message detail and service. The lead is saved to an n8n data table that works like a simple CRM, and the website gets its confirmation straight away.",
       "A Gemini agent reads the inquiry and picks a strategy: propose a call, ask questions first, or flag it as not a fit (spam, sales pitches, tests). It writes the reply and one sentence explaining its choice. It is told never to quote prices or dates and to ignore instructions hidden in the visitor's message. If the AI fails, a template reply is used instead.",
+      "The lead also gets a row in a Google Sheet, on a tab for the current month. The workflow creates that tab, with its headers, when the month's first lead arrives. Each row starts as Awaiting review, so anyone can see every lead and where it stands without opening n8n.",
       "The draft and the AI's reasoning arrive on Telegram. A Review button opens a form with the reply already filled in: I can edit it and send, ask the AI to rewrite it from a short instruction (the new version comes back for review), or reject it.",
-      "Only Send emails the visitor, through Gmail. The lead row records the AI's strategy and whether the reply was sent, rejected or left without a decision. If any step errors, the workflow emails me.",
+      "Only Send emails the visitor, through Gmail. The lead row records the AI's strategy and whether the reply was sent, rejected or left without a decision, and the sheet's Status updates itself to Replied, Send failed, Rejected or No decision. After a reply, I mark the row Call booked, Won or Lost from a dropdown. If any step errors, the workflow emails me.",
     ],
     flow: [
       [{ kind: "trigger", label: "Form submitted", detail: "Webhook with shared secret" }],
@@ -123,39 +124,42 @@ export const projects: Project[] = [
       [{ kind: "logic", label: "Score 0 to 100", detail: "Budget, timeline, details" }],
       [{ kind: "app", label: "Save to CRM table", detail: "Upsert by email" }],
       [{ kind: "ai", label: "AI agent drafts reply", detail: "Picks a strategy, writes the email" }],
+      [{ kind: "app", label: "Log in Google Sheet", detail: "Monthly tab, status updates itself" }],
       [{ kind: "human", label: "Review on Telegram", detail: "Edit, rewrite or reject" }],
       [
-        { kind: "app", label: "Send via Gmail", detail: "Lead marked contacted", branch: "Send" },
+        { kind: "app", label: "Send via Gmail", detail: "Sheet marked Replied", branch: "Send" },
         { kind: "ai", label: "Rewrite with AI", detail: "Back to review", branch: "Rewrite" },
         { kind: "output", label: "Close lead", detail: "Nothing sent", branch: "Reject" },
       ],
     ],
-    flowCaption: "Nothing reaches the visitor until I choose Send. Rewrites go back to step 6, and if I make no decision within 3 days, nothing is sent.",
+    flowCaption: "Nothing reaches the visitor until I choose Send. Rewrites go back to step 7, and if I make no decision within 3 days, nothing is sent.",
     trigger: "A visitor submits the contact form.",
-    output: "A scored lead in the CRM table and an AI-written reply that is only sent after my approval.",
-    tools: ["n8n (self-hosted)", "Webhook", "n8n Data Tables", "AI Agent", "Google Gemini", "Telegram", "Gmail"],
+    output: "A scored lead in the CRM table and the month's Google Sheet, and an AI-written reply that is only sent after my approval.",
+    tools: ["n8n (self-hosted)", "Webhook", "n8n Data Tables", "Google Sheets", "AI Agent", "Google Gemini", "Telegram", "Gmail"],
     features: [
       "Shared-secret check and input validation before anything is stored",
       "Transparent 0 to 100 lead score with hot, warm and cold tiers",
       "AI agent that chooses a reply strategy and explains why",
       "Human approval on Telegram: send with edits, rewrite with AI, or reject",
+      "A monthly Google Sheet log whose status updates itself after every decision",
       "Template fallback and a failure alert email, so a lead is never lost",
     ],
     benefits: [
       "Every lead gets a considered reply within minutes, from my phone",
       "Spam and off-topic inquiries are flagged before I spend time on them",
+      "Every lead and where it stands is in one Google Sheet, easy to check or share",
       "The AI saves writing time, but a person approves every email",
     ],
     links: [{ label: "Try it with the contact form", href: "/#contact" }],
     linksNote: "This sends a real message to me. You'll get a reply once I've reviewed the AI's draft.",
     gallery: [
       {
-        src: "/shots/lead-capture-ai-reply/n8n-canvas.jpg",
-        alt: "The Portfolio Leads: AI Reply with Approval workflow in the n8n editor: webhook and validation, score and save, the Gemini reply agent, Telegram review, and send, rewrite, reject and expiry branches.",
-        width: 980,
-        height: 566,
+        src: "/shots/lead-capture-ai-reply/n8n-canvas-sheet-log.jpg",
+        alt: "The Portfolio Leads: AI Reply with Approval workflow in the n8n editor with every node shown: webhook and validation, Score and save, the Gemini reply agent, Log to Google Sheet, Telegram review, and the send, rewrite, reject and expiry branches with their sheet status updates, plus the failure alert.",
+        width: 2400,
+        height: 1318,
         caption:
-          "The full workflow in my n8n editor: intake and checks, scoring and saving, the Gemini reply agent, the Telegram review loop with AI rewrites, and the send, reject and no-decision branches, plus the failure alert.",
+          "The full workflow in my n8n editor, updated on 14 Dec 2026 with the Google Sheet log: intake and checks, scoring and saving, the Gemini reply agent, the monthly sheet log, the Telegram review loop with AI rewrites, and the send, reject and no-decision branches that update the sheet's status, plus the failure alert.",
       },
       {
         src: "/shots/lead-capture-ai-reply/telegram-review-demo-poster.jpg",
