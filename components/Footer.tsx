@@ -45,6 +45,9 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-subtle sm:px-8 md:flex-row md:justify-between">
           <p>&copy; <CurrentYear fallback={new Date().getFullYear()} /> {siteConfig.name}. Built with Next.js using AI-assisted coding, deployed on Vercel.</p>
+          <Link href="/privacy" className="hover:text-fg">
+            Privacy policy
+          </Link>
         </div>
       </div>
     </footer>
