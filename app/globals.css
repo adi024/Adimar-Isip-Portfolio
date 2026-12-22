@@ -60,6 +60,12 @@
       scroll-behavior: smooth;
     }
   }
+  /* Room for the "Hire me" bar, so a field or link reached by keyboard is never under it. */
+  @media (max-width: 63.99rem) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
+  }
   body {
     line-height: 1.6;
     text-rendering: optimizeLegibility;
@@ -102,11 +108,59 @@
   color: var(--color-well-ink);
 }
 
+/* The page moves through the day: light canvas, indigo, night, back to the canvas for the demos,
+   night, bone for the posters, plum for About, night, bone for the note at the end. */
+.tone-indigo {
+  --color-navy-950: oklch(27% 0.075 274);
+  --color-navy-900: oklch(30% 0.08 274);
+  --color-panel-900: oklch(31% 0.08 274);
+  --color-panel-800: oklch(34% 0.085 274);
+  --color-line: oklch(40% 0.08 274);
+  --color-line-strong: oklch(48% 0.085 274);
+  --color-muted: oklch(86% 0.025 274);
+  --color-subtle: oklch(77% 0.045 274);
+  background: var(--color-navy-950);
+}
+.tone-plum {
+  --color-navy-950: oklch(25% 0.055 335);
+  --color-navy-900: oklch(28% 0.06 335);
+  --color-panel-900: oklch(29% 0.06 335);
+  --color-panel-800: oklch(32% 0.062 335);
+  --color-line: oklch(38% 0.06 335);
+  --color-line-strong: oklch(46% 0.065 335);
+  --color-muted: oklch(86% 0.018 335);
+  --color-subtle: oklch(76% 0.035 335);
+  background: var(--color-navy-950);
+}
+/* The demos run on the hero's light n8n canvas, on white cards. */
+.day-canvas {
+  --color-navy-950: var(--color-card);
+  --color-navy-900: var(--color-card);
+  --color-navy-800: var(--color-canvas-day);
+  --color-accent-2: oklch(51% 0.13 50);
+  background-color: var(--color-canvas-day);
+  background-image: radial-gradient(color-mix(in oklab, var(--color-well-ink) 14%, transparent) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+.day-canvas .canvas-dots {
+  background-image: none;
+}
+/* The ask is the one solid block of colour on the dark pages. */
+.hire-panel {
+  --color-muted: oklch(90% 0.025 274);
+  --color-line-strong: oklch(62% 0.11 274);
+  background: var(--color-accent-deep);
+}
+.poster {
+  box-shadow: var(--shadow-card-day);
+}
+
 /* Smoked glass on dark surfaces; on a light surface the same panel is a white card. */
 .glass {
   background: var(--glass);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  /* -webkit- first: with the standard property first, the build keeps only the -webkit- one and Chrome and Edge lose the blur. */
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
   box-shadow: var(--glass-hi), var(--shadow-card);
 }
 
@@ -128,8 +182,8 @@
 }
 .well .glass {
   background: var(--color-card);
-  backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   box-shadow: inset 0 0 0 1px var(--color-line), var(--shadow-card-day);
 }
 .hero-flow {
@@ -338,9 +392,167 @@
 
 /* Workflow nodes light up as the pointer comes near (--near runs 0 to 1). */
 [data-node] {
-  border-color: color-mix(in oklab, var(--color-accent) calc(var(--near, 0) * 85%), var(--color-line-strong));
-  transition: border-color var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out);
+  border-color: color-mix(
+    in oklab,
+    var(--run-hue, var(--color-accent)) calc(max(var(--near, 0), var(--run, 0)) * 85%),
+    var(--color-line-strong)
+  );
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-long) var(--ease-out),
+    translate var(--dur-short) var(--ease-out);
   translate: 0 calc(var(--near, 0) * -2px);
+}
+
+/* ---------- The run: steps light up in order as the visitor scrolls (set by ScrollRun.tsx) ---------- */
+
+[data-step] {
+  --run-hue: var(--color-accent);
+}
+/* The step a person owns waits in apricot, as it does in the hero. */
+[data-step="human"] {
+  --run-hue: var(--color-accent-2);
+}
+/* Only the path the run takes lights up; the other branches stay quiet. */
+[data-step][data-state="lit"] [data-path],
+[data-step][data-state="lit"][data-path] {
+  --run: 0.55;
+}
+[data-step][data-state="on"] [data-path],
+[data-step][data-state="on"][data-path] {
+  --run: 1;
+  background-color: color-mix(in oklab, var(--run-hue) 13%, var(--color-panel-800));
+}
+.run-mark {
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+[data-state] .run-mark {
+  border-color: var(--run-hue);
+  color: var(--run-hue);
+}
+[data-state="on"] .run-mark {
+  background-color: var(--run-hue);
+  color: var(--color-accent-ink);
+}
+.run-wire {
+  background-color: var(--run-hue);
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform var(--run-pace, 380ms) var(--ease-in-out);
+}
+[data-sent] .run-wire {
+  transform: scaleY(1);
+}
+
+/* ---------- Entrances: each kind plays every time the visitor scrolls down to it (set by ScrollReveal.tsx) ---------- */
+
+@keyframes in-rise {
+  from { opacity: 0; transform: translateY(28px); }
+}
+@keyframes in-frame {
+  from { clip-path: inset(9% 7% round 1.25rem); }
+  to { clip-path: inset(0 round var(--radius-inner)); }
+}
+@keyframes in-image {
+  from { transform: scale(1.07); }
+}
+@keyframes in-draw {
+  from { transform: scaleX(0); }
+}
+@keyframes in-item {
+  from { opacity: 0; transform: translateX(-14px); }
+}
+@keyframes in-screen {
+  from { opacity: 0; transform: perspective(1200px) translateY(48px) rotateX(16deg) rotateY(var(--turn, 0deg)) scale(0.93); }
+}
+@keyframes in-deal {
+  from { opacity: 0; transform: translateY(72px) rotate(var(--tilt, -5deg)) scale(0.96); }
+}
+@keyframes in-photo {
+  from { opacity: 0.15; transform: translateX(-28px); }
+}
+@keyframes in-switch {
+  0% { opacity: 0; transform: scale(0.82); }
+  60% { opacity: 1; transform: scale(1.03); }
+}
+
+/* A service's rule and its list are wires: the rule draws across, then each item connects. */
+.wire-top {
+  position: relative;
+}
+.wire-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-line-strong);
+  transform-origin: left center;
+}
+.wire-item {
+  border-left: 1px solid color-mix(in oklab, var(--color-accent) 60%, transparent);
+}
+.site-stage[data-side="left"] { --turn: 13deg; }
+.site-stage[data-side="right"] { --turn: -13deg; }
+[data-reveal="deal"]:nth-child(3n + 2) { --tilt: 4deg; }
+[data-reveal="deal"]:nth-child(3n) { --tilt: 7deg; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Waiting below the screen */
+  [data-seen="no"]:is([data-reveal="rise"], [data-reveal="screen"], [data-reveal="deal"]),
+  [data-seen="no"][data-reveal="lines"] > *,
+  [data-seen="no"][data-reveal="switch"] > *,
+  [data-seen="no"] .wire-item {
+    opacity: 0;
+  }
+  [data-seen="no"][data-reveal="photo"] {
+    opacity: 0.15;
+  }
+  [data-seen="no"].wire-top::before {
+    transform: scaleX(0);
+  }
+  [data-seen="no"][data-reveal="frame"] {
+    clip-path: inset(9% 7% round 1.25rem);
+  }
+  /* Reached */
+  [data-seen="yes"][data-reveal="rise"] {
+    animation: in-rise 0.7s var(--ease-out) calc(var(--i, 0) * 90ms) backwards;
+  }
+  [data-seen="yes"][data-reveal="frame"] {
+    animation: in-frame 0.8s var(--ease-out);
+  }
+  [data-seen="yes"][data-reveal="frame"] img {
+    animation: in-image 0.8s var(--ease-out);
+  }
+  [data-seen="yes"].wire-top::before {
+    animation: in-draw 0.9s var(--ease-in-out) backwards;
+  }
+  [data-seen="yes"] .wire-item {
+    animation: in-item 0.5s var(--ease-out) calc(250ms + var(--i, 0) * 70ms) backwards;
+  }
+  [data-seen="yes"][data-reveal="screen"] {
+    animation: in-screen 1s var(--ease-out) backwards;
+  }
+  [data-seen="yes"][data-reveal="deal"] {
+    animation: in-deal 0.8s var(--ease-out) backwards;
+  }
+  [data-seen="yes"][data-reveal="photo"] {
+    animation: in-photo 1.3s var(--ease-out) backwards;
+  }
+  [data-seen="yes"][data-reveal="lines"] > * {
+    animation: in-rise 0.6s var(--ease-out) backwards;
+  }
+  [data-seen="yes"][data-reveal="lines"] > :nth-child(2) { animation-delay: 80ms; }
+  [data-seen="yes"][data-reveal="lines"] > :nth-child(3) { animation-delay: 160ms; }
+  [data-seen="yes"][data-reveal="lines"] > :nth-child(4) { animation-delay: 240ms; }
+  [data-seen="yes"][data-reveal="lines"] > :nth-child(n + 5) { animation-delay: 320ms; }
+  [data-seen="yes"][data-reveal="switch"] > * {
+    animation: in-switch 0.45s var(--ease-out) calc(var(--i, 0) * 65ms) backwards;
+  }
+  /* Side by side on wide screens, posters are dealt one after another; stacked on a phone they don't wait. */
+  @media (min-width: 40rem) {
+    [data-seen="yes"][data-reveal="deal"] {
+      animation-delay: calc(var(--i, 0) * 110ms);
+    }
+  }
 }
 
 .wire-fill {
@@ -434,8 +646,8 @@ a:active {
 /* The nav once it leaves the photograph: a darker glass, so the page shows through without a second pane. */
 .glass-bar {
   background: color-mix(in oklab, var(--color-paper) 78%, transparent);
-  backdrop-filter: blur(16px) saturate(1.2);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
 }
 
 /* About portrait: no frame. The photo dims to sit in the dark section and dissolves on every side,

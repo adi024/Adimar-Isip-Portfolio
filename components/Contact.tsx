@@ -14,7 +14,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-heading" className="well py-20 sm:py-28 lg:py-32">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
         <div>
-          <h2 id="contact-heading" className="text-balance text-[length:var(--text-section)] leading-[1.06]">
+          <h2 id="contact-heading" data-reveal="rise" className="text-balance text-[length:var(--text-section)] leading-[1.06]">
             Let&apos;s work together
           </h2>
           <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">
@@ -23,7 +23,7 @@ export function Contact() {
           </p>
           <p className="mt-4 text-muted">{siteConfig.availability}</p>
           {siteConfig.location ? <p className="mt-1 text-muted">{siteConfig.location}</p> : null}
-          <ul className="mt-8 space-y-3">
+          <ul data-reveal="lines" className="mt-8 space-y-3">
             {links.map((l) => (
               <li key={l.sub}>
                 <a
@@ -44,7 +44,7 @@ export function Contact() {
             ))}
           </ul>
         </div>
-        <div className="relative">
+        <div className="relative" data-reveal="rise">
           <ContactForm />
         </div>
       </div>

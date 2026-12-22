@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { budgets, projectTypes, timelines, validateContact, type ContactErrors } from "@/lib/contact";
+import { budgets, projectTypes, timelines, validateContact, type ContactErrors, type ProjectType } from "@/lib/contact";
 import { siteConfig } from "@/lib/site-config";
 
 type State =
@@ -20,6 +20,9 @@ export function ContactForm() {
 
   useEffect(() => {
     startedAt.current = Date.now();
+    // Project pages link here with the matching project type, so it is already chosen.
+    const type = new URLSearchParams(window.location.search).get("type");
+    if (projectTypes.includes(type as ProjectType)) setValues((v) => (v.projectType ? v : { ...v, projectType: type! }));
   }, []);
 
   useEffect(() => {

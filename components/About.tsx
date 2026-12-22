@@ -22,19 +22,20 @@ const strengths = [
 export function About() {
   const photo = siteConfig.aboutImage;
   return (
-    <section id="about" aria-labelledby="about-heading" className="border-y border-line bg-navy-900 py-20 sm:py-28 lg:py-32">
+    <section id="about" aria-labelledby="about-heading" className="tone-plum border-y border-line py-20 sm:py-28 lg:py-32">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0">
         {/* On phones the heading comes first and the photo rises under it, so the title sits over the head.
             On desktop it is placed beside the photo, at the top of the text column. */}
         <h2
           id="about-heading"
+          data-reveal="rise"
           className="relative z-10 text-balance text-[length:var(--text-section)] leading-[1.06] lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:pt-10"
         >
           From operations to automation
         </h2>
         {photo ? (
           <figure className="-mt-12 sm:-mt-16 lg:col-span-8 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
-            <div className="about-photo">
+            <div className="about-photo" data-reveal="photo">
               <Image
                 src={photo.src}
                 alt={photo.alt}
@@ -58,7 +59,7 @@ export function About() {
               <span className="block text-sm text-muted">{siteConfig.availability}</span>
             </p>
           ) : null}
-          <div className="mt-6 max-w-[62ch] space-y-5 text-lg leading-relaxed text-muted">
+          <div data-reveal="lines" className="mt-6 max-w-[62ch] space-y-5 text-lg leading-relaxed text-muted">
             <p>
               My background is in customer support and aviation-related operations. That work built the habits I bring
               to automation: clear communication, careful problem-solving, attention to detail, and thinking about work
@@ -75,7 +76,7 @@ export function About() {
             </p>
           </div>
 
-          <dl className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-3 sm:gap-6">
+          <dl data-reveal="lines" className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-3 sm:gap-6">
             {strengths.map((s) => (
               <div key={s.term}>
                 <dt className="font-display text-lg font-medium leading-snug">{s.term}</dt>

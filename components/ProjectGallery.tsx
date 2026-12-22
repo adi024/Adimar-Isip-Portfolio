@@ -147,6 +147,7 @@ function Tile({ shot, tall, onOpen }: { shot: GalleryShot; tall: boolean; onOpen
     <figure className="flex flex-col" style={shot.maxWidth ? { maxWidth: shot.maxWidth } : undefined}>
       <button
         type="button"
+        data-reveal="frame"
         onClick={() => onOpen(shot)}
         aria-label={`${shot.video ? "Play recording" : "View full screenshot"}: ${shot.caption}`}
         className={`group relative block w-full overflow-hidden rounded-xl border border-line-strong bg-panel-900 text-left transition-colors hover:border-accent ${

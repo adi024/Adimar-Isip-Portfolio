@@ -3,6 +3,7 @@ import { Wix_Madefor_Display, Wix_Madefor_Text } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { PointerLight } from "@/components/PointerLight";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { getSiteUrl, siteConfig, siteMeta } from "@/lib/site-config";
 import "./globals.css";
 
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <PointerLight />
+        <ScrollReveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </body>
     </html>

@@ -27,7 +27,7 @@ function WebsiteRow({ site, flip }: { site: Project; flip: boolean }) {
   const shot = site.screenshot && hasPublicFile(site.screenshot.src) ? site.screenshot : null;
   return (
     <article className="group grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
-      <div className={flip ? "lg:order-2" : ""}>
+      <div className={`site-stage ${flip ? "lg:order-2" : ""}`} data-reveal="screen" data-side={flip ? "right" : "left"}>
         <figure data-glow className="overflow-hidden rounded-[var(--radius-card)] border border-line-strong bg-panel-900">
           {shot ? (
             <Image
@@ -52,7 +52,7 @@ function WebsiteRow({ site, flip }: { site: Project; flip: boolean }) {
         {live ? <figcaption className="border-t border-line px-4 py-2.5 text-xs text-subtle">{new URL(live.href).host}</figcaption> : null}
         </figure>
       </div>
-      <div>
+      <div data-reveal="lines">
         <p className="text-sm text-subtle">{site.category.split(" · ").join(", ")}</p>
         <h3 className="mt-2 text-[length:var(--text-title)] font-medium">{site.title}</h3>
         <div className="mt-2">

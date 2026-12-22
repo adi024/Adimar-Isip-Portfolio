@@ -3,13 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FlowDiagram } from "@/components/FlowDiagram";
+import { HireBar } from "@/components/HireBar";
+import { HirePrompt } from "@/components/HirePrompt";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ToolIcon } from "@/components/ToolIcon";
 import { demoComponents } from "@/components/demos";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { getProject, projects } from "@/data/projects";
+import { getProject, projects, type Project } from "@/data/projects";
 import { findTool } from "@/data/tools";
+import { contactHref, type ProjectType } from "@/lib/contact";
 import { hasPublicFile } from "@/lib/public-file";
 
 export const dynamicParams = false;
@@ -40,6 +43,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const shot = project.screenshot && hasPublicFile(project.screenshot.src) ? project.screenshot : null;
   const gallery = (project.gallery ?? []).filter((s) => hasPublicFile(s.src));
   const Sim = project.demo ? demoComponents[project.demo] : null;
+  const hireHref = contactHref(projectTypeOf(project));
 
   return (
     <article className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pt-14">
@@ -167,7 +171,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
       ) : null}
 
-      <nav aria-label="More projects" className="mt-20 flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+      <HirePrompt
+        className="mt-20"
+        title={project.kind === "website" ? "Want a website like this?" : "Want this for your business?"}
+        text={
+          project.kind === "website"
+            ? "Tell me what the site needs to do. I'll reply with a few questions and a suggested approach."
+            : "Tell me how you handle this today. I'll reply with a few questions and a suggested approach."
+        }
+        action="Tell me about it"
+        href={hireHref}
+      />
+
+      <nav aria-label="More projects" className="mt-14 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Link href="/#projects" className="text-muted hover:text-fg">
           Back to all projects
         </Link>
@@ -176,8 +192,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <span className="font-display text-xl font-medium text-accent-soft hover:underline hover:underline-offset-4">{next.title}</span>
         </Link>
       </nav>
+      <HireBar href={hireHref} endId="hire" />
     </article>
   );
+}
+
+/** The contact form's project type that fits this project, so the form opens with it chosen. */
+function projectTypeOf(project: Project): ProjectType {
+  if (project.kind === "website") return "Website development";
+  return /\bAI\b/.test(project.category) ? "AI-powered workflow" : "Workflow automation (n8n)";
 }
 
 function BulletList({ items, dot }: { items: string[]; dot: string }) {

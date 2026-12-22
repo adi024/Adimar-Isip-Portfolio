@@ -8,6 +8,7 @@ export function Design() {
   return (
     <Section
       id="design"
+      className="well"
       title="Graphic design"
       intro={`I design social media graphics and promo visuals in Canva, with the help of its AI tools. Design supports my automation and website work: launches, promotions and the content a workflow sends out. Select any piece to see it larger.`}
     >
@@ -16,7 +17,7 @@ export function Design() {
           .filter((group) => group.items.length > 0)
           .map((group) => (
             <section key={group.title} aria-labelledby={`design-${slug(group.title)}`}>
-              <div className="mb-6 max-w-3xl border-b border-line pb-4">
+              <div data-reveal="rise" className="mb-6 max-w-3xl border-b border-line pb-4">
                 <h3 id={`design-${slug(group.title)}`} className="text-xl font-medium">
                   {group.title}
                 </h3>

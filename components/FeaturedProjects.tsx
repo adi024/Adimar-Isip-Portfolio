@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FlowIcon } from "@/components/FlowIcon";
+import { ScrollRun } from "@/components/ScrollRun";
+import { HirePrompt } from "@/components/HirePrompt";
 import { Section } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { nextBuilds, projects, type GalleryShot, type Project } from "@/data/projects";
@@ -35,12 +37,12 @@ export function FeaturedProjects() {
     >
       <div className="grid gap-5 lg:grid-cols-12">
         <LeadCard project={lead} />
-        {rest.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
+        {rest.map((p, i) => (
+          <ProjectCard key={p.slug} project={p} index={i} />
         ))}
 
         {more.length > 0 ? (
-          <div className="lg:col-span-4 lg:pl-3">
+          <div data-reveal="rise" style={{ ["--i" as string]: 2 }} className="lg:col-span-4 lg:pl-3">
             <h3 className="text-[length:var(--text-title)] font-medium">More projects</h3>
             <p className="mt-1 text-sm text-muted">Smaller builds, each with its own page.</p>
             <ul className="mt-5 divide-y divide-line border-y border-line">
@@ -59,6 +61,15 @@ export function FeaturedProjects() {
           </div>
         ) : null}
 
+        <HirePrompt
+          heading="h3"
+          className="mt-5 lg:col-span-12"
+          title="Got a task like one of these?"
+          text="Tell me what your team repeats every week. I'll reply with a few questions and a suggested approach."
+          action="Tell me about it"
+          href="/#contact"
+        />
+
         <div className="mt-10 border-t border-dashed border-line-strong pt-10 lg:col-span-12">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
@@ -66,8 +77,8 @@ export function FeaturedProjects() {
               <p className="mt-1 text-sm text-muted">Ideas I plan to build next. None of these exist yet.</p>
             </div>
             <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:col-span-8">
-              {nextBuilds.map((idea) => (
-                <li key={idea.title} className={idea.points ? "sm:col-span-2" : undefined}>
+              {nextBuilds.map((idea, i) => (
+                <li key={idea.title} data-reveal="rise" style={{ ["--i" as string]: i % 2 }} className={idea.points ? "sm:col-span-2" : undefined}>
                   <p className="font-medium">{idea.title}</p>
                   <p className="mt-1 max-w-[70ch] text-sm text-muted">{idea.detail}</p>
                   {idea.points ? (
@@ -122,7 +133,7 @@ function LeadCard({ project }: { project: Project }) {
 
       <div className="relative flex flex-col gap-5 border-t border-line p-4 sm:p-6 lg:col-span-7 lg:border-l lg:border-t-0">
         {shot ? (
-          <figure className="overflow-hidden rounded-[var(--radius-inner)] border border-line-strong">
+          <figure data-reveal="frame" className="overflow-hidden rounded-[var(--radius-inner)] border border-line-strong">
             <Image
               src={shot.src}
               alt={shot.alt}
@@ -134,18 +145,20 @@ function LeadCard({ project }: { project: Project }) {
           </figure>
         ) : null}
         {steps.length > 0 ? (
-          <ol data-proximity className="relative z-[3] flex flex-wrap items-center gap-2" aria-label="Main workflow steps">
+          <ScrollRun pace={220} data-proximity className="relative z-[3] flex flex-wrap items-center gap-2" aria-label="Main workflow steps">
             {steps.map((node) => (
               <li
                 key={node.label}
                 data-node
+                data-path
+                data-step={node.kind}
                 className="inline-flex items-center gap-2 rounded-full border bg-panel-800 py-1 pl-1 pr-3 text-sm"
               >
                 <FlowIcon kind={node.kind} size="sm" />
                 {node.label}
               </li>
             ))}
-          </ol>
+          </ScrollRun>
         ) : null}
         <p className="text-sm text-subtle">{project.tools.join(", ")}</p>
       </div>
@@ -153,11 +166,13 @@ function LeadCard({ project }: { project: Project }) {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const shot = coverShot(project);
   return (
     <article
       data-glow
+      data-reveal="rise"
+      style={{ ["--i" as string]: index }}
       className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-navy-900 lg:col-span-4"
     >
       {shot ? (

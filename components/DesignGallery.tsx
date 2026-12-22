@@ -18,9 +18,9 @@ export function DesignGallery({ items }: { items: DesignItem[] }) {
   return (
     <>
       <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
-        {items.map((item) =>
+        {items.map((item, i) =>
           item.comingSoon || !item.src ? (
-            <li key={item.title} className="mb-5 break-inside-avoid">
+            <li key={item.title} data-reveal="deal" style={{ ["--i" as string]: i % 3 }} className="mb-5 break-inside-avoid">
               <div className="overflow-hidden rounded-xl border border-dashed border-line-strong">
                 <div
                   className="canvas-dots grid place-items-center p-6 text-center"
@@ -38,11 +38,11 @@ export function DesignGallery({ items }: { items: DesignItem[] }) {
               </div>
             </li>
           ) : (
-          <li key={item.src} className="mb-5 break-inside-avoid">
+          <li key={item.src} data-reveal="deal" style={{ ["--i" as string]: i % 3 }} className="mb-5 break-inside-avoid">
             <button
               type="button"
               onClick={() => open(item)}
-              className="group block w-full overflow-hidden rounded-xl border border-line text-left transition-colors hover:border-line-strong"
+              className="poster group block w-full overflow-hidden rounded-xl border border-line bg-panel-900 text-left transition-colors hover:border-line-strong"
             >
               <Image
                 src={item.src}

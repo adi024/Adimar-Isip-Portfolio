@@ -24,12 +24,13 @@ export function Tools() {
         {toolGroups.map((group) => (
           <div key={group.title}>
             <h3 className="border-b border-line pb-3 text-lg font-medium">{group.title}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {group.tools.map((tool) => {
+            <ul data-reveal="switch" className="mt-4 flex flex-wrap gap-2">
+              {group.tools.map((tool, i) => {
                 const used = tool.level === "used";
                 return (
                   <li
                     key={tool.name}
+                    style={{ ["--i" as string]: i }}
                     tabIndex={tool.note ? 0 : undefined}
                     className={`tool-pill relative inline-flex items-center gap-2 rounded-lg border py-1.5 pl-2 pr-3 text-sm ${
                       used ? "border-accent/75 bg-accent/15 text-fg" : "border-dashed border-line-strong text-muted"

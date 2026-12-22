@@ -7,14 +7,15 @@ export function Services() {
   return (
     <Section
       id="services"
+      className="tone-indigo"
       title="What I can do for your business"
       intro="Automation is my main focus. Websites and design support it, so your site, your visuals and your follow-up process work together."
     >
-      <ul className="divide-y divide-line border-y border-line">
+      <ul className="border-b border-line">
         {services.map((service, index) => {
           const proof = service.proof.map(getProject).filter((p) => p !== undefined);
           return (
-            <li key={service.id} className="grid gap-6 py-10 md:grid-cols-[3rem_1.15fr_1fr] md:gap-10">
+            <li key={service.id} data-reveal="wire" className="wire-top grid gap-6 py-10 md:grid-cols-[3rem_1.15fr_1fr] md:gap-10">
               <span className="num font-display text-lg text-subtle" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <div>
                 <h3
@@ -41,8 +42,8 @@ export function Services() {
                 ) : null}
               </div>
               <ul className="space-y-2.5 self-center">
-                {service.includes.map((item) => (
-                  <li key={item} className="border-l border-accent/50 pl-3 leading-snug">
+                {service.includes.map((item, i) => (
+                  <li key={item} style={{ ["--i" as string]: i }} className="wire-item pl-3 leading-snug">
                     {item}
                   </li>
                 ))}
