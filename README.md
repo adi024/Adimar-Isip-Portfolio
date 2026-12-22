@@ -67,6 +67,11 @@ Until a file exists, the site shows a styled preview card instead of a broken im
 2. Add an entry to `data/designs.ts` with the file path, title, type, a one-paragraph description,
    alt text describing what the image shows, and the image width and height in pixels.
 
+## Update your CV
+
+Replace `public/Adimar-Isip-CV.pdf` with the new PDF, keeping the same file name. If the number of pages changes, update
+"PDF, 2 pages" in `components/Contact.tsx`. To hide every CV link, set `cvPath` to `""` in `lib/site-config.ts`.
+
 ## Contact form
 
 The form posts to `app/api/contact/route.ts`, which validates the input, blocks bots (hidden field, too-fast

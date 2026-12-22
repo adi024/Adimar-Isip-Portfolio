@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { CurrentYear } from "@/components/ui/CurrentYear";
-import { getEmailHref, getExternalHref, getWhatsAppHref, navItems, siteConfig } from "@/lib/site-config";
+import { getCvHref, getEmailHref, getExternalHref, getWhatsAppHref, navItems, siteConfig } from "@/lib/site-config";
 
 export function Footer() {
   const links = [
     { label: "Email", href: getEmailHref(), external: false },
     { label: "LinkedIn", href: getExternalHref(siteConfig.linkedinUrl), external: true },
     { label: "WhatsApp", href: getWhatsAppHref(), external: true },
+    { label: "CV (PDF)", href: getCvHref(), external: true },
     { label: "GitHub", href: getExternalHref(siteConfig.githubUrl), external: true },
   ].filter((l) => l.href);
 

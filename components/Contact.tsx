@@ -1,13 +1,14 @@
-import { Mail } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { LinkedinIcon, WhatsappIcon } from "@/components/ui/BrandIcons";
-import { getEmailHref, getExternalHref, getWhatsAppHref, siteConfig } from "@/lib/site-config";
+import { getCvHref, getEmailHref, getExternalHref, getWhatsAppHref, siteConfig } from "@/lib/site-config";
 
 export function Contact() {
   const links = [
     { label: siteConfig.email, sub: "Email", href: getEmailHref(), icon: <Mail className="size-4" aria-hidden="true" />, external: false },
     { label: "LinkedIn", sub: "Connect", href: getExternalHref(siteConfig.linkedinUrl), icon: <LinkedinIcon className="size-4" />, external: true },
     { label: "WhatsApp", sub: "Message", href: getWhatsAppHref(), icon: <WhatsappIcon className="size-4" />, external: true },
+    { label: "View my CV", sub: "PDF, 2 pages", href: getCvHref(), icon: <FileText className="size-4" aria-hidden="true" />, external: true },
   ].filter((l) => l.href);
 
   return (

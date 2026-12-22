@@ -24,6 +24,8 @@ export const siteConfig = {
   linkedinUrl: "https://www.linkedin.com/in/adimar-isip-3b36b835a/",
   /** International format, for example "+639171234567" */
   whatsappNumber: "+639948520468",
+  /** The CV, a PDF inside /public. Replace that file to update it. Leave empty to hide every CV link. */
+  cvPath: "/Adimar-Isip-CV.pdf",
   /** Optional. Leave empty to hide. */
   githubUrl: "",
   /** Optional. Shown in the contact section. Leave empty to hide. */
@@ -78,6 +80,10 @@ export function getWhatsAppHref(): string | undefined {
   if (!isConfigured(siteConfig.whatsappNumber)) return undefined;
   const digits = siteConfig.whatsappNumber.replace(/\D/g, "");
   return digits.length >= 8 ? `https://wa.me/${digits}` : undefined;
+}
+
+export function getCvHref(): string | undefined {
+  return isConfigured(siteConfig.cvPath) ? siteConfig.cvPath : undefined;
 }
 
 export function getExternalHref(url: string | undefined): string | undefined {
