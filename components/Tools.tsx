@@ -8,11 +8,11 @@ export function Tools() {
     <Section
       id="tools"
       title="Tools and technologies"
-      intro="Tools marked as used appear in at least one project on this site. The rest I am learning now. Hover or tap an underlined tool for a short note."
+      intro="Highlighted tools are ones I already use, most of them in the projects on this site. The rest I am learning now. Hover or tap an underlined tool for a short note."
       aside={
         <div className="flex gap-5 text-sm text-muted">
           <span className="inline-flex items-center gap-2">
-            <span className="h-3 w-5 rounded border border-accent/75 bg-accent/15" aria-hidden="true" /> Used in my projects
+            <span className="h-3 w-5 rounded border border-accent/75 bg-accent/15" aria-hidden="true" /> Tools I use
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="h-3 w-5 rounded border border-dashed border-line-strong" aria-hidden="true" /> Learning
@@ -40,7 +40,7 @@ export function Tools() {
                     <span className={tool.note ? "underline decoration-dotted decoration-subtle underline-offset-4" : undefined}>
                       {tool.name}
                     </span>
-                    <span className="sr-only">{used ? "(used in my projects)" : "(learning)"}</span>
+                    <span className="sr-only">{used ? "(I use this)" : "(learning)"}</span>
                     {tool.note ? <ToolNote text={tool.note} /> : null}
                   </li>
                 );

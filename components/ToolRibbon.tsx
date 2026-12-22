@@ -1,7 +1,7 @@
 import { ToolIcon } from "@/components/ToolIcon";
 import { toolGroups } from "@/data/tools";
 
-/** Only tools used in published projects; tools still being learned stay in the Tools section. */
+/** Only tools I already use; tools still being learned stay in the Tools section. */
 const ribbonTools = toolGroups.flatMap((group) => group.tools).filter((tool) => tool.level === "used");
 
 function Track({ hidden = false }: { hidden?: boolean }) {

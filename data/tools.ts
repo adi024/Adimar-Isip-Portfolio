@@ -1,6 +1,6 @@
 /**
  * Tools and technologies.
- * "used"     = used in at least one project on this site.
+ * "used"     = tools you already use. Most appear in a project on this site.
  * "learning" = actively learning; not yet used in a published project.
  * Only list tools you have actually used or are learning.
  *
@@ -30,6 +30,8 @@ export type ToolIcon =
   | "server"
   | "git"
   | "design"
+  | "image"
+  | "store"
   | "clock"
   | "icons"
   | "api"
@@ -94,6 +96,7 @@ export const toolGroups: ToolGroup[] = [
       { name: "Tailwind CSS", slug: "tailwindcss", icon: "style", level: "used" },
       { name: "HTML & CSS", slug: "html-css", icon: "code", level: "used" },
       { name: "JavaScript", slug: "javascript", icon: "code", level: "used", note: "Used through AI-assisted coding" },
+      { name: "Shopify", slug: "shopify", icon: "store", level: "learning" },
     ],
   },
   {
@@ -106,7 +109,11 @@ export const toolGroups: ToolGroup[] = [
   },
   {
     title: "Design",
-    tools: [{ name: "Canva", slug: "canva", icon: "design", level: "used" }],
+    tools: [
+      { name: "Canva", slug: "canva", icon: "design", level: "used" },
+      { name: "Figma", slug: "figma", icon: "design", level: "used" },
+      { name: "Adobe Firefly", slug: "adobe-firefly", icon: "image", level: "used" },
+    ],
   },
 ];
 
