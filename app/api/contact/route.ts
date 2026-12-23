@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { validateContact, type ContactPayload } from "@/lib/contact";
+import { hasBackupEmail, sendBackupEmail, type Inquiry } from "@/lib/contact-backup";
 
 /**
  * Contact form endpoint.
@@ -9,8 +10,14 @@ import { validateContact, type ContactPayload } from "@/lib/contact";
  *   CONTACT_WEBHOOK_URL     the n8n production webhook URL that receives messages
  *   CONTACT_WEBHOOK_SECRET  a long random string; n8n checks it in the "x-webhook-secret" header
  *
- * Until both are set, the endpoint answers 503 "not_configured" and the form offers email instead.
+ * Optional backup, used only when n8n can't be reached or doesn't accept the message:
+ *   RESEND_API_KEY          emails the inquiry to siteConfig.email instead (see lib/contact-backup.ts)
+ *
+ * With neither n8n nor the backup set, the endpoint answers 503 "not_configured" and the form offers email instead.
  */
+
+// Room for both attempts: up to 8 seconds for n8n, then up to 8 seconds for the backup email.
+export const maxDuration = 30;
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -58,33 +65,49 @@ export async function POST(request: Request) {
 
   const url = process.env.CONTACT_WEBHOOK_URL;
   const secret = process.env.CONTACT_WEBHOOK_SECRET;
-  if (!url || !secret) {
+  const webhookReady = Boolean(url && secret);
+  if (!webhookReady && !hasBackupEmail()) {
     return NextResponse.json({ error: "not_configured" }, { status: 503 });
   }
 
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-webhook-secret": secret },
-      body: JSON.stringify({
-        name: body.name!.trim(),
-        email: body.email!.trim(),
-        projectType: body.projectType,
-        company: (body.company ?? "").trim().slice(0, 120),
-        budget: body.budget ?? "",
-        timeline: body.timeline ?? "",
-        message: body.message!.trim(),
-        submittedAt: new Date().toISOString(),
-        source: "Portfolio contact form",
-      }),
-      signal: AbortSignal.timeout(8000),
-      cache: "no-store",
-    });
-    if (!res.ok) throw new Error(`Webhook answered ${res.status}`);
-    console.log("Contact delivered to n8n");
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    console.error("Contact delivery failed:", error instanceof Error ? error.message : error);
-    return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
+  const inquiry: Inquiry = {
+    name: body.name!.trim(),
+    email: body.email!.trim(),
+    projectType: body.projectType!,
+    company: (body.company ?? "").trim().slice(0, 120),
+    budget: body.budget ?? "",
+    timeline: body.timeline ?? "",
+    message: body.message!.trim(),
+    submittedAt: new Date().toISOString(),
+    source: "Portfolio contact form",
+  };
+
+  if (webhookReady) {
+    try {
+      const res = await fetch(url!, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-webhook-secret": secret! },
+        body: JSON.stringify(inquiry),
+        signal: AbortSignal.timeout(8000),
+        cache: "no-store",
+      });
+      if (!res.ok) throw new Error(`Webhook answered ${res.status}`);
+      console.log("Contact delivered to n8n");
+      return NextResponse.json({ ok: true });
+    } catch (error) {
+      console.error("Contact delivery to n8n failed:", error instanceof Error ? error.message : error);
+    }
   }
+
+  if (hasBackupEmail()) {
+    try {
+      await sendBackupEmail(inquiry);
+      console.warn("Contact delivered by backup email");
+      return NextResponse.json({ ok: true });
+    } catch (error) {
+      console.error("Contact backup email failed:", error instanceof Error ? error.message : error);
+    }
+  }
+
+  return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
 }

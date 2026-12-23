@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const updated = "December 15, 2026";
+const updated = "December 23, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -33,6 +33,9 @@ export default function PrivacyPage() {
             My n8n workflow saves your inquiry to my own Google Sheet and gives it a priority score. An AI model drafts a reply,
             and I review and approve every reply myself before it is sent to you by email. Nothing is sent automatically.
           </p>
+          <p className="mt-3">
+            If that workflow is offline, your message is emailed to me through Resend, an email delivery service, instead.
+          </p>
         </div>
 
         <div>
@@ -48,8 +51,8 @@ export default function PrivacyPage() {
           <h2 className="text-2xl font-medium text-fg">Who else handles the data</h2>
           <p className="mt-3">
             Your information passes through the services that run these workflows: Vercel (this website), my n8n server,
-            Google (Sheets and Gmail), the AI model provider that drafts replies, and Telegram, where I review drafts. I do not
-            sell your information or share it with anyone else.
+            Google (Sheets and Gmail), the AI model provider that drafts replies, Telegram, where I review drafts, and Resend,
+            when the backup email is used. I do not sell your information or share it with anyone else.
           </p>
         </div>
 

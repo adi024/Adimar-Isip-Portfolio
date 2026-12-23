@@ -85,8 +85,15 @@ It needs two environment variables in Vercel (Project → Settings → Environme
 | `CONTACT_WEBHOOK_URL`    | The **production** URL of your n8n contact webhook       |
 | `CONTACT_WEBHOOK_SECRET` | A long random string. n8n must check it in the `x-webhook-secret` header |
 
-Until both are set, the form doesn't pretend to send: it tells the visitor and offers a pre-filled email
-instead. After adding or changing them, redeploy.
+### Backup when n8n is off (optional)
+
+Add `RESEND_API_KEY` in the same place. If n8n can't be reached or doesn't accept a message, the site emails the
+inquiry to `email` in `lib/site-config.ts` through [Resend](https://resend.com). Create the Resend account with that
+same email address: without a verified domain, Resend only delivers to the account owner. Backup messages are not
+scored or saved to the Google Sheet.
+
+With neither n8n nor the backup set, the form doesn't pretend to send: it tells the visitor and offers a pre-filled
+email instead. After adding or changing any of these, redeploy.
 
 ## Deploy
 
