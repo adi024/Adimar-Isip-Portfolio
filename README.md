@@ -53,8 +53,9 @@ They are published to everyone.
 
 ## Add website screenshots
 
-Take a 1440 × 900 screenshot of the site's homepage, save it as a JPG and put it at the path in that project's
-`screenshot.src`:
+Take a screenshot of the site's homepage at 1440 × 900 (or larger in the same shape, such as 2160 × 1350), save it as a
+JPG and put it at the path in that project's `screenshot.src`, with its size in `width` and `height`. More screenshots go in
+`gallery`:
 
 - `public/screenshots/brightkey-properties.jpg`
 - `public/screenshots/furniture-assembly-webflow.jpg`

@@ -499,38 +499,100 @@ export const projects: Project[] = [
     category: "Website · Next.js · AI-assisted coding",
     kind: "website",
     status: "live",
-    statusNote: "Live demo site for a fictional Metro Manila agency.",
+    statusNote: "Live demo site for a fictional Metro Manila agency. Redesigned in December 2026.",
     summary:
-      "A real estate site with 14 listings, search filters, neighbourhood guides, advisor profiles and an inquiry form connected to n8n.",
+      "A real estate site with 14 listings, search filters, a map, a tower that builds itself as you scroll and an inquiry form connected to n8n.",
     overview:
-      "A demo website for a property agency, built in Next.js with AI-assisted coding and deployed on Vercel. I planned the structure, content and features and tested everything; the code itself was written with an AI coding assistant. Visitors can search by location, type and budget, browse residential and commercial listings, and send an inquiry that goes straight into an n8n workflow.",
+      "A demo website for a property agency, built in Next.js with AI-assisted coding and deployed on Vercel. I planned the structure, content and features and tested everything; the code itself was written with an AI coding assistant. It opens on drone video of a city skyline, and scrolling builds a tower out of eight of the listings, one floor at a time. Visitors can search by location, type and budget, compare places by real size, and send an inquiry to an n8n workflow.",
     problem:
-      "Property buyers want to compare listings quickly and reach the right advisor without hunting for contact details.",
+      "Property buyers want to compare listings quickly, get a feel for how big a place really is, and reach the right agent without hunting for contact details.",
     solution: [
-      "I planned the structure around how buyers search: listings split into residential and commercial, then neighbourhoods, then the advisors who handle them.",
-      "Listings live in one data file, so a new property can be added without touching the layout.",
+      "I planned the homepage around the questions buyers ask: what is for sale, how big it is, where it is and who to talk to.",
+      "Listings live in one data file. The search, the map, the size comparison and the listing counts all read from it, so they always agree.",
+      "The animations show real information. The tower outlines each listing's actual floor area, and the photos are sized to match the places they show.",
       "Every listing shows price, floor area and parking up front, so properties can be compared on the same terms.",
-      "The inquiry and viewing forms post to an n8n workflow that saves each lead, has an AI agent triage it, logs it to Google Sheets and emails the right advisor.",
+      "The inquiry and viewing forms post to an n8n workflow that saves each lead, has an AI agent triage it, logs it to Google Sheets and emails the right agent.",
+      "For visitors who ask their device for less motion, the video and the entrance animations stay still.",
     ],
     tools: ["Next.js", "TypeScript", "Tailwind CSS", "Lucide icons", "AI-assisted coding", "Vercel", "n8n"],
     features: [
-      "Search by location, property type and maximum budget",
-      "Menu for residential, commercial, featured and pre-selling listings",
-      "Neighbourhood guides that open the matching listings",
-      "Advisor directory with contact details",
-      "Inquiry and viewing-request form with a hidden spam trap, connected to n8n",
+      "Drone video on the first screen, with a pause button",
+      "Search by location, property type and budget, plus status and bedroom filters on the listings page",
+      "A tower that goes up floor by floor as you scroll, with eight floors that open real listing pages",
+      "A size slider that compares the visitor's own place with all 14 listings",
+      "A map of six districts that opens the matching listings",
+      "Listing pages with a photo viewer, mortgage calculator, viewing requests and a save button",
+      "Inquiry and viewing-request forms with a hidden spam trap, connected to n8n",
     ],
     benefits: [
       "Buyers find suitable listings in a few clicks",
-      "Every inquiry is captured, scored and sent to the right advisor",
+      "Buyers can picture the size of a place before booking a viewing",
+      "Each inquiry goes to the agent who handles that listing, already scored",
     ],
     links: [{ label: "Visit the live site", href: "https://brightkey-properties.vercel.app" }],
     screenshot: {
       src: "/screenshots/brightkey-properties.jpg",
-      alt: "Brightkey Properties homepage: headline over a city skyline, a property search bar and key figures",
-      width: 1440,
-      height: 900,
+      alt: "Brightkey Properties homepage: the headline Condos, houses and offices for sale across Metro Manila over a city skyline, with a property search bar below",
+      width: 2160,
+      height: 1350,
     },
+    gallery: [
+      {
+        src: "/shots/brightkey-properties-website/tower.jpg",
+        alt: "A drawn tower going up under a crane, with offices at the bottom, homes above and a list of eight listings beside it, one of them highlighted in gold.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "Scrolling builds this tower one floor at a time. The gold outlines are the real floor areas of eight listings, and each one opens its listing page. The tower is imagined, and the site says so.",
+      },
+      {
+        src: "/shots/brightkey-properties-website/to-scale.jpg",
+        alt: "Listing photos in very different sizes, the largest a 1,500 sqm warehouse, each with a gold square in the corner, and a slider asking How big is your place now.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "Every photo is drawn to the size of the place it shows. The slider sets the visitor's own floor area, which appears as a gold square on each photo.",
+      },
+      {
+        src: "/shots/brightkey-properties-website/map.jpg",
+        alt: "Six districts listed beside a simplified map of Metro Manila with a pin for each of the 14 listings and a photo card for a retail space in BGC.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "Six districts with their lowest prices, next to a simplified map with a pin for every listing. Choosing a district opens its listings.",
+      },
+      {
+        src: "/shots/brightkey-properties-website/listing.jpg",
+        alt: "The Sky Residences Penthouse page: price, price per square metre, Save and Share buttons, and four interior photos.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "The top of a listing page: price, price per square metre, save and share buttons, and a photo viewer.",
+      },
+      {
+        src: "/shots/brightkey-properties-website/property-details.jpg",
+        alt: "About this property: a short description, bedrooms, bathrooms, floor area, parking, year built and listing ID, a bar chart of floor areas with this listing in orange, and the agent's contact card above a viewing form.",
+        width: 2160,
+        height: 1230,
+        caption:
+          "About the property: the key facts, a chart that places its floor area among all 14 listings, and the agent's contact details with a viewing request form.",
+      },
+      {
+        src: "/shots/brightkey-properties-website/amenities-map.jpg",
+        alt: "Six amenities with check marks, a street map with a pin in Bonifacio Global City, the address and a Google Maps link, beside a mortgage calculator.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "Amenities and location: a street map with a pin, the address, and links to Google Maps and nearby listings. The mortgage calculator sits alongside.",
+      },
+      {
+        src: "/shots/brightkey-properties-website/phone.jpg",
+        alt: "Three phone screens side by side: the homepage with its search form, the finished tower at dusk with lit windows, and the listing photos drawn to scale with the size slider.",
+        width: 2160,
+        height: 1350,
+        caption: "On a phone: the search on the first screen, the finished tower at dusk, and the size comparison.",
+      },
+    ],
   },
   {
     slug: "furniture-assembly-webflow",

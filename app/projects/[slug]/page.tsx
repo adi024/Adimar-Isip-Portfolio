@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <h2 id="screenshots" className="text-2xl font-medium">
             Screenshots
           </h2>
-          <p className="mt-2 text-muted">Taken from my own setup, not mock-ups.</p>
+          <p className="mt-2 text-muted">{project.kind === "website" ? "Taken from the live site, on a computer and on a phone." : "Taken from my own setup, not mock-ups."}</p>
           <div className="mt-6">
             <ProjectGallery shots={gallery} />
           </div>

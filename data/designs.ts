@@ -76,7 +76,7 @@ export const designGroups: DesignGroup[] = [
   {
     title: "Brightkey Properties",
     intro:
-      "Social posts for the demo real estate agency whose website and inquiry automation are also in this portfolio. They reuse the site's navy and blue so everything reads as one brand.",
+      "Social posts for the demo real estate agency whose website and inquiry automation are also in this portfolio. They keep to the brand's navy and blue; the website has since added gold and orange.",
     items: [
       {
         src: "/designs/brightkey-open-house.jpg",
