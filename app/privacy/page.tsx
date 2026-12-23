@@ -39,6 +39,14 @@ export default function PrivacyPage() {
         </div>
 
         <div>
+          <h2 className="text-2xl font-medium text-fg">Visitor statistics</h2>
+          <p className="mt-3">
+            I use Vercel Web Analytics to see how many people visit this site, which pages they open, the site they came from,
+            and their country and type of device. It doesn&apos;t show me who you are.
+          </p>
+        </div>
+
+        <div>
           <h2 className="text-2xl font-medium text-fg">Google account access</h2>
           <p className="mt-3">
             My self-hosted n8n workflows connect to my own Google account (Gmail, Google Sheets and Google Calendar) to read,
