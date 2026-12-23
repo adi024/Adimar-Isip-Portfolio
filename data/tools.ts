@@ -71,7 +71,7 @@ export const toolGroups: ToolGroup[] = [
       { name: "OpenAI", slug: "openai", icon: "ai", level: "used", note: "Used in my Telegram assistant and AI Email Manager" },
       { name: "Google Gemini", slug: "google-gemini", icon: "ai", level: "used", note: "Lead replies, inquiry triage, email sorting and drafting" },
       { name: "Claude", slug: "claude", icon: "ai", level: "used", note: "Planning and building" },
-      { name: "Claude Code", slug: "claude-code", icon: "code", level: "used", note: "AI-assisted coding for my Next.js builds, including this site" },
+      { name: "Claude Code", slug: "claude-code", icon: "code", level: "used", note: "AI-assisted coding for my Next.js builds, including this site, and the 3D airport hiring posts" },
       { name: "n8n AI Agent", slug: "n8n-ai-agent", icon: "agent", level: "used" },
     ],
   },

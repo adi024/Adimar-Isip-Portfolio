@@ -10,7 +10,7 @@ export function Design() {
       id="design"
       className="well"
       title="Graphic design"
-      intro={`I design social media graphics and promo visuals in Canva, with the help of its AI tools. Design supports my automation and website work: launches, promotions and the content a workflow sends out. Select any piece to see it larger.`}
+      intro={`I design social media graphics and promo visuals, mostly in Canva with the help of its AI tools. Design supports my automation and website work: launches, promotions and the content a workflow sends out. Select any piece to see it larger.`}
     >
       <div className="space-y-16">
         {designGroups

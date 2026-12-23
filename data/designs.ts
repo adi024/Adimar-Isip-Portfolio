@@ -31,6 +31,7 @@ export interface DesignGroup {
 }
 
 const madeWith = ["Canva", "AI-assisted design tools"];
+const modelledWith = ["Claude Code", "three.js"];
 
 export const designGroups: DesignGroup[] = [
   {
@@ -116,40 +117,40 @@ export const designGroups: DesignGroup[] = [
   {
     title: "Airport recruitment series",
     intro:
-      "My background is in aviation, in airport customer service and operations, so I designed a set of hiring posts for roles I know first-hand, as demo pieces for this portfolio. The company, SkyBridge Ground Services, is fictional.",
+      "My background is in aviation, in airport customer service and operations, so I made a set of hiring posts for roles I know first-hand, as demo pieces for this portfolio. Each one looks straight down at the floor that job is done on. The scenes are 3D models built with AI-assisted coding, not photos. The company, SkyBridge Ground Services, is fictional.",
     items: [
       {
-        src: "/designs/hiring-passenger-service-agent.jpg",
+        src: "/designs/airport-passenger-service-agent.jpg",
         title: "Passenger Service Agent hiring post",
         type: "Recruitment post · SkyBridge Ground Services (demo brand)",
         description:
-          "A portrait hiring post for an airport customer service role. The job title leads, then a one-line pitch, what the agent will do and what the company is looking for, with a single apply button and email at the bottom.",
-        alt: "Hiring post reading We're hiring, Passenger Service Agent, Be the first friendly face travellers meet, with duties, requirements and an Apply now button, beside a smiling agent handing a boarding pass to a traveller",
-        width: 1080,
-        height: 1440,
-        tools: madeWith,
+          "The view from above a check-in queue, with the job title set into the terminal carpet. Everyone in line needs something different: taped boxes, a surfboard, a wheelchair, a late arrival. That is the job, so the picture explains it before the text does.",
+        alt: "Hiring post reading We're hiring, Passenger Service Agent, Everyone in this line has a flight to catch and one more question to ask, with duties, requirements and an email to apply, beside a check-in desk and a winding queue of travellers seen from above",
+        width: 1440,
+        height: 1920,
+        tools: modelledWith,
       },
       {
-        src: "/designs/hiring-ramp-service-agent.jpg",
+        src: "/designs/airport-ramp-service-agent.jpg",
         title: "Ramp Service Agent hiring post",
         type: "Recruitment post · SkyBridge Ground Services (demo brand)",
         description:
-          "The same series adapted for a ground operations role. It keeps the shared layout, navy and amber colours and type, so a run of job posts looks consistent across a company's social channels.",
-        alt: "Hiring post reading We're hiring, Ramp Service Agent, Keep every flight moving on time, with duties, requirements and an Apply now bar, beside a ramp agent in a hi-vis vest and ear defenders next to an aircraft and baggage loader",
-        width: 1080,
-        height: 1440,
-        tools: madeWith,
+          "An aircraft follows the yellow line onto its stand while a ramp agent signals stop. From above the agent is tiny, so the long shadow with crossed wands tells the story. The job title is painted on the concrete like the other apron markings.",
+        alt: "Hiring post reading We're hiring, Ramp Service Agent, The captain can't see the stop line from up there, You can, with duties, requirements and an email to apply, beside an aircraft nose and a ramp agent whose shadow shows crossed marshalling wands",
+        width: 1440,
+        height: 1920,
+        tools: modelledWith,
       },
       {
-        src: "/designs/hiring-gse-mechanic.jpg",
+        src: "/designs/airport-gse-mechanic.jpg",
         title: "GSE Mechanic hiring post",
         type: "Recruitment post · SkyBridge Ground Services (demo brand)",
         description:
-          "A maintenance role in the series, with the SkyBridge logo added in the corner. The large condensed title keeps it readable as a small thumbnail in a feed.",
-        alt: "Hiring post reading We're hiring, GSE Mechanic, Ground Support Equipment, keep our fleet ready to roll, with duties, requirements and an Apply now button, beside a mechanic repairing an airport tug near an aircraft",
-        width: 1080,
-        height: 1440,
-        tools: madeWith,
+          "A baggage tug on a workshop floor with its bonnet off, a mechanic underneath and a loaded bag cart waiting behind it. GSE is ground support equipment. The three posts share one layout, typeface and hiring label, and each has its own floor colour.",
+        alt: "Hiring post reading We're hiring, GSE Mechanic, There's a flight waiting on this tug, and you know what that noise is, with duties, requirements and an email to apply, beside a yellow baggage tug seen from above with a mechanic's legs sticking out from under it",
+        width: 1440,
+        height: 1920,
+        tools: modelledWith,
       },
     ],
   },
