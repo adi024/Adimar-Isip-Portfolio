@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    // The Webflow version of the furniture site was replaced by the Next.js one.
+    return [{ source: "/projects/furniture-assembly-webflow", destination: "/projects/sample-furniture-assembly", permanent: true }];
+  },
   async headers() {
     return [
       {

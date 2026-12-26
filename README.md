@@ -58,7 +58,7 @@ JPG and put it at the path in that project's `screenshot.src`, with its size in 
 `gallery`:
 
 - `public/screenshots/brightkey-properties.jpg`
-- `public/screenshots/furniture-assembly-webflow.jpg`
+- `public/screenshots/sample-furniture-assembly.jpg`
 
 Until a file exists, the site shows a styled preview card instead of a broken image.
 

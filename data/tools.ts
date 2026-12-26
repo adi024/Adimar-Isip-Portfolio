@@ -92,10 +92,13 @@ export const toolGroups: ToolGroup[] = [
     tools: [
       { name: "Webflow", slug: "webflow", icon: "site", level: "used" },
       { name: "Next.js", slug: "nextjs", icon: "code", level: "used", note: "Used through AI-assisted coding" },
+      { name: "React", slug: "react", icon: "code", level: "used", note: "Used through AI-assisted coding" },
       { name: "TypeScript", slug: "typescript", icon: "code", level: "used", note: "Used through AI-assisted coding" },
       { name: "Tailwind CSS", slug: "tailwindcss", icon: "style", level: "used" },
       { name: "HTML & CSS", slug: "html-css", icon: "code", level: "used" },
       { name: "JavaScript", slug: "javascript", icon: "code", level: "used", note: "Used through AI-assisted coding" },
+      { name: "Three.js", slug: "threejs", icon: "code", level: "used", note: "3D builds on my furniture assembly site and my airport hiring posts, through AI-assisted coding" },
+      { name: "GSAP", slug: "gsap", icon: "code", level: "used", note: "Scroll animation on my furniture assembly site, through AI-assisted coding" },
       { name: "Shopify", slug: "shopify", icon: "store", level: "learning" },
     ],
   },
@@ -113,6 +116,7 @@ export const toolGroups: ToolGroup[] = [
       { name: "Canva", slug: "canva", icon: "design", level: "used" },
       { name: "Figma", slug: "figma", icon: "design", level: "used" },
       { name: "Adobe Firefly", slug: "adobe-firefly", icon: "image", level: "used" },
+      { name: "Blender", slug: "blender", icon: "design", level: "used", note: "Opening film of my furniture assembly site, through AI-assisted coding" },
     ],
   },
 ];

@@ -31,13 +31,13 @@ export interface DesignGroup {
 }
 
 const madeWith = ["Canva", "AI-assisted design tools"];
-const modelledWith = ["Claude Code", "three.js"];
+const modelledWith = ["Claude Code", "Three.js"];
 
 export const designGroups: DesignGroup[] = [
   {
     title: "Sample Furniture Assembly Co.",
     intro:
-      "Installation promos for the demo brand behind my Webflow sample site. Warm wood, charcoal and green suit outdoor living.",
+      "Installation promos for the demo brand behind my furniture assembly website, made before the site was rebuilt. Warm wood, charcoal and green suit outdoor living.",
     items: [
       {
         src: "/designs/furniture-pergola-promo.jpg",

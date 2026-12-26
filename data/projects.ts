@@ -595,42 +595,106 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "furniture-assembly-webflow",
-    title: "Sample Furniture Assembly Co. (Webflow)",
-    category: "Website · Webflow",
+    slug: "sample-furniture-assembly",
+    title: "Sample Furniture Assembly Co.",
+    category: "Website · Next.js and 3D",
     kind: "website",
     status: "live",
-    statusNote: "Live concept site on Webflow's free subdomain, with placeholder content.",
+    statusNote: "Live concept site for a fictional company. The quote form is in demo mode, so nothing is saved or sent.",
     summary:
-      "A Webflow site for an installation company: service pages, city landing pages, FAQ and a quote form, all driven by the CMS.",
+      "A website for a crew that builds the saunas, pergolas and sheds people buy online, with an opening film and five interactive 3D builds.",
     overview:
-      "A concept site for a U.S. company that installs saunas, pergolas, gazebos, sheds and playsets for homeowners and brands. Services, locations and FAQs are CMS collections, so the company can add a new service or city from the Webflow editor without a developer.",
+      "A concept site for a made-up U.S. company that puts together saunas, pergolas, gazebos, sheds and playsets for homeowners and retailers. It opens with a six-second film of a pergola being built, and visitors can watch all five products go together in 3D. I set the direction and reviewed the work; the code, 3D builds and film were made with an AI coding assistant.",
     problem:
-      "A fast-growing installation company needs a site that can expand to new services and cities quickly while still ranking in local search.",
+      "Large outdoor products arrive as boxes of parts. Buyers don't know what the job involves, what to prepare, or who to call.",
     solution: [
-      "Content is stored in three CMS collections: Services, Locations and FAQs.",
-      "City pages (Houston, Phoenix, Denver, Atlanta, Seattle and Chicago) target local searches such as “pergola installation in Denver”.",
-      "The homepage walks visitors through services, a four-step process, a section for brand partners, FAQs and a quote form.",
+      "The first screen says what the company does and shows it: a short film, made in Blender, of parts on a lawn becoming a finished pergola at dusk.",
+      "Each of the five products has its own page with the crew's steps, a 3D build, what to have ready, a sample job and its own questions.",
+      "The 3D builds are drawn live in the browser with Three.js, so visitors can pause them, turn them and go through them step by step.",
+      "Six city pages give different advice on weather, ground and permits.",
+      "One quote form asks who you are first, then changes its questions for a homeowner or a retailer, while a job sheet fills in beside it.",
+      "All text lives in content files, so adding a product or a city creates its page.",
     ],
-    tools: ["Webflow", "Webflow CMS"],
+    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "GSAP", "Blender", "Vercel", "Claude Code"],
     features: [
-      "Service pages for saunas, pergolas, gazebos and playsets",
-      "Six city landing pages for local SEO",
-      "Separate section for brands and retailers",
-      "FAQ managed from the CMS",
-      "Quote request form",
+      "Opening film made in Blender, with desktop and phone versions",
+      "Five interactive 3D builds that can be paused, turned and explored",
+      "A quote form that changes for homeowners and retailers, with a live job sheet",
+      "Product and city pages created from content files",
+      "Still pictures for visitors who ask their device for less motion",
+      "Accessibility score of 100 in Lighthouse on the pages tested",
     ],
     benefits: [
-      "New services and cities can be added without code",
-      "Structure built for local search from the start",
+      "Shows what the service does without much reading",
+      "Answers early worries about the base, the gate, the electrician and permits",
+      "Quote requests arrive with the product, ZIP code and details the crew needs",
+      "Homeowners and retailers each get their own path",
     ],
-    links: [{ label: "Visit the live site", href: "https://pm-furniture-assembly---sample.webflow.io" }],
+    links: [{ label: "Visit the live site", href: "https://sample-furniture-assembly.vercel.app" }],
     screenshot: {
-      src: "/screenshots/furniture-assembly-webflow.jpg",
-      alt: "Furniture Assembly Co. demo homepage in Webflow: \"Outdoor living, installed right.\" over a patio photo, with a free quote button",
-      width: 1440,
-      height: 900,
+      src: "/screenshots/sample-furniture-assembly.jpg",
+      alt: "Sample Furniture Assembly Co. homepage: the headline You bought it. We'll build it. beside a finished wooden pergola with string lights at dusk, with a free quote button",
+      width: 2160,
+      height: 1350,
     },
+    gallery: [
+      {
+        src: "/shots/sample-furniture-assembly/sauna.jpg",
+        alt: "A 3D barrel sauna on a gravel pad with its inside showing, two crew members beside it, playback controls below and six build steps listed on the right.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "The sauna build, finished, with Look inside switched on. Visitors can play it, drag the slider or turn it, and the steps on the right follow along.",
+      },
+      {
+        src: "/shots/sample-furniture-assembly/gazebo.jpg",
+        alt: "A 3D gazebo pulled apart into layers above its slab: roof panels, roof frame, beams and posts, with six build steps listed on the right.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "Take it apart pulls the gazebo into its layers, so a buyer can see what goes into the job.",
+      },
+      {
+        src: "/shots/sample-furniture-assembly/pergola.jpg",
+        alt: "A pergola shown as a line drawing with its measurements on a patio slab, with six build steps listed on the right.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "The pergola starts as a drawing with its measurements, then becomes lumber.",
+      },
+      {
+        src: "/shots/sample-furniture-assembly/shed.jpg",
+        alt: "A 3D shed with its roof lifted to show the inside, a mower at the door and two crew members, with six build steps listed on the right.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "The shed with the roof lifted to show what fits inside.",
+      },
+      {
+        src: "/shots/sample-furniture-assembly/quote-form.jpg",
+        alt: "The quote form with Homeowner and Sauna selected and a made-up name and ZIP code filled in, next to a Crew copy job sheet showing the same details.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "The job sheet fills in beside the form as the visitor types, and a ZIP code in one of the sample cities is recognized. The details here are made up.",
+      },
+      {
+        src: "/shots/sample-furniture-assembly/city-page.jpg",
+        alt: "The Denver page: a large Denver, CO heading, a note about spring snow on roofs, a free quote button and a photo of snow-covered houses.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "One of six city pages, each with its own notes on weather, timing and permits.",
+      },
+      {
+        src: "/shots/sample-furniture-assembly/phone.jpg",
+        alt: "Three phone screens side by side: the homepage with the finished pergola at dusk, the 3D sauna build, and the quote form.",
+        width: 2160,
+        height: 1350,
+        caption:
+          "On a phone: the opening film, a 3D build and the quote form.",
+      },
+    ],
   },
 ];
 

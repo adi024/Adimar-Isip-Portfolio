@@ -40,7 +40,7 @@ export const services: Service[] = [
       "Deployment and hosting on Vercel",
       "Landing pages and business websites",
     ],
-    proof: ["brightkey-properties-website", "furniture-assembly-webflow"],
+    proof: ["brightkey-properties-website", "sample-furniture-assembly"],
   },
   {
     id: "design",
