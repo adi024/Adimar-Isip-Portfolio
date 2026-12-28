@@ -65,8 +65,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <p className="mt-6 text-pretty text-xl leading-relaxed text-muted">{project.overview}</p>
         {project.links.length > 0 ? (
           <div className="mt-8 flex flex-wrap gap-3">
-            {project.links.map((l) => (
-              <LinkButton key={l.href} href={l.href} external={l.href.startsWith("http")}>
+            {project.links.map((l, i) => (
+              <LinkButton key={l.href} href={l.href} external={l.href.startsWith("http")} variant={i === 0 ? "primary" : "secondary"}>
                 {l.label}
               </LinkButton>
             ))}

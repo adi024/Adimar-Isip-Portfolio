@@ -1,0 +1,434 @@
+/* The Motion graphics section: its two brand worlds and everything that moves in them.
+   Every movement here waits for prefers-reduced-motion: no-preference, or rests on a still value without it. */
+
+/* Links land with the top of the section right under the menu bar, so no strip of the section before it shows. */
+#motion,
+.world {
+  scroll-margin-top: -1.75rem;
+}
+
+/* ---------- Title ---------- */
+
+.motion-title {
+  font-size: clamp(4.25rem, 20.5vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.lt {
+  display: inline-block;
+  transform-origin: 50% 85%;
+}
+svg.lt {
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline: 0.03em;
+  overflow: visible;
+  vertical-align: -0.012em;
+  transform-origin: center;
+}
+@keyframes lt-drop {
+  0% { opacity: 0; transform: translateY(-1.2em) rotate(-16deg); }
+  45% { opacity: 1; transform: translateY(0) scale(1.14, 0.76); }
+  68% { transform: translateY(-0.13em) scale(0.95, 1.06); }
+}
+@keyframes lt-roll {
+  0% { opacity: 0; transform: translateX(-2.6em) rotate(-600deg); }
+  20% { opacity: 1; }
+}
+@keyframes lt-play {
+  from { transform: scale(0) rotate(-90deg); }
+}
+@keyframes lt-grow {
+  0% { transform: scaleY(0); }
+  55% { transform: scaleY(1.28); }
+}
+@keyframes lt-screw {
+  0% { opacity: 0; transform: translateY(-1.5em) rotate(-720deg) scale(1.5); }
+  25% { opacity: 1; }
+}
+@keyframes lt-swing {
+  0% { opacity: 0; transform: rotate(105deg); }
+  50% { opacity: 1; transform: rotate(-13deg); }
+  75% { transform: rotate(6deg); }
+}
+@keyframes lt-wave {
+  0% { opacity: 0; transform: translateY(0.95em) rotate(24deg); }
+  60% { opacity: 1; transform: translateY(-0.1em) rotate(-4deg); }
+}
+@keyframes lt-tighten {
+  0%, 62% { transform: none; }
+  74%, 100% { transform: rotate(60deg); }
+}
+
+/* ---------- Reel: scenes running past a playhead ---------- */
+
+.reel {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(1.5rem, 3.4vw, 3.5rem);
+}
+.reel-tilt {
+  display: grid;
+  gap: 0.625rem;
+  width: 112%;
+  margin-left: -6%;
+  padding-block: 0.625rem;
+  background: var(--color-shade);
+  overflow: clip;
+  rotate: -2.4deg;
+}
+.reel-run {
+  display: flex;
+  width: max-content;
+}
+.reel-frame {
+  flex: none;
+  width: max(11rem, 23vw); /* half a strip is always wider than the screen, so the loop has no gap */
+  margin-right: 0.625rem;
+  cursor: pointer;
+}
+.reel-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.reel-head {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--color-sunset-hot);
+  pointer-events: none;
+}
+.reel-head::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 26px;
+  height: 32px;
+  translate: -50%;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+}
+@keyframes reel {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Edges between the worlds ---------- */
+
+.edge {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.edge-skyline {
+  height: clamp(13rem, 24vw, 23rem);
+  overflow: clip;
+  background: linear-gradient(transparent, oklch(70% 0.16 38));
+}
+.edge-skyline svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.edge-sun {
+  position: absolute;
+  left: 58%;
+  top: 0;
+  width: clamp(11rem, 23vw, 22rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: oklch(92% 0.1 88);
+  translate: 0 calc((var(--p, 0.45) - 0.12) * 85%);
+}
+.edge-far { fill: oklch(43% 0.12 330); }
+.edge-skyline .tower { fill: var(--color-brightkey); }
+.edge-far .tower { fill: inherit; }
+.edge-skyline .lit { fill: var(--color-brightkey-gold); }
+@keyframes tower {
+  from { transform: translateY(var(--h)); }
+}
+@keyframes lit {
+  from { opacity: 0; }
+}
+@keyframes lit-blink {
+  0%, 48% { opacity: 1; }
+  52%, 100% { opacity: 0; }
+}
+
+.edge-boards {
+  height: clamp(6.5rem, 11vw, 10rem);
+  background: var(--color-brightkey);
+}
+.edge-row {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  height: calc(100% - 3.25rem);
+}
+.board {
+  flex: 1 0 3rem;
+  background:
+    radial-gradient(circle at 50% 0.8rem, oklch(35% 0.04 60) 0 2.5px, transparent 3px),
+    linear-gradient(90deg, transparent var(--grain), oklch(45% 0.08 55 / 0.28) var(--grain) calc(var(--grain) + 1.5px), transparent calc(var(--grain) + 1.5px)),
+    linear-gradient(90deg, oklch(100% 0 0 / 0.2) 0 2px, transparent 2px calc(100% - 3px), oklch(35% 0.06 50 / 0.55) calc(100% - 3px));
+  background-color: oklch(73% 0.095 68);
+}
+.board[data-tone="1"] { background-color: oklch(69% 0.1 62); }
+.board[data-tone="2"] { background-color: oklch(77% 0.09 74); }
+.board[data-tone="3"] { background-color: oklch(65% 0.105 58); }
+.edge-nut {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(var(--p, 0.3) * 125% - 12%);
+  width: 3.25rem;
+  rotate: calc(var(--p, 0) * 1500deg);
+}
+@keyframes board {
+  0% { transform: translateY(-22rem) rotate(var(--lean)); opacity: 0; }
+  12% { opacity: 1; }
+  62% { transform: translateY(0) rotate(0deg); }
+  78% { transform: translateY(-0.7rem); }
+}
+
+/* ---------- The two worlds ---------- */
+
+:root {
+  --color-brightkey: oklch(25% 0.066 264);
+  --color-brightkey-gold: oklch(83% 0.13 84);
+  --color-furniture: oklch(29% 0.034 158);
+  --color-furniture-pink: oklch(72% 0.185 356);
+}
+.world {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--color-navy-950);
+  color: var(--color-fg);
+}
+.world-brightkey {
+  --color-navy-950: var(--color-brightkey);
+  --color-fg: oklch(97% 0.008 84);
+  --color-muted: oklch(86% 0.025 264);
+  --color-line-strong: oklch(48% 0.07 264);
+  --color-accent: var(--color-brightkey-gold);
+  --color-accent-hi: oklch(89% 0.11 86);
+  --color-accent-ink: oklch(22% 0.06 264);
+  --color-focus: var(--color-brightkey-gold);
+}
+.world-furniture {
+  --color-navy-950: var(--color-furniture);
+  --color-fg: oklch(95% 0.012 170);
+  --color-muted: oklch(87% 0.02 165);
+  --color-line-strong: oklch(50% 0.04 158);
+  --color-accent: var(--color-furniture-pink);
+  --color-accent-hi: oklch(79% 0.15 356);
+  --color-accent-ink: oklch(22% 0.035 158);
+  --color-focus: var(--color-furniture-pink);
+}
+/* Light from a window crosses the wall, as it does at the end of Square Meters. */
+.world-brightkey::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -6rem;
+  left: 38%;
+  width: 46rem;
+  height: 64rem;
+  background: repeating-linear-gradient(90deg, oklch(70% 0.09 264 / 0.2) 0 11rem, transparent 11rem 13rem);
+  mask-image: linear-gradient(transparent 6rem, var(--color-ink) 16rem, transparent);
+  transform: skewX(-24deg);
+}
+/* The drawing board from 158 Parts. */
+.world-furniture::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(oklch(95% 0.02 160 / 0.07) 1px, transparent 1px), linear-gradient(90deg, oklch(95% 0.02 160 / 0.07) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+}
+@keyframes window-light {
+  from { transform: translateX(-34rem) skewX(-24deg); }
+  to { transform: translateX(16rem) skewX(-24deg); }
+}
+.world-title { line-height: 1; }
+.world-kind {
+  display: block;
+  font-size: clamp(1.375rem, 1.6vw + 0.8rem, 2rem);
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+}
+.world-name {
+  display: block;
+  margin-top: 0.12em;
+  font-size: clamp(3rem, 6.6vw + 0.6rem, 6rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+.world-note {
+  display: block;
+  margin-top: 0.9em;
+  font-size: 1.125rem;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.word {
+  display: inline-block;
+  overflow: clip;
+  padding: 0.04em 0.06em 0.2em 0;
+  margin-bottom: -0.2em;
+}
+.word > span { display: inline-block; }
+@keyframes in-word {
+  from { transform: translateY(115%) rotate(9deg); }
+}
+
+/* ---------- One film ---------- */
+
+.film-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 0 1px var(--color-line-strong), 0 44px 70px -36px oklch(8% 0.03 260 / 0.85);
+  transition: box-shadow var(--dur-long) var(--ease-out);
+}
+.film-screen > video,
+.film-peek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+.film-screen[data-live] > video,
+.film-peek[data-on] {
+  opacity: 1;
+}
+.film-go {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 6vw, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  transition: scale var(--dur-long) var(--ease-out);
+}
+.film-go::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-accent);
+  opacity: 0;
+}
+.film-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.film-scene {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.film-scene img {
+  margin-bottom: 0.3rem;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--color-line-strong);
+  transition: translate var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.film-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  margin-top: 1.75rem;
+  padding-inline: 1.4rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+  transition: background-color var(--dur-short) var(--ease-out), scale var(--dur-short) var(--ease-out);
+}
+.film-watch:active { scale: 0.97; }
+@media (hover: hover) {
+  .film-screen:hover { box-shadow: 0 0 0 3px var(--color-accent), 0 44px 70px -36px oklch(8% 0.03 260 / 0.85); }
+  .film-screen:hover .film-go { scale: 1.14; }
+  .film-scene:hover { color: var(--color-fg); }
+  .film-scene:hover img { translate: 0 -4px; box-shadow: 0 0 0 2px var(--color-accent); }
+  .film-watch:hover { background: var(--color-accent-hi); }
+}
+@keyframes film-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes film-ring {
+  0%, 55% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+/* The film window: as large as the screen allows with the row under it still in view. */
+.film-dialog {
+  width: min(80rem, 96vw, calc((100dvh - 8rem) * 16 / 9));
+  max-width: none;
+}
+.film-dialog::backdrop { background: color-mix(in oklab, var(--color-shade) 86%, transparent); }
+.film-dialog video::cue {
+  font-family: var(--font-body);
+  background: oklch(10% 0.022 268 / 0.82);
+}
+
+/* ---------- Movement ---------- */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Waiting below the screen (set by ScrollReveal.tsx) */
+  [data-seen="no"] .lt,
+  [data-seen="no"] .lit { opacity: 0; }
+  [data-seen="no"] .word > span { transform: translateY(115%); }
+  [data-seen="no"] .tower { transform: translateY(var(--h)); }
+  [data-seen="no"] .board { opacity: 0; }
+
+  /* Reached */
+  [data-seen="yes"] .lt-drop { animation: lt-drop 0.95s var(--ease-out) backwards; }
+  [data-seen="yes"] .lt-grow ~ .lt-drop { animation-delay: 0.42s; }
+  [data-seen="yes"] .lt-roll { animation: lt-roll 1.15s var(--ease-out) 0.12s backwards; }
+  [data-seen="yes"] .lt-play { animation: lt-play 0.6s cubic-bezier(0.34, 1.8, 0.64, 1) 1s backwards; }
+  [data-seen="yes"] .lt-grow { animation: lt-grow 0.75s var(--ease-out) 0.35s backwards; }
+  [data-seen="yes"] .lt-screw { animation: lt-screw 1.1s var(--ease-out) 0.4s backwards; }
+  [data-seen="yes"] .lt-swing { animation: lt-swing 1s var(--ease-out) 0.55s backwards; }
+  [data-seen="yes"] .lt-wave { animation: lt-wave 0.8s var(--ease-out) calc(0.45s + var(--i) * 55ms) backwards; }
+  .lt-screw path { animation: lt-tighten 4s var(--ease-in-out) 2s infinite; }
+
+  [data-seen="yes"] .word > span { animation: in-word 0.85s var(--ease-out) calc(var(--i) * 110ms) backwards; }
+  [data-seen="yes"] .tower { animation: tower 1.1s cubic-bezier(0.22, 1.25, 0.4, 1) calc(var(--i) * 26ms) backwards; }
+  [data-seen="yes"] .lit { animation: lit 0.4s linear calc(0.9s + var(--i) * 45ms) backwards; }
+  [data-seen="yes"] .lit-blink { animation: lit 0.4s linear calc(0.9s + var(--i) * 45ms) backwards, lit-blink 5s steps(1) calc(3s + var(--i) * 0.6s) infinite; }
+  [data-seen="yes"] .board { animation: board 0.8s var(--ease-in-out) calc(var(--i) * 45ms) backwards; }
+
+  .reel-run { animation: reel 46s linear infinite; }
+  .reel-run[data-row="1"] { animation-direction: reverse; }
+  .world-brightkey::before { animation: window-light 16s var(--ease-in-out) infinite alternate; }
+  .film-go::before { animation: film-ring 2.6s var(--ease-out) infinite; }
+  .film-screen[data-live] .film-bar { animation: film-bar 8s linear forwards; }
+}

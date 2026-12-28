@@ -28,6 +28,7 @@ npm run build      # production build (run this before pushing)
 | Tools and technologies                                 | `data/tools.ts`        |
 | Tool logos                                             | `public/logos/` (see the README there) |
 | Graphic design gallery                                 | `data/designs.ts` + images in `public/designs/` |
+| Motion graphics (films)                                | `data/films.ts` + films, previews and pictures in `public/films/` |
 | Colours (graphite, ivory, gold) and fonts             | `app/globals.css`, `app/layout.tsx` |
 
 Empty values (or values starting with `REPLACE_`) are hidden instead of showing broken links.

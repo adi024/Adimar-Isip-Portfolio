@@ -529,7 +529,10 @@ export const projects: Project[] = [
       "Buyers can picture the size of a place before booking a viewing",
       "Each inquiry goes to the agent who handles that listing, already scored",
     ],
-    links: [{ label: "Visit the live site", href: "https://brightkey-properties.vercel.app" }],
+    links: [
+      { label: "Visit the live site", href: "https://brightkey-properties.vercel.app" },
+      { label: "Watch the Brightkey films", href: "/#brightkey-films" },
+    ],
     screenshot: {
       src: "/screenshots/brightkey-properties.jpg",
       alt: "Brightkey Properties homepage: the headline Condos, houses and offices for sale across Metro Manila over a city skyline, with a property search bar below",

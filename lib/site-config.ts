@@ -58,6 +58,7 @@ export const navItems = [
   { label: "Projects", href: "/#projects" },
   { label: "Demos", href: "/#demos" },
   { label: "Websites", href: "/#websites" },
+  { label: "Motion graphics", href: "/#motion" },
   { label: "Design", href: "/#design" },
   { label: "About", href: "/#about" },
 ] as const;
