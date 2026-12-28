@@ -31,6 +31,7 @@ export interface DesignGroup {
 }
 
 const madeWith = ["Canva", "AI-assisted design tools"];
+const picturedWith = ["Claude Code", "Figma AI images"];
 const modelledWith = ["Claude Code", "Three.js"];
 
 export const designGroups: DesignGroup[] = [
@@ -77,18 +78,18 @@ export const designGroups: DesignGroup[] = [
   {
     title: "Brightkey Properties",
     intro:
-      "Social posts for the demo real estate agency whose website and inquiry automation are also in this portfolio. They keep to the brand's navy and blue; the website has since added gold and orange.",
+      "Social posts for the demo real estate agency whose website and inquiry automation are also in this portfolio. The open house post and the buyer guide are each built around a single picture: an open door and five keys.",
     items: [
       {
         src: "/designs/brightkey-open-house.jpg",
         title: "Open house Instagram post",
         type: "Event promo · Brightkey Properties (demo brand)",
         description:
-          "Promotes a weekend open house. It leads with the interior photo, then the date, time and a single call to action.",
-        alt: "Instagram post reading Open House This Weekend, Rockwell Designer Loft, Makati, Saturday and Sunday 10 AM to 5 PM, with a modern condo living room and city view",
-        width: 1080,
-        height: 1440,
-        tools: madeWith,
+          "The post is a navy wall with its door standing open. The headline sits on the wall, and the doorway shows the sunny loft you are invited to see. The picture is AI-generated.",
+        alt: "Post reading Open House This Weekend, Rockwell Designer Loft, Makati, Saturday and Sunday, 10 AM to 5 PM, Book your viewing, on a navy wall beside an open door to a sunny loft with a city view",
+        width: 1440,
+        height: 1920,
+        tools: picturedWith,
       },
       {
         src: "/designs/brightkey-just-listed.jpg",
@@ -106,11 +107,11 @@ export const designGroups: DesignGroup[] = [
         title: "Condo buyer tips post",
         type: "Educational post · Brightkey Properties (demo brand)",
         description:
-          "A helpful post rather than a sales one: five questions to ask before buying a condo. Content like this builds trust between listings. The dark layout keeps it easy on the eyes.",
-        alt: "Dark navy post titled 5 questions to ask before buying a condo, listing association dues, clean title, parking slots, turnover and what the price includes, with a line drawing of a tower",
-        width: 1080,
-        height: 1080,
-        tools: madeWith,
+          "A helpful post rather than a sales one. Five keys hang on a stone wall, one for each question a buyer should ask before paying for a condo. The picture is AI-generated.",
+        alt: "Buyer guide reading 5 questions to ask before buying a condo: association dues, clean title, parking slots, turnover and what the price includes, each beside a different key hanging on a pale stone wall",
+        width: 1440,
+        height: 1920,
+        tools: picturedWith,
       },
     ],
   },
@@ -156,40 +157,40 @@ export const designGroups: DesignGroup[] = [
   },
   {
     title: "My automation services",
-    intro: "Visuals for my own services, sized for LinkedIn. Each one explains one of my n8n workflows in four steps.",
+    intro: "Posts for my own services. Each one explains one of my n8n workflows through the tools it runs on: the nodes, the inbox and the spreadsheet.",
     items: [
       {
         src: "/designs/services-inbox-automation.jpg",
         title: "Inbox automation marketing visual",
         type: "Marketing visual · my automation services",
         description:
-          "Explains my AI Email Manager to a non-technical reader in a glance: a bold problem statement, one line on what the workflow does, and four steps from new email to your approval. The dark navy, blue and violet palette keeps it distinct from the client demo brands.",
-        alt: "Square visual reading Stop sorting your inbox by hand, AI email workflows built in n8n that label, prioritise and draft replies, nothing is sent without your approval, with four steps: New email, AI classifies, Draft reply, You approve, and the footer Adimar Isip, AI Automation Specialist",
-        width: 1080,
-        height: 1080,
-        tools: madeWith,
+          "Explains my AI Email Manager. The workflow's nodes run across the wall, and the screen shows the result: an inbox where every email has its label and one draft waits for your approval. The emails are samples. The desk picture is AI-generated.",
+        alt: "Post reading Stop sorting your inbox by hand. Five connected nodes: New email, AI classifies, Label in Gmail, Draft a reply, You approve. Below, a monitor shows a sample inbox with a label on each email and one marked Draft ready, waiting for your approval",
+        width: 1440,
+        height: 1920,
+        tools: picturedWith,
       },
       {
         src: "/designs/services-lead-reply.jpg",
         title: "Lead reply automation visual",
         type: "Marketing visual · my automation services",
         description:
-          "Explains my lead capture workflow: a website lead is scored and saved, an AI agent drafts the reply, and nothing is sent until it's approved on Telegram. It reuses the inbox visual's layout so the series reads as one set.",
-        alt: "Square visual reading Reply to every lead in minutes, An n8n workflow scores each website lead and an AI agent drafts the reply, you approve it on Telegram before it's sent, with four steps: New lead, Score and save, AI drafts reply, You approve",
-        width: 1080,
-        height: 1080,
-        tools: madeWith,
+          "Explains my lead capture workflow as it looks on the n8n canvas, shortened to eight nodes. The green steps are done, and the run is paused at the Telegram review until you approve the reply. The desk picture is AI-generated.",
+        alt: "Post reading Reply to every lead in minutes, above a monitor showing an n8n workflow: New Lead Webhook, Score Lead, Save Lead to CRM Table, AI Lead Reply Agent with Gemini, Log Lead in Sheet, Review on Telegram marked Waiting for you, Send, Rewrite or Reject, and Send Reply to Lead",
+        width: 1440,
+        height: 1920,
+        tools: picturedWith,
       },
       {
         src: "/designs/services-inquiry-triage.jpg",
         title: "Inquiry triage automation visual",
         type: "Marketing visual · my automation services",
         description:
-          "Explains my website inquiry workflow: each inquiry is rated hot, warm or cold by AI, logged to Google Sheets, and sent to the right advisor. It completes the three-part series, one visual per live workflow.",
-        alt: "Square visual reading Know which inquiries to call first, An n8n workflow with AI triage rates every website inquiry hot, warm or cold, logs it to Google Sheets and alerts the right advisor, with four steps: Website form, AI triage, Log to Sheets, Advisor alerted",
-        width: 1080,
-        height: 1080,
-        tools: madeWith,
+          "Explains my website inquiry workflow. The nodes lead to the Google Sheet they fill in, where each inquiry is rated hot, warm or cold with a score. The leads are samples. The desk picture is AI-generated.",
+        alt: "Post reading Know which inquiries to call first. Four connected nodes: Website form, AI triage, Log to Sheets, Email the advisor. Below, a monitor shows a sample spreadsheet of inquiries with an urgency of Hot, Warm or Cold and a score",
+        width: 1440,
+        height: 1920,
+        tools: picturedWith,
       },
     ],
   },

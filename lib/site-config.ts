@@ -19,7 +19,7 @@ export const siteConfig = {
   professionalTitle: "AI Automation Specialist | AI-assisted builds with Claude Code, Next.js & n8n",
   headline: "Let automation handle the busywork while you grow.",
   intro:
-    "I build n8n workflows, AI-assisted processes and websites that take repetitive work off small teams: sorting emails, routing website leads and keeping records up to date. I also design social media graphics and promo visuals in Canva, with the help of its AI tools.",
+    "I build n8n workflows, AI-assisted processes and websites that take repetitive work off small teams: sorting emails, routing website leads and keeping records up to date. I also design social media graphics and promo visuals with Canva, Claude Code and AI image tools.",
   email: "isipadimar024@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/adimar-isip-3b36b835a/",
   /** International format, for example "+639171234567" */
