@@ -8,6 +8,8 @@ export interface Service {
   includes: string[];
   /** Slugs from data/projects.ts that show this service in practice. */
   proof: string[];
+  /** Other places on the site that show it, such as the design gallery. */
+  links?: { label: string; href: string }[];
 }
 
 export const services: Service[] = [
@@ -15,31 +17,28 @@ export const services: Service[] = [
     id: "automation",
     title: "AI automation & workflow development",
     value:
-      "I connect the apps you already use so routine work runs on its own: new leads recorded, emails sorted, the right people notified, with AI handling the reading and drafting and a person approving anything important. Most of it is built without a long development project, so a process can be improved this month rather than next year.",
+      "I connect the apps you already use so routine work runs on its own: new leads recorded, emails sorted, the right people notified. AI does the reading and drafting, and a person approves anything important.",
     includes: [
-      "Automated business processes in n8n",
-      "App integrations and data syncing",
-      "AI-powered steps: classifying, summarising, drafting",
-      "Automated notifications and reports",
+      "n8n workflows mapped to how your team works",
+      "Forms, sheets, email, calendar and chat connected",
+      "AI steps that sort, score, summarise and draft",
+      "Lead capture, follow-ups and reminders",
+      "Alerts when something needs you or fails",
       "Troubleshooting and improving existing workflows",
-      "Business process automation",
-      "Workflow design and mapping",
-      "Connecting forms, sheets, email and chat apps",
-      "Simple internal tools on no-code platforms",
     ],
     proof: ["ai-email-manager", "brightkey-inquiry-automation", "lead-capture-ai-reply", "telegram-personal-assistant"],
   },
   {
     id: "websites",
-    title: "Website development",
+    title: "Websites & backend automation",
     value:
-      "A fast, responsive site that explains what you do and turns visitors into inquiries, with the contact form wired straight into your follow-up process.",
+      "A fast site that explains what you do and turns visitors into inquiries. Behind it, an n8n workflow saves and scores each inquiry, logs it and prepares a reply.",
     includes: [
-      "Responsive websites in Webflow",
+      "Business websites and landing pages",
       "Next.js sites built with Claude Code",
-      "Backend automation in n8n behind your forms",
-      "Deployment and hosting on Vercel",
-      "Landing pages and business websites",
+      "Webflow sites",
+      "Backend automation behind your forms",
+      "Launch and hosting on Vercel",
     ],
     proof: ["brightkey-properties-website", "sample-furniture-assembly"],
   },
@@ -47,14 +46,17 @@ export const services: Service[] = [
     id: "design",
     title: "Graphic design & motion graphics",
     value:
-      "Consistent visuals for your launches and social channels, made quickly with AI-assisted tools and finished by hand, plus short films that explain your business.",
+      "Consistent visuals for your launches and social channels, plus short films that explain your business in under a minute.",
     includes: [
       "Social media graphics",
-      "Promotional materials",
-      "Marketing visuals",
+      "Promo and hiring posts",
+      "Marketing visuals for launches",
       "Short motion graphics and promo films",
-      "AI-assisted visual content",
     ],
     proof: [],
+    links: [
+      { label: "Design gallery", href: "/#design" },
+      { label: "Motion graphics", href: "/#motion" },
+    ],
   },
 ];

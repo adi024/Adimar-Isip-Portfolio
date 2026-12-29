@@ -6,6 +6,7 @@
  *
  * Status rules (keep them honest):
  *  - "live"    : running for real and verified (for example, real webhook runs succeeded).
+ *  - "paused"  : ran for real and verified, but its server is switched off for now.
  *  - "tested"  : built and test-run successfully, but not switched on.
  *  - "built"   : built, but not re-verified on the current setup.
  *  - "concept" : an idea that has not been built yet.
@@ -14,7 +15,14 @@
  * This file is published to visitors.
  */
 
-export type ProjectStatus = "live" | "tested" | "built" | "concept";
+export type ProjectStatus = "live" | "paused" | "tested" | "built" | "concept";
+
+/**
+ * Is my n8n server (Railway) running? Set to true when it is back online and checked:
+ * the workflows that depend on it then show "Live" again everywhere on the site.
+ */
+const n8nOnline = false;
+const n8nStatus: ProjectStatus = n8nOnline ? "live" : "paused";
 export type ProjectKind = "automation" | "website";
 
 /** What a step in a workflow diagram is. Controls its colour and icon. */
@@ -97,9 +105,9 @@ export const projects: Project[] = [
     title: "Lead capture with AI reply and approval",
     category: "Automation · n8n · AI",
     kind: "automation",
-    status: "live",
+    status: n8nStatus,
     statusNote:
-      "Switched on and connected to this site's contact form. Tested on 29 Nov 2026 through the form itself: the inquiry was scored and saved, Gemini drafted the reply, I approved it on Telegram and Gmail delivered it. The rewrite, reject, no-decision and AI-failure paths were tested too. On 14 Dec 2026 I added a monthly Google Sheet log and tested it the same day.",
+      "Built for this site's contact form. Tested on 29 Nov 2026 through the form itself: the inquiry was scored and saved, Gemini drafted the reply, I approved it on Telegram and Gmail delivered it. The rewrite, reject, no-decision and AI-failure paths were tested too. On 14 Dec 2026 I added a monthly Google Sheet log and tested it the same day.",
     summary:
       "Scores each website lead, has an AI agent choose how to reply and write the email, then waits for my approval on Telegram before anything is sent.",
     overview:
@@ -274,9 +282,9 @@ export const projects: Project[] = [
     title: "AI Email Manager with Telegram approval",
     category: "AI automation · n8n",
     kind: "automation",
-    status: "live",
+    status: n8nStatus,
     statusNote:
-      "Running on my own inbox. Tested end to end on 29 Nov 2026 with a real email: Gemini labelled it Work-Business (high priority), chose not to guess my availability and asked me on Telegram instead. From my one-line instruction it wrote the reply, and Approve & Send answered in the original Gmail thread.",
+      "Built for my own inbox. Tested end to end on 29 Nov 2026 with a real email: Gemini labelled it Work-Business (high priority), chose not to guess my availability and asked me on Telegram instead. From my one-line instruction it wrote the reply, and Approve & Send answered in the original Gmail thread.",
     summary:
       "Sorts incoming Gmail into eight labelled categories, drafts replies with AI, and sends nothing until I approve it on Telegram.",
     overview:
@@ -362,9 +370,9 @@ export const projects: Project[] = [
     title: "Website inquiry automation with AI triage",
     category: "AI automation · n8n + website",
     kind: "automation",
-    status: "live",
+    status: n8nStatus,
     statusNote:
-      "Running on the Brightkey demo website, a fictional business I built for this portfolio. Tested on 29 Nov 2026: a submission from the live site was saved, logged to Google Sheets and emailed to the advisor, and in a test run Gemini rated a viewing request hot (85/100) and turned \"this Saturday\" into a date. If the AI step ever fails, keyword rules take over so no lead is lost.",
+      "Built for the Brightkey demo website, a fictional business I built for this portfolio. Tested on 29 Nov 2026: a submission from the live site was saved, logged to Google Sheets and emailed to the advisor, and in a test run Gemini rated a viewing request hot (85/100) and turned \"this Saturday\" into a date. If the AI step ever fails, keyword rules take over so no lead is lost.",
     summary:
       "Every inquiry on the Brightkey site is saved, scored by an AI agent, logged to a monthly Google Sheet and sent to the right advisor with a suggested reply.",
     overview:
@@ -412,7 +420,7 @@ export const projects: Project[] = [
       "Each lead arrives with a summary and a reply draft, which saves writing time",
       "A clean monthly record of every inquiry for reporting",
     ],
-    links: [{ label: "Try the live form", href: "https://brightkey-properties.vercel.app/#contact" }],
+    links: [{ label: n8nOnline ? "Try the live form" : "See the inquiry form", href: "https://brightkey-properties.vercel.app/#contact" }],
     gallery: [
       {
         src: "/shots/brightkey-inquiry-automation/n8n-canvas.jpg",
@@ -503,7 +511,7 @@ export const projects: Project[] = [
     summary:
       "A real estate site with 14 listings, search filters, a map, a tower that builds itself as you scroll and an inquiry form connected to n8n.",
     overview:
-      "A demo website for a property agency, built in Next.js with Claude Code and deployed on Vercel. I planned the structure, content and features and tested everything; the code itself was written with an AI coding assistant. It opens on drone video of a city skyline, and scrolling builds a tower out of eight of the listings, one floor at a time. Visitors can search by location, type and budget, compare places by real size, and send an inquiry to an n8n workflow.",
+      "A demo website for a property agency, built in Next.js with Claude Code and deployed on Vercel. I planned the structure, content and features and tested everything; the code itself was written with Claude Code. It opens on drone video of a city skyline, and scrolling builds a tower out of eight of the listings, one floor at a time. Visitors can search by location, type and budget, compare places by real size, and send an inquiry to an n8n workflow.",
     problem:
       "Property buyers want to compare listings quickly, get a feel for how big a place really is, and reach the right agent without hunting for contact details.",
     solution: [
@@ -607,7 +615,7 @@ export const projects: Project[] = [
     summary:
       "A website for a crew that builds the saunas, pergolas and sheds people buy online, with an opening film and five interactive 3D builds.",
     overview:
-      "A concept site for a made-up U.S. company that puts together saunas, pergolas, gazebos, sheds and playsets for homeowners and retailers. It opens with a six-second film of a pergola being built, and visitors can watch all five products go together in 3D. I set the direction and reviewed the work; the code, 3D builds and film were made with an AI coding assistant.",
+      "A concept site for a made-up U.S. company that puts together saunas, pergolas, gazebos, sheds and playsets for homeowners and retailers. It opens with a six-second film of a pergola being built, and visitors can watch all five products go together in 3D. I set the direction and reviewed the work; the code, 3D builds and film were made with Claude Code.",
     problem:
       "Large outdoor products arrive as boxes of parts. Buyers don't know what the job involves, what to prepare, or who to call.",
     solution: [

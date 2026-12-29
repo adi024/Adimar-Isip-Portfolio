@@ -39,6 +39,7 @@ Empty values (or values starting with `REPLACE_`) are hidden instead of showing 
 2. Give it a new, unique `slug` (this becomes `/projects/your-slug`).
 3. Fill in the text fields. Set `status` honestly:
    - `live`: running for real and verified
+   - `paused`: ran and verified, but the n8n server is off (set `n8nOnline` in `data/projects.ts` to bring back `live`)
    - `tested`: built and test-run, not switched on
    - `built`: built but not re-checked on your current setup
    - `concept`: not built yet (or add it to `nextBuilds` instead)

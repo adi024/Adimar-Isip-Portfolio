@@ -9,11 +9,17 @@ export function Services() {
       id="services"
       className="tone-indigo"
       title="What I can do for your business"
-      intro="Automation is my main focus. Websites and design support it, so your site, your visuals and your follow-up process work together."
+      intro="Automation is my main focus. Websites, design and motion graphics support it, so your site, your visuals and your follow-up process work together."
     >
       <ul className="border-b border-line">
         {services.map((service, index) => {
-          const proof = service.proof.map(getProject).filter((p) => p !== undefined);
+          const proof = [
+            ...service.proof
+              .map(getProject)
+              .filter((p) => p !== undefined)
+              .map((p) => ({ label: p.title, href: `/projects/${p.slug}` })),
+            ...(service.links ?? []),
+          ];
           return (
             <li key={service.id} data-reveal="wire" className="wire-top grid gap-6 py-10 md:grid-cols-[3rem_1.15fr_1fr] md:gap-10">
               <span className="num font-display text-lg text-subtle" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -28,12 +34,12 @@ export function Services() {
                   <p className="mt-4 text-sm text-subtle">
                     See it in practice:{" "}
                     {proof.map((p, i) => (
-                      <span key={p.slug}>
+                      <span key={p.href}>
                         <Link
-                          href={`/projects/${p.slug}`}
+                          href={p.href}
                           className="text-accent-soft underline-offset-4 hover:underline"
                         >
-                          {p.title}
+                          {p.label}
                         </Link>
                         {i < proof.length - 1 ? ", " : ""}
                       </span>

@@ -71,7 +71,7 @@ export const toolGroups: ToolGroup[] = [
       { name: "OpenAI", slug: "openai", icon: "ai", level: "used", note: "Used in my Telegram assistant and AI Email Manager" },
       { name: "Google Gemini", slug: "google-gemini", icon: "ai", level: "used", note: "Lead replies, inquiry triage, email sorting and drafting" },
       { name: "Claude", slug: "claude", icon: "ai", level: "used", note: "Planning and building" },
-      { name: "Claude Code", slug: "claude-code", icon: "code", level: "used", note: "AI-assisted coding for my Next.js builds, including this site, and the 3D airport hiring posts" },
+      { name: "Claude Code", slug: "claude-code", icon: "code", level: "used", note: "My Next.js builds, including this site, and the 3D airport hiring posts" },
       { name: "n8n AI Agent", slug: "n8n-ai-agent", icon: "agent", level: "used" },
     ],
   },
@@ -91,14 +91,14 @@ export const toolGroups: ToolGroup[] = [
     title: "Website development",
     tools: [
       { name: "Webflow", slug: "webflow", icon: "site", level: "used" },
-      { name: "Next.js", slug: "nextjs", icon: "code", level: "used", note: "Used through AI-assisted coding" },
-      { name: "React", slug: "react", icon: "code", level: "used", note: "Used through AI-assisted coding" },
-      { name: "TypeScript", slug: "typescript", icon: "code", level: "used", note: "Used through AI-assisted coding" },
+      { name: "Next.js", slug: "nextjs", icon: "code", level: "used", note: "Used with Claude Code" },
+      { name: "React", slug: "react", icon: "code", level: "used", note: "Used with Claude Code" },
+      { name: "TypeScript", slug: "typescript", icon: "code", level: "used", note: "Used with Claude Code" },
       { name: "Tailwind CSS", slug: "tailwindcss", icon: "style", level: "used" },
       { name: "HTML & CSS", slug: "html-css", icon: "code", level: "used" },
-      { name: "JavaScript", slug: "javascript", icon: "code", level: "used", note: "Used through AI-assisted coding" },
-      { name: "Three.js", slug: "threejs", icon: "code", level: "used", note: "3D builds on my furniture assembly site and my airport hiring posts, through AI-assisted coding" },
-      { name: "GSAP", slug: "gsap", icon: "code", level: "used", note: "Scroll animation on my furniture assembly site, through AI-assisted coding" },
+      { name: "JavaScript", slug: "javascript", icon: "code", level: "used", note: "Used with Claude Code" },
+      { name: "Three.js", slug: "threejs", icon: "code", level: "used", note: "3D builds on my furniture assembly site and my airport hiring posts, with Claude Code" },
+      { name: "GSAP", slug: "gsap", icon: "code", level: "used", note: "Scroll animation on my furniture assembly site, with Claude Code" },
       { name: "Shopify", slug: "shopify", icon: "store", level: "learning" },
     ],
   },
@@ -116,7 +116,7 @@ export const toolGroups: ToolGroup[] = [
       { name: "Canva", slug: "canva", icon: "design", level: "used" },
       { name: "Figma", slug: "figma", icon: "design", level: "used" },
       { name: "Adobe Firefly", slug: "adobe-firefly", icon: "image", level: "used" },
-      { name: "Blender", slug: "blender", icon: "design", level: "used", note: "Opening film of my furniture assembly site, through AI-assisted coding" },
+      { name: "Blender", slug: "blender", icon: "design", level: "used", note: "Opening film of my furniture assembly site, with Claude Code" },
     ],
   },
 ];
@@ -133,7 +133,6 @@ const projectToolAliases: Record<string, ToolIcon> = {
   "schedule trigger": "clock",
   "lucide icons": "icons",
   "webflow cms": "database",
-  "ai-assisted coding": "agent",
 };
 
 /** Finds the icon (and logo slug) for a tool name as written in a project's tool list. */

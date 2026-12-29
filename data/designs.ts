@@ -118,7 +118,7 @@ export const designGroups: DesignGroup[] = [
   {
     title: "Airport recruitment series",
     intro:
-      "My background is in aviation, in airport customer service and operations, so I made a set of hiring posts for roles I know first-hand, as demo pieces for this portfolio. Each one looks straight down at the floor that job is done on. The scenes are 3D models built with AI-assisted coding, not photos. The company, SkyBridge Ground Services, is fictional.",
+      "My background is in aviation, in airport customer service and operations, so I made a set of hiring posts for roles I know first-hand, as demo pieces for this portfolio. Each one looks straight down at the floor that job is done on. The scenes are 3D models built with Claude Code, not photos. The company, SkyBridge Ground Services, is fictional.",
     items: [
       {
         src: "/designs/airport-passenger-service-agent.jpg",

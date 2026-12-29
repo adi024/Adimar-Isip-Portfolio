@@ -71,8 +71,8 @@ export function Hero() {
                 <span className="block text-sm text-subtle">{project.title}</span>
               </span>
               <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-fg/10 px-2.5 py-1 text-xs text-muted">
-                <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-                Live
+                <span className={`size-1.5 rounded-full ${project.status === "live" ? "bg-accent" : "bg-accent-2"}`} aria-hidden="true" />
+                {project.status === "live" ? "Live" : "Example run"}
               </span>
             </figcaption>
 

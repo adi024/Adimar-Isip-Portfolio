@@ -1,8 +1,9 @@
 import type { ProjectStatus } from "@/data/projects";
 
-/** Periwinkle: running. Apricot: built and tested, waiting to be switched on. */
+/** Periwinkle: running. Apricot: built and tested, but not running now. */
 const meta: Record<ProjectStatus, { label: string; mark: string; text: string }> = {
   live: { label: "Live", mark: "bg-accent", text: "text-accent-soft" },
+  paused: { label: "Tested, paused for now", mark: "bg-accent-2", text: "text-accent-2" },
   tested: { label: "Tested, not switched on", mark: "bg-accent-2", text: "text-accent-2" },
   built: { label: "Built", mark: "bg-fg/60", text: "text-fg" },
   concept: { label: "Concept, not built yet", mark: "border border-subtle", text: "text-muted" },
