@@ -1,6 +1,6 @@
 # Adimar Isip: portfolio
 
-Portfolio site for an AI Automation Specialist (AI-assisted builds with Claude Code, Next.js & n8n).
+Portfolio site for an AI Automation & Web Specialist (n8n backend workflows, Next.js, design and motion graphics).
 Next.js 15 (App Router), TypeScript, Tailwind CSS 4 and Lucide icons. Deployed on Vercel from this repository:
 every push to `main` redeploys the live site.
 

@@ -11,7 +11,7 @@ export function Websites() {
     <Section
       id="websites"
       title="Websites I've built"
-      intro="Two sites built in Next.js with AI-assisted coding, both live. Brightkey was redesigned in December 2026, and its inquiry form feeds the n8n workflow above. The furniture site is a concept with interactive 3D builds."
+      intro="Two sites built in Next.js with Claude Code, both live. Brightkey was redesigned in December 2026, and its inquiry form feeds the n8n workflow above. The furniture site is a concept with interactive 3D builds."
     >
       <div className="space-y-16">
         {websiteProjects.map((site, i) => (

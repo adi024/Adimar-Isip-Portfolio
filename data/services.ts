@@ -36,7 +36,8 @@ export const services: Service[] = [
       "A fast, responsive site that explains what you do and turns visitors into inquiries, with the contact form wired straight into your follow-up process.",
     includes: [
       "Responsive websites in Webflow",
-      "Next.js sites built with AI-assisted coding",
+      "Next.js sites built with Claude Code",
+      "Backend automation in n8n behind your forms",
       "Deployment and hosting on Vercel",
       "Landing pages and business websites",
     ],
@@ -44,13 +45,14 @@ export const services: Service[] = [
   },
   {
     id: "design",
-    title: "AI-assisted graphic design",
+    title: "Graphic design & motion graphics",
     value:
-      "Consistent visuals for your launches and social channels, made quickly with AI-assisted tools and finished by hand.",
+      "Consistent visuals for your launches and social channels, made quickly with AI-assisted tools and finished by hand, plus short films that explain your business.",
     includes: [
       "Social media graphics",
       "Promotional materials",
       "Marketing visuals",
+      "Short motion graphics and promo films",
       "AI-assisted visual content",
     ],
     proof: [],

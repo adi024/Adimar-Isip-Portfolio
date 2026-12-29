@@ -16,10 +16,10 @@ export interface ProfileImage {
 
 export const siteConfig = {
   name: "Adimar Isip",
-  professionalTitle: "AI Automation Specialist | AI-assisted builds with Claude Code, Next.js & n8n",
+  professionalTitle: "AI Automation & Web Specialist | n8n Backend Workflows & Next.js | Design & Motion Graphics",
   headline: "Let automation handle the busywork while you grow.",
   intro:
-    "I build n8n workflows, AI-assisted processes and websites that take repetitive work off small teams: sorting emails, routing website leads and keeping records up to date. I also design social media graphics and promo visuals with Canva, Claude Code and AI image tools.",
+    "I build n8n workflows, AI-assisted processes and websites that take repetitive work off small teams: sorting emails, routing website leads and keeping records up to date. I also design social media graphics and direct short motion graphics.",
   email: "isipadimar024@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/adimar-isip-3b36b835a/",
   /** International format, for example "+639171234567" */
@@ -47,10 +47,10 @@ export const siteConfig = {
 };
 
 export const siteMeta = {
-  title: "Adimar Isip | AI Automation Specialist | AI-assisted builds with Claude Code, Next.js & n8n",
+  title: "Adimar Isip | AI Automation & Web Specialist | n8n Backend Workflows & Next.js | Design & Motion Graphics",
   shortTitle: "Adimar Isip",
   description:
-    "n8n workflow automation, AI-powered processes, websites and graphic design for small businesses. See working workflows, interactive demos, live websites and design samples by Adimar Isip.",
+    "n8n workflow automation, websites with backend automation, graphic design and motion graphics for small businesses. See working workflows, interactive demos, live websites, short films and design samples by Adimar Isip.",
 };
 
 export const navItems = [

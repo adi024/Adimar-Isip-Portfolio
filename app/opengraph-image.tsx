@@ -46,7 +46,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 34, fontWeight: 600 }}>{siteConfig.name}</div>
-          <div style={{ display: "flex", fontSize: 26, color: day.muted, marginTop: 8 }}>{siteConfig.professionalTitle}</div>
+          <div style={{ display: "flex", fontSize: 23, color: day.muted, marginTop: 8 }}>{siteConfig.professionalTitle}</div>
           <div style={{ display: "flex", fontSize: 68, fontWeight: 600, marginTop: 40, lineHeight: 1.05, maxWidth: 980 }}>{siteConfig.headline}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center" }}>

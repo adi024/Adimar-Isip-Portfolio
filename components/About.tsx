@@ -72,6 +72,10 @@ export function About() {
               checks stop bad data, and I get an alert when something fails.
             </p>
             <p>
+              I build the websites and the backend automation behind them, and I also design social media graphics and
+              direct short motion graphics with AI-assisted production.
+            </p>
+            <p>
               I&apos;m early in my automation career. I plan, set up and test every project here myself, and I use AI tools, including AI coding assistants, to build faster. If your team loses hours
               to copying data, chasing inquiries or sorting messages, I&apos;d like to help you get that time back.
             </p>

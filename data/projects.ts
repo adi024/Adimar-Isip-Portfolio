@@ -496,14 +496,14 @@ export const projects: Project[] = [
   {
     slug: "brightkey-properties-website",
     title: "Brightkey Properties real estate website",
-    category: "Website · Next.js · AI-assisted coding",
+    category: "Website · Next.js · Claude Code",
     kind: "website",
     status: "live",
     statusNote: "Live demo site for a fictional Metro Manila agency. Redesigned in December 2026.",
     summary:
       "A real estate site with 14 listings, search filters, a map, a tower that builds itself as you scroll and an inquiry form connected to n8n.",
     overview:
-      "A demo website for a property agency, built in Next.js with AI-assisted coding and deployed on Vercel. I planned the structure, content and features and tested everything; the code itself was written with an AI coding assistant. It opens on drone video of a city skyline, and scrolling builds a tower out of eight of the listings, one floor at a time. Visitors can search by location, type and budget, compare places by real size, and send an inquiry to an n8n workflow.",
+      "A demo website for a property agency, built in Next.js with Claude Code and deployed on Vercel. I planned the structure, content and features and tested everything; the code itself was written with an AI coding assistant. It opens on drone video of a city skyline, and scrolling builds a tower out of eight of the listings, one floor at a time. Visitors can search by location, type and budget, compare places by real size, and send an inquiry to an n8n workflow.",
     problem:
       "Property buyers want to compare listings quickly, get a feel for how big a place really is, and reach the right agent without hunting for contact details.",
     solution: [
@@ -514,7 +514,7 @@ export const projects: Project[] = [
       "The inquiry and viewing forms post to an n8n workflow that saves each lead, has an AI agent triage it, logs it to Google Sheets and emails the right agent.",
       "For visitors who ask their device for less motion, the video and the entrance animations stay still.",
     ],
-    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Lucide icons", "AI-assisted coding", "Vercel", "n8n"],
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Lucide icons", "Claude Code", "Vercel", "n8n"],
     features: [
       "Drone video on the first screen, with a pause button",
       "Search by location, property type and budget, plus status and bedroom filters on the listings page",
