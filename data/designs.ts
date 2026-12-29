@@ -30,7 +30,7 @@ export interface DesignGroup {
   items: DesignItem[];
 }
 
-const madeWith = ["Canva", "AI-assisted design tools"];
+const madeWith = ["Canva", "AI image tools"];
 const picturedWith = ["Claude Code", "Figma AI images"];
 const modelledWith = ["Claude Code", "Three.js"];
 

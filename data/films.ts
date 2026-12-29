@@ -35,8 +35,7 @@ export interface FilmGroup {
 }
 
 export const filmsIntro =
-  "Short films that explain a business in under a minute. I direct the idea, the story and the pacing, and use AI-assisted production to deliver in days rather than weeks.";
-export const filmsCredit = "My role: director. AI-assisted production.";
+  "Short films that explain a business in under a minute. I direct the idea, the story and the pacing, and deliver in days rather than weeks.";
 export const filmsClosing = { title: "Have something to explain? Let's make it a film.", button: "Tell me about it" };
 
 export const filmGroups: FilmGroup[] = [

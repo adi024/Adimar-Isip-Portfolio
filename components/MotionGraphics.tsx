@@ -5,7 +5,7 @@ import { FilmTheatre } from "@/components/motion/FilmTheatre";
 import { MotionTitle } from "@/components/motion/MotionTitle";
 import { Scene } from "@/components/motion/Scene";
 import { LinkButton } from "@/components/ui/LinkButton";
-import { filmGroups, filmsClosing, filmsCredit, filmsIntro } from "@/data/films";
+import { filmGroups, filmsClosing, filmsIntro } from "@/data/films";
 import { contactHref } from "@/lib/contact";
 
 const films = filmGroups.flatMap((group) => group.films);
@@ -23,7 +23,6 @@ export function MotionGraphics() {
           <MotionTitle id="motion-heading" />
           <div data-reveal="lines" className="max-w-[46ch] text-pretty text-lg leading-relaxed lg:pb-4">
             <p>{filmsIntro}</p>
-            <p className="mt-4 text-base text-muted">{filmsCredit}</p>
           </div>
         </header>
         <FilmReel films={films} />

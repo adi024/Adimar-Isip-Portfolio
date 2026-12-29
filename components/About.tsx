@@ -73,7 +73,7 @@ export function About() {
             </p>
             <p>
               I build the websites and the backend automation behind them, and I also design social media graphics and
-              direct short motion graphics with AI-assisted production.
+              direct short motion graphics.
             </p>
             <p>
               I&apos;m early in my automation career. I plan, set up and test every project here myself, and I use AI tools, including Claude Code, to build faster. If your team loses hours
