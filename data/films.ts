@@ -1,5 +1,5 @@
 /**
- * Motion graphics, shown in groups of two films.
+ * Motion graphics, shown in groups. The first group comes right after the title.
  * Each film needs these files in /public/films, all starting with the film's name:
  *   name.mp4 (web copy, 8 MB or less), name.en.vtt (captions),
  *   name.jpg (the closing title, used as the still picture),
@@ -23,14 +23,14 @@ export interface Film {
 export interface FilmGroup {
   /** The part of the page address after #, for links to this group. */
   id: string;
-  /** The heading, in three sizes: "Real estate:", "Brightkey Properties", "(demo brand)". */
-  kind: string;
+  /** The heading, in three sizes: "Real estate:", "Brightkey Properties", "(demo brand)". The first and the last can be left out. */
+  kind?: string;
   name: string;
-  note: string;
+  note?: string;
   line: string;
-  figure: "door" | "pergola";
+  figure: "circuit" | "door" | "pergola";
   /** The colours and the edge at the top, taken from the films. */
-  world: "brightkey" | "furniture";
+  world: "automation" | "brightkey" | "furniture";
   films: Film[];
 }
 
@@ -39,6 +39,24 @@ export const filmsIntro =
 export const filmsClosing = { title: "Have something to explain? Let's make it a film.", button: "Tell me about it" };
 
 export const filmGroups: FilmGroup[] = [
+  {
+    id: "automation-films",
+    name: "AI Automation Services",
+    line: "An ad for my own work, told through a small shop at the end of a long day.",
+    figure: "circuit",
+    world: "automation",
+    films: [
+      {
+        file: "automation-on",
+        title: "Automation On",
+        seconds: 40,
+        description:
+          "It's 6 p.m. and the orders are still piling up. Then one switch turns on, and the camera goes inside the monitor, where every order is read, logged and answered by itself. The shop, the hours and the savings are a worked example.",
+        alt: "Closing title: Let automation handle the busywork, while you grow. Below it, the steps of an order light up on a circuit board",
+        scenes: [0, 10, 23, 26],
+      },
+    ],
+  },
   {
     id: "brightkey-films",
     kind: "Real estate:",

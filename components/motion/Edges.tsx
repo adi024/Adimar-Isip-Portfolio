@@ -41,12 +41,38 @@ const body = ({ x, w: width, h, roof }: { x: number; w: number; h: number; roof:
   return `M${x} ${H}V${y}h${w}V${H}Z`;
 };
 
-/** Into Brightkey: the sun goes down behind a city that builds itself, and its windows light up. */
+/** Room for the sky above the towers. */
+const SKY = 260;
+/** Stars, thick at the top of the sky and gone before the light starts. Three groups twinkle in turn. */
+const STARS = (() => {
+  const roll = dice(906);
+  const groups = ["", "", "", ""];
+  for (let i = 0; i < 90; i++) {
+    const [x, y, r] = [Math.round(roll() * W), Math.round(24 - SKY + roll() ** 1.7 * 230), 1 + roll() * 1.3];
+    groups[i % 4] += `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+  }
+  return groups;
+})();
+/** Thin evening clouds, pointed at both ends: [x, y, width, height, how far they drift with the scroll]. */
+const CLOUDS = [[180, 8, 420, 13, 90], [330, 24, 300, 9, 60], [760, 66, 460, 14, -110], [960, 84, 270, 8, -70], [1090, -26, 330, 10, 80]] as const;
+
+/** Into Brightkey: the dark of the last world turns to dusk, a city builds itself in front of the sun, and its windows light up. */
 export function SkylineEdge() {
   return (
     <ScrollVar className="edge edge-skyline" aria-hidden="true">
       <div className="edge-sun" />
-      <svg data-reveal="edge" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice">
+      <svg data-reveal="edge" viewBox={`0 ${-SKY} ${W} ${H + SKY}`} preserveAspectRatio="xMidYMax slice">
+        {STARS.map((d, i) => (
+          <path key={i} className="stars" style={{ ["--i" as string]: i }} d={d} />
+        ))}
+        {CLOUDS.map(([x, y, w, h, far]) => (
+          <path
+            key={x}
+            className="cloud"
+            style={{ ["--far" as string]: `${far}px` }}
+            d={`M${x} ${y}C${x + w * 0.3} ${y - h} ${x + w * 0.55} ${y - h * 0.9} ${x + w} ${y}C${x + w * 0.7} ${y + h * 0.5} ${x + w * 0.35} ${y + h * 0.6} ${x} ${y}Z`}
+          />
+        ))}
         <g className="edge-far">
           {FAR.map((t, i) => (
             <path key={t.x} className="tower" style={{ ["--i" as string]: (i * 7) % FAR.length, ["--h" as string]: `${t.h + 30}px` }} d={body(t)} />
@@ -87,6 +113,17 @@ export function BoardsEdge() {
         {BOARDS.map(({ i, tone, lean, order, grain }) => (
           <span key={i} className="board" data-tone={tone} style={{ ["--i" as string]: order, ["--lean" as string]: `${lean}deg`, ["--grain" as string]: `${Math.round(grain * 100)}%` }} />
         ))}
+      </div>
+    </ScrollVar>
+  );
+}
+
+/** Out of the last film: a strip of film in the colours of every world, into the sunset colour of the closing line. */
+export function StripEdge() {
+  return (
+    <ScrollVar className="edge edge-strip" aria-hidden="true">
+      <div className="strip">
+        <div className="strip-run" />
       </div>
     </ScrollVar>
   );

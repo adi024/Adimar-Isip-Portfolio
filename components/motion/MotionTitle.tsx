@@ -39,8 +39,8 @@ export function MotionTitle({ id }: { id: string }) {
       <span aria-hidden="true" className="block">
         <span className="lt lt-drop">M</span>
         <svg viewBox="-50 -50 100 100" className="lt lt-roll">
-          <circle r="49" fill="var(--color-accent-deep)" />
-          <path className="lt-play" d="M27 0L-15 24V-24Z" fill="var(--color-sunset)" stroke="var(--color-sunset)" strokeWidth="6" strokeLinejoin="round" />
+          <circle r="49" fill="var(--color-sunset)" />
+          <path className="lt-play" d="M27 0L-15 24V-24Z" fill="var(--color-paper)" stroke="var(--color-paper)" strokeWidth="6" strokeLinejoin="round" />
         </svg>
         <span className="lt lt-grow">t</span>
         <span className="lt lt-drop">i</span>

@@ -110,7 +110,7 @@
 }
 
 /* The page moves through the day: light canvas, indigo, night, back to the canvas for the demos,
-   night, sunset and the two film worlds, bone for the posters, plum for About, night, bone for the note at the end. */
+   night, the film worlds and a sunset, bone for the posters, plum for About, night, bone for the note at the end. */
 .tone-indigo {
   --color-navy-950: oklch(27% 0.075 274);
   --color-navy-900: oklch(30% 0.08 274);
@@ -133,7 +133,7 @@
   --color-subtle: oklch(76% 0.035 335);
   background: var(--color-navy-950);
 }
-/* The films open on a sunset, after the night of Websites. Used together with .well. The brand worlds inside are in motion.css. */
+/* The films close on a sunset. Used together with .well. The dark opening and the brand worlds inside are in motion.css. */
 .tone-sunset {
   --color-sunset: oklch(82% 0.105 62);
   --color-sunset-hot: oklch(56% 0.2 25);
